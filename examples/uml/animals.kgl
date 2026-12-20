@@ -1,0 +1,17 @@
+// Mermaid "Animal example" (class diagram) in KGL. Mermaid's +/- markers,
+// the note "can fly ..." and the () on methods are not KGL syntax; see
+// class-relationships.kgl for the full list of gaps.
+
+Graph Animals.
+Use UML.
+
+Animal is a class with age as int and gender as string that can mate and be mammal.
+Duck is a class with beak color as string that can swim and quack.
+Fish is a class with size in feet as int that can eat.
+Zebra is a class with wild as bool that can run.
+
+Duck is a kind of Animal.
+Fish is a kind of Animal.
+Zebra is a kind of Animal.
+
+Show classes.

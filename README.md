@@ -1,0 +1,59 @@
+# KGL
+
+KGL turns plain text into diagrams. You write short sentences in a `.kgl` file, and the diagram appears next to them.
+
+```
+Customer uses Web App.
+Web App reads from Orders Database.
+```
+
+![KGL in VS Code](https://voyaxs.com/kgl/demo-poster.jpg)
+
+**KGL is free**: no account, no key, no end date, and you may use it at work. It makes no network call, and your files never leave your computer.
+
+KGL draws C4, UML (class, sequence, activity, state, use case, component, package, deployment), ArchiMate and EventStorming diagrams, and feature specs with Given/When/Then scenarios.
+
+## Install
+
+**VS Code, VSCodium or Cursor**
+
+- From the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=voyaxs-lab.kgl-vscode) or [Open VSX](https://open-vsx.org/extension/voyaxs-lab/kgl-vscode): search for **KGL** in the Extensions view.
+- Or download `kgl-vscode-<version>.vsix` from [Releases](https://github.com/voyaxs-lab/kgl/releases) or [voyaxs.com/kgl/download](https://voyaxs.com/kgl/download/), then in the Extensions view choose `...` > **Install from VSIX…**, or run:
+
+  ```bash
+  code --install-extension kgl-vscode-0.2.1.vsix
+  ```
+
+The extension carries everything it needs; there is nothing else to install.
+
+**Coming from an earlier KGL?** Versions up to 0.2.0 were published as `naur.kgl-vscode`. When both are installed, the new one asks to remove the earlier one, with one click.
+
+**The `kgl` command line**, for the terminal, CI and AI agents: download the archive for your platform from [Releases](https://github.com/voyaxs-lab/kgl/releases) (Linux x64 and ARM64, macOS Intel and Apple Silicon, Windows x64), unpack it and put `kgl` on your `PATH`.
+
+```bash
+kgl check model.kgl     # report errors and warnings
+kgl say model.kgl       # read back what KGL understood
+kgl --help              # every command
+```
+
+Check a download against `SHA256SUMS` in the same release: `sha256sum -c SHA256SUMS`.
+
+## Getting started
+
+1. Open a folder and create a file that ends in `.kgl`.
+2. Write a few sentences, like the ones at the top of this page.
+3. Press the preview button in the editor title bar (or `Ctrl+K V`, `Cmd+K V` on macOS).
+
+The [examples](examples/) folder has models to open and change: C4, UML, ArchiMate (a whole insurance company), EventStorming, a feature spec and more.
+
+## Report a problem
+
+Open an [issue](https://github.com/voyaxs-lab/kgl/issues) with your KGL and editor versions and a small `.kgl` file that shows the problem. For a security problem, write to contact@voyaxs.com instead (see [SECURITY.md](SECURITY.md)).
+
+## Licence and privacy
+
+KGL is shared as built files under the [KGL Freeware License](LICENSE.md): free for personal and commercial use. The notices of the open-source parts it contains are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). KGL collects nothing; see the [privacy page](https://voyaxs.com/kgl/privacy).
+
+This repository holds releases, examples and issues. It has no source code.
+
+More at [voyaxs.com/kgl](https://voyaxs.com/kgl/).

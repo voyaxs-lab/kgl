@@ -1,0 +1,59 @@
+Graph Insurance Capabilities.
+Use ArchiMate.
+
+// What the insurer is able to do
+Policy Management is a capability.
+Underwriting is a capability.
+Pricing is a capability.
+Policy Administration is a capability.
+Claims Management is a capability.
+Claim Intake is a capability.
+Fraud Management is a capability.
+Settlement Management is a capability.
+Customer Management is a capability.
+Distribution Management is a capability.
+Customer Service is a capability.
+Billing Management is a capability.
+
+// What the capabilities draw on
+Claims Workforce is a resource.
+Underwriting Rulebook is a resource.
+Customer Data Asset is a resource.
+
+// How the insurer creates value, from first contact to renewal
+Insure A Risk is a value stream.
+Acquire Customer is a value stream.
+Underwrite Risk is a value stream.
+Service Policy is a value stream.
+Resolve Claim is a value stream.
+Renew Cover is a value stream.
+
+// Capability map: big capabilities are made of smaller ones
+Policy Management is composed of Underwriting, Pricing and Policy Administration.
+Claims Management is composed of Claim Intake, Fraud Management and Settlement Management.
+Customer Management is composed of Distribution Management, Customer Service and Billing Management.
+
+// Capabilities that help each other
+Pricing serves Underwriting.
+Fraud Management serves Settlement Management.
+
+// Resources are assigned to the capabilities that use them
+Underwriting Rulebook is assigned to Underwriting.
+Claims Workforce is assigned to Settlement Management.
+Customer Data Asset is assigned to Customer Service.
+
+// The value stream and its stages
+Insure A Risk is composed of Acquire Customer, Underwrite Risk, Service Policy, Resolve Claim and Renew Cover.
+Acquire Customer triggers Underwrite Risk.
+Underwrite Risk triggers Service Policy.
+Service Policy triggers Resolve Claim.
+Resolve Claim triggers Renew Cover.
+
+// Capabilities serve the stages that need them
+Distribution Management serves Acquire Customer.
+Underwriting serves Underwrite Risk.
+Policy Administration serves Service Policy.
+Claims Management serves Resolve Claim.
+Customer Service serves Renew Cover.
+
+Show Insure A Risk as ArchiMate.

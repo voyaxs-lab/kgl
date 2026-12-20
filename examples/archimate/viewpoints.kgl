@@ -1,0 +1,83 @@
+Graph Claims Viewpoints.
+Use ArchiMate.
+
+// One small model with something of every layer, shown through the nine ArchiMate viewpoints.
+// Each `Show` below draws only the elements its viewpoint allows; the others are left out.
+
+// Motivation
+Policyholder Group is a stakeholder.
+Fast Claims is a driver.
+Settle Claims Quickly is a goal.
+Pay Within Ten Days is a requirement.
+Policyholder Group is associated with Fast Claims.
+Fast Claims influences Settle Claims Quickly.
+Pay Within Ten Days realizes Settle Claims Quickly.
+
+// Strategy
+Claims Handling is a capability.
+Claims Staff is a resource.
+Digitise Claims is a course of action.
+Handle A Claim is a value stream.
+Claims Staff is associated with Claims Handling.
+Claims Handling realizes Digitise Claims.
+Handle A Claim is associated with Claims Handling.
+Claims Handling realizes Settle Claims Quickly.
+
+// Business
+Policyholder is a business actor.
+Claims Handler is a business role.
+Settle Claim is a business process.
+Assess Claim is a business process.
+Claims Service is a business service.
+Claim Form is a business object.
+Loss Reported is a business event.
+Loss Reported triggers Assess Claim.
+Assess Claim triggers Settle Claim.
+Claims Handler is assigned to Assess Claim.
+Settle Claim realizes Claims Service.
+Claims Service serves Policyholder.
+Assess Claim accesses Claim Form for read.
+
+// Application
+Claims System is an application component.
+Claims API is an application interface.
+Claims Data Service is an application service.
+Claim Record is a data object.
+Claims System is composed of Claims API.
+Claims System realizes Claims Data Service.
+Claims System accesses Claim Record for write.
+Claims Data Service serves Assess Claim.
+Claims System realizes Pay Within Ten Days.
+
+// Technology
+Claims Server is a node.
+Claims Database is a system software.
+Claims Package is an artifact.
+Data Centre Network is a communication network.
+Claims Server is composed of Claims Database.
+Claims Package realizes Claims System.
+Claims Server is assigned to Claims Package.
+Claims Server is associated with Data Centre Network.
+Claims Server serves Claims System.
+
+// Implementation and migration
+Claims Platform Project is a work package.
+Claims System Release is a deliverable.
+Legacy Claims is a plateau.
+New Claims is a plateau.
+Claims Gap is a gap.
+Claims Platform Project realizes Claims System Release.
+Claims System Release realizes New Claims.
+Legacy Claims triggers New Claims.
+Claims Gap is associated with Legacy Claims.
+Claims Gap is associated with New Claims.
+
+Show layered.
+Show strategy.
+Show capability map.
+Show motivation.
+Show business process cooperation.
+Show application cooperation.
+Show application usage.
+Show technology usage.
+Show implementation and migration.

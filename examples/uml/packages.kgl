@@ -1,0 +1,26 @@
+// An online shop as a UML package diagram. A package `contains` the packages
+// nested in it and is drawn as a tabbed box around them. `depends on`,
+// `imports` and `merges` are the arrows between packages (`imports` and
+// `merges` are drawn with the stereotypes <<import>> and <<merge>>).
+
+Graph Shop Packages.
+Use UML.
+Draw top to bottom.
+
+Presentation, Business, Persistence and Common are packages.
+Web UI, Mobile UI, Shopping, Ordering, Gift Ordering, Payment, Repositories and Shared Types are packages.
+
+Presentation contains Web UI and Mobile UI.
+Business contains Shopping, Ordering, Gift Ordering and Payment.
+Persistence contains Repositories.
+Common contains Shared Types.
+
+Presentation depends on Business.
+Business depends on Persistence.
+Persistence imports Common.
+
+Ordering depends on Shopping.
+Ordering imports Payment.
+Gift Ordering merges Ordering.
+
+Show packages.

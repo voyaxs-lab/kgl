@@ -1,0 +1,15 @@
+Graph Checkout.
+Use ArchiMate.
+
+Customer is a business actor.
+Checkout is a business process.
+Web Shop is an application component.
+Payment Service is an application service.
+Order Data is a data object.
+
+Customer is assigned to Checkout.
+Payment Service serves Checkout.
+Web Shop realizes Payment Service.
+Web Shop accesses Order Data for write.
+
+Show Checkout as ArchiMate.

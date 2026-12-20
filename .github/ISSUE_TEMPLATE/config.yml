@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: mailto:contact@voyaxs.com
+    about: Please report security problems by email, not as a public issue.

@@ -1,0 +1,31 @@
+// An online shop as a UML component diagram. A component `implements` the
+// interface it provides (the lollipop) and `depends on` the interface it
+// requires (the socket). A subsystem `contains` the components it groups.
+
+Graph Shop Components.
+Use UML.
+Draw left to right.
+
+Web Shop, Cart, Catalog, Order Service, Payment Gateway and Notifier are components.
+Cart API, Catalog API, Order API, Payment API and Notification API are interfaces.
+Cart API can add and remove.
+Catalog API can search.
+Order API can place and track.
+Payment API can charge and refund.
+Notification API can send.
+Storefront and Back Office are subsystems.
+
+Storefront contains Web Shop, Cart and Catalog.
+Back Office contains Order Service, Payment Gateway and Notifier.
+
+Cart implements Cart API.
+Catalog implements Catalog API.
+Order Service implements Order API.
+Payment Gateway implements Payment API.
+Notifier implements Notification API.
+
+Web Shop depends on Cart API, Catalog API and Order API.
+Cart depends on Catalog API.
+Order Service depends on Payment API and Notification API.
+
+Show components.

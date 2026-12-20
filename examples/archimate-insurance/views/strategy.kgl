@@ -1,0 +1,9 @@
+// The strategy elements together: capabilities and resources, and the value
+// stream that the capabilities serve, stage by stage.
+
+Use "../strategy/capabilities.kgl".
+
+Graph Insurance Strategy.
+Use ArchiMate.
+
+Show strategy.

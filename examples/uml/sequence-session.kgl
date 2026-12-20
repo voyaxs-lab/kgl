@@ -1,0 +1,17 @@
+Graph Session.
+Use UML.
+
+Shopper is an actor.
+Cart Service is a component called Cart.
+
+Add To Basket goes as follows.
+  Shopper calls Cart for add item.
+  Cart creates Basket for new basket.
+  Cart calls Cart for recalculate.
+  Cart replies to Shopper for basket updated.
+  Shopper calls Cart for clear basket.
+  Cart destroys Basket for discard.
+  Cart replies to Shopper for cleared.
+End Add To Basket.
+
+Show sequence of Add To Basket.

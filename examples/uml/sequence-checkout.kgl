@@ -1,0 +1,25 @@
+Graph Shop Checkout.
+Use UML.
+
+Customer is an actor.
+Shop, Gateway and Warehouse are components.
+
+Checkout goes as follows.
+  Participants are Customer, Shop, Gateway and Warehouse.
+  Customer calls Shop for place order.
+  Loop for each item.
+    Shop calls Warehouse for reserve.
+    Warehouse replies to Shop for reserved.
+  End loop.
+  Shop calls Gateway for charge card.
+  If the payment succeeds.
+    Gateway replies to Shop for approved.
+    Shop sends to Customer for receipt.
+  Otherwise the payment fails.
+    Gateway replies to Shop for declined.
+    Shop sends to Customer for payment failed.
+  End if.
+  Shop replies to Customer for order result.
+End Checkout.
+
+Show sequence of Checkout.

@@ -1,0 +1,19 @@
+// The claims process from Loss Reported to Claim Closed, with the actors and
+// roles that do the work and the application services and data it uses.
+// The application layer comes in through claims-support.kgl only, so the view
+// shows what the process needs and not every system of the insurer.
+// Registering a claim is where the process meets the systems, so its service
+// goes deeper into the application cooperation view. A link needs the node to
+// be named in the file that writes it, so the service is declared here again.
+
+Use "../application/claims-support.kgl".
+Use "../business/actors-roles.kgl".
+Use "../business/processes/claims.kgl".
+
+Graph Insurance Claims End To End.
+Use ArchiMate.
+
+Claim Registration Service is an application service.
+Claim Registration Service is detailed in "application-cooperation.kgl", view "application cooperation".
+
+Show business process cooperation.

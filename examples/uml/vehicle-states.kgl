@@ -1,0 +1,17 @@
+// Mermaid "Simple sample" state diagram (Still, Moving, Crash) in KGL.
+// Mermaid's [*] start and end markers are `Start at` and `End at`.
+
+Graph Vehicle States.
+Use UML.
+Draw left to right.
+
+Still, Moving and Crash are states.
+
+Start at Still.
+Still leads to Moving.
+Moving leads to Still.
+Moving leads to Crash.
+End at Still.
+End at Crash.
+
+Show states.

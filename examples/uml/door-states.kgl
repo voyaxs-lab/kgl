@@ -1,0 +1,14 @@
+Graph Door States.
+Use UML.
+Draw left to right.
+
+Open, Closed and Locked are states.
+
+Start at Open.
+Open leads to Closed when push.
+Closed leads to Open when pull.
+Closed leads to Locked when engage.
+Locked leads to Closed when release.
+End at Locked.
+
+Show states.

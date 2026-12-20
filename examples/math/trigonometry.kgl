@@ -1,0 +1,256 @@
+// Trigonometry: which identity to reach for, and where each one comes from.
+//
+// How to read the diagram
+//   Boxes          a family of formulas (Pythagorean, Double angle, ...).
+//   Formula nodes  the label is the formula itself.
+//   "leads to"     derives: the edge label says what to do to get the next formula.
+//   "uses"         dependency: a problem type (a step) uses a formula, the edge
+//                  says when to reach for it; or a formula needs a helper identity.
+//
+// Angles are a and b. Triangle sides are a, b, c with opposite angles A, B, C.
+Graph Trigonometry.
+Draw top to bottom.
+
+// ---------------------------------------------------------------------------
+// 1. Foundations: the unit circle and the ratio definitions
+// ---------------------------------------------------------------------------
+Foundations contains Unit Circle, Radians, Special Angles, Tan Def, Cot Def, Sec Def and Csc Def.
+
+Unit Circle is a thing called "point (cos a, sin a) on x² + y² = 1".
+Radians is a thing called "π rad = 180°".
+Special Angles is a thing called "sin 30° = ½, sin 45° = √2/2, sin 60° = √3/2".
+Tan Def is a thing called "tan a = sin a / cos a".
+Cot Def is a thing called "cot a = cos a / sin a".
+Sec Def is a thing called "sec a = 1 / cos a".
+Csc Def is a thing called "csc a = 1 / sin a".
+
+Unit Circle leads to Special Angles for read off the coordinates.
+
+// ---------------------------------------------------------------------------
+// 2. Pythagorean identities
+// ---------------------------------------------------------------------------
+Pythagorean Family contains Pyth and Pyth Tan.
+Pythagorean Family contains Pyth Cot and Sin Sq From Cos.
+Pythagorean Family contains Cos Sq From Sin.
+
+Pyth is a thing called "sin²a + cos²a = 1".
+Sin Sq From Cos is a thing called "sin²a = 1 - cos²a".
+Cos Sq From Sin is a thing called "cos²a = 1 - sin²a".
+Pyth Tan is a thing called "1 + tan²a = sec²a".
+Pyth Cot is a thing called "1 + cot²a = csc²a".
+
+Unit Circle leads to Pyth for "x² + y² = 1".
+Pyth leads to Sin Sq From Cos for "move cos²a across".
+Pyth leads to Cos Sq From Sin for "move sin²a across".
+Pyth leads to Pyth Tan for "÷ cos²a".
+Pyth leads to Pyth Cot for "÷ sin²a".
+
+// ---------------------------------------------------------------------------
+// 3. Sum and difference (the engine of every later family)
+// ---------------------------------------------------------------------------
+Sum Difference Family contains Cos Diff, Cos Sum, Sin Sum, Sin Diff, Tan Sum and Tan Diff.
+
+Cos Diff is a thing called "cos(a - b) = cos a cos b + sin a sin b".
+Cos Sum is a thing called "cos(a + b) = cos a cos b - sin a sin b".
+Sin Sum is a thing called "sin(a + b) = sin a cos b + cos a sin b".
+Sin Diff is a thing called "sin(a - b) = sin a cos b - cos a sin b".
+Tan Sum is a thing called "tan(a + b) = (tan a + tan b) / (1 - tan a tan b)".
+Tan Diff is a thing called "tan(a - b) = (tan a - tan b) / (1 + tan a tan b)".
+
+Unit Circle leads to Cos Diff for distance between two points.
+Cos Diff leads to Cos Sum for "replace b with -b".
+Cos Sum leads to Sin Sum for swap in the cofunctions.
+Sin Sum leads to Sin Diff for "replace b with -b".
+Sin Sum and Cos Sum leads to Tan Sum for divide by cos a cos b.
+Tan Sum leads to Tan Diff for "replace b with -b".
+
+// ---------------------------------------------------------------------------
+// 4. Symmetry, cofunction and reduction to the first quadrant
+// ---------------------------------------------------------------------------
+Symmetry Family contains Parity, Cofunction, Supplement and Period.
+
+Parity is a thing called "sin(-a) = -sin a, cos(-a) = cos a, tan(-a) = -tan a".
+Cofunction is a thing called "sin(90° - a) = cos a, cos(90° - a) = sin a".
+Supplement is a thing called "sin(180° - a) = sin a, cos(180° - a) = -cos a".
+Period is a thing called "sin(a + 360°) = sin a, tan(a + 180°) = tan a".
+
+Unit Circle leads to Parity for reflect in the x-axis.
+Unit Circle leads to Period for go once round.
+Cos Diff leads to Cofunction for "put a = 90°".
+Cos Sum leads to Supplement for "put a = 180°".
+
+// ---------------------------------------------------------------------------
+// 5. Double and triple angle: put b = a in the sum formulas
+// ---------------------------------------------------------------------------
+Double Angle Family contains Sin Double and Cos Double.
+Double Angle Family contains Cos Double Sin and Cos Double Cos.
+Double Angle Family contains Tan Double and Sin Triple.
+Double Angle Family contains Cos Triple.
+
+Sin Double is a thing called "sin 2a = 2 sin a cos a".
+Cos Double is a thing called "cos 2a = cos²a - sin²a".
+Cos Double Sin is a thing called "cos 2a = 1 - 2 sin²a".
+Cos Double Cos is a thing called "cos 2a = 2 cos²a - 1".
+Tan Double is a thing called "tan 2a = 2 tan a / (1 - tan²a)".
+Sin Triple is a thing called "sin 3a = 3 sin a - 4 sin³a".
+Cos Triple is a thing called "cos 3a = 4 cos³a - 3 cos a".
+
+Sin Sum leads to Sin Double for "put b = a".
+Cos Sum leads to Cos Double for "put b = a".
+Tan Sum leads to Tan Double for "put b = a".
+Cos Double leads to Cos Double Sin for "cos²a → 1 - sin²a".
+Cos Double leads to Cos Double Cos for "sin²a → 1 - cos²a".
+Sin Sum and Cos Sum leads to Sin Triple for "put b = 2a".
+Cos Double Sin and Cos Double Cos leads to Cos Triple for "put b = 2a".
+
+// The Pythagorean identity is the helper that turns cos 2a into its one-function forms.
+Cos Double Sin uses Pyth for "swap cos²a out".
+Cos Double Cos uses Pyth for "swap sin²a out".
+
+// ---------------------------------------------------------------------------
+// 6. Power reduction: the double-angle forms read backwards
+// ---------------------------------------------------------------------------
+Power Reduction Family contains Sin Sq, Cos Sq and Tan Sq.
+
+Sin Sq is a thing called "sin²a = (1 - cos 2a) / 2".
+Cos Sq is a thing called "cos²a = (1 + cos 2a) / 2".
+Tan Sq is a thing called "tan²a = (1 - cos 2a) / (1 + cos 2a)".
+
+Cos Double Sin leads to Sin Sq for "solve for sin²a".
+Cos Double Cos leads to Cos Sq for "solve for cos²a".
+Sin Sq and Cos Sq leads to Tan Sq for divide.
+
+// ---------------------------------------------------------------------------
+// 7. Half angle: power reduction with a replaced by a/2
+// ---------------------------------------------------------------------------
+Half Angle Family contains Sin Half, Cos Half, Tan Half and Weierstrass.
+
+Sin Half is a thing called "sin(a/2) = ±√((1 - cos a) / 2)".
+Cos Half is a thing called "cos(a/2) = ±√((1 + cos a) / 2)".
+Tan Half is a thing called "tan(a/2) = sin a / (1 + cos a) = (1 - cos a) / sin a".
+Weierstrass is a thing called "t = tan(a/2): sin a = 2t/(1+t²), cos a = (1-t²)/(1+t²)".
+
+Sin Sq leads to Sin Half for "replace a with a/2, take the root".
+Cos Sq leads to Cos Half for "replace a with a/2, take the root".
+Sin Half and Cos Half leads to Tan Half for divide.
+Tan Half leads to Weierstrass for write everything in t.
+
+// ---------------------------------------------------------------------------
+// 8. Product to sum and sum to product
+// ---------------------------------------------------------------------------
+Product Sum Family contains Cos Cos Product, Sin Sin Product, Sin Cos Product, Sin Sum Factor, Sin Diff Factor, Cos Sum Factor and Cos Diff Factor.
+
+Cos Cos Product is a thing called "cos a cos b = [cos(a - b) + cos(a + b)] / 2".
+Sin Sin Product is a thing called "sin a sin b = [cos(a - b) - cos(a + b)] / 2".
+Sin Cos Product is a thing called "sin a cos b = [sin(a + b) + sin(a - b)] / 2".
+Sin Sum Factor is a thing called "sin x + sin y = 2 sin((x+y)/2) cos((x-y)/2)".
+Sin Diff Factor is a thing called "sin x - sin y = 2 cos((x+y)/2) sin((x-y)/2)".
+Cos Sum Factor is a thing called "cos x + cos y = 2 cos((x+y)/2) cos((x-y)/2)".
+Cos Diff Factor is a thing called "cos x - cos y = -2 sin((x+y)/2) sin((x-y)/2)".
+
+Cos Sum and Cos Diff leads to Cos Cos Product for add the two lines.
+Cos Sum and Cos Diff leads to Sin Sin Product for subtract the two lines.
+Sin Sum and Sin Diff leads to Sin Cos Product for add the two lines.
+Cos Cos Product leads to Cos Sum Factor for "put a = (x+y)/2 and b = (x-y)/2".
+Sin Sin Product leads to Cos Diff Factor for "put a = (x+y)/2 and b = (x-y)/2".
+Sin Cos Product leads to Sin Sum Factor for "put a = (x+y)/2 and b = (x-y)/2".
+Sin Cos Product leads to Sin Diff Factor for "put a = (x+y)/2 and b = (x-y)/2".
+
+// ---------------------------------------------------------------------------
+// 9. One wave: a sin x + b cos x
+// ---------------------------------------------------------------------------
+Wave Family contains Auxiliary Angle.
+
+Auxiliary Angle is a thing called "a sin x + b cos x = R sin(x + φ), R = √(a² + b²), tan φ = b/a".
+
+Sin Sum leads to Auxiliary Angle for match the coefficients of sin x and cos x.
+
+// ---------------------------------------------------------------------------
+// 10. Triangles
+// ---------------------------------------------------------------------------
+Triangle Family contains Angle Sum, Sine Law, Cosine Law, Triangle Area and Pythagoras.
+
+Angle Sum is a thing called "A + B + C = 180°".
+Sine Law is a thing called "a / sin A = b / sin B = c / sin C = 2R".
+Cosine Law is a thing called "c² = a² + b² - 2ab cos C".
+Triangle Area is a thing called "Area = ½ ab sin C".
+Pythagoras is a thing called "c² = a² + b² when C = 90°".
+
+Cosine Law leads to Pythagoras when "C = 90°, cos C = 0".
+Angle Sum leads to Supplement for "sin C = sin(180° - A - B) = sin(A + B)".
+
+// ---------------------------------------------------------------------------
+// 11. Equations and inverse functions
+// ---------------------------------------------------------------------------
+Equation Family contains Sin Equal, Cos Equal, Tan Equal, Arc Complement and Arc Range.
+
+Sin Equal is a thing called "sin x = sin a: x = a + 2kπ or x = π - a + 2kπ".
+Cos Equal is a thing called "cos x = cos a: x = ±a + 2kπ".
+Tan Equal is a thing called "tan x = tan a: x = a + kπ".
+Arc Complement is a thing called "arcsin x + arccos x = π/2".
+Arc Range is a thing called "arcsin in [-π/2, π/2], arccos in [0, π], arctan in (-π/2, π/2)".
+
+Supplement leads to Sin Equal for second solution in quadrant II.
+Parity leads to Cos Equal for mirror image.
+Period leads to Tan Equal for tan repeats every half turn.
+Cofunction leads to Arc Complement for "apply to x = sin y".
+
+// ---------------------------------------------------------------------------
+// 12. The playbook: start from the problem, find the tool
+// ---------------------------------------------------------------------------
+Playbook contains Simplify, Prove Identity, Exact Value, Solve Equation, Max Min, Reduce Power and Solve Triangle.
+
+Simplify is a step called Simplify an expression.
+Prove Identity is a step called Prove an identity.
+Exact Value is a step called Find an exact value.
+Solve Equation is a step called Solve a trig equation.
+Max Min is a step called Find the maximum or minimum.
+Reduce Power is a step called "Lower a power (integrals, limits)".
+Solve Triangle is a step called Solve a triangle.
+
+// Simplify
+Simplify uses Pyth when "sin² + cos² together".
+Simplify uses Sin Double when 2 sin a cos a appears.
+Simplify uses Cos Double when "cos² - sin² appears".
+Simplify uses Tan Def when "tan, cot, sec, csc".
+Simplify uses Parity when angles are negative.
+
+// Prove an identity
+Prove Identity uses Tan Def when "tan, cot, sec, csc".
+Prove Identity uses Pyth when squares appear.
+Prove Identity uses Sum Difference Family when a sum or difference of angles appears.
+Prove Identity uses Double Angle Family when 2a and a together.
+Prove Identity uses Product Sum Family when "sum or product of sin, cos".
+
+// Exact value
+Exact Value uses Special Angles when "angle is 0°, 30°, 45°, 60° or 90°".
+Exact Value uses Symmetry Family when "angle is beyond 90°: reduce to the first quadrant".
+Exact Value uses Sum Difference Family when "angle is 15°, 75°, 105°".
+Exact Value uses Half Angle Family when "angle is half a special angle, such as 22.5°".
+
+// Solve an equation
+Solve Equation uses Pyth when "sin² and cos² mixed".
+Solve Equation uses Cos Double Sin when cos 2x and sin x are mixed.
+Solve Equation uses Cos Double Cos when cos 2x and cos x are mixed.
+Solve Equation uses Sin Double when "sin 2x and cos x are mixed: factor out cos x".
+Solve Equation uses Sin Sum Factor when "sin x + sin y".
+Solve Equation uses Cos Sum Factor when a sum of two cosines equals 0 or a product.
+Solve Equation uses Auxiliary Angle when "a sin x + b cos x = c".
+Solve Equation uses Equation Family when write all solutions.
+
+// Maximum and minimum
+Max Min uses Auxiliary Angle when "a sin x + b cos x".
+Max Min uses Cos Double Sin when "cos 2x and sin x: complete as a quadratic in sin x".
+
+// Lower a power
+Reduce Power uses Power Reduction Family when "sin² or cos² of x".
+Reduce Power uses Product Sum Family when a product of sin and cos of different angles.
+Reduce Power uses Cos Double Cos when "cos 2x and cos x: a quadratic in cos x".
+
+// Solve a triangle
+Solve Triangle uses Angle Sum when two angles known.
+Solve Triangle uses Sine Law when a side and its opposite angle are known.
+Solve Triangle uses Cosine Law when "two sides and the included angle, or all three sides, are known".
+Solve Triangle uses Triangle Area when area from two sides and the angle between.
+
+Show everything.

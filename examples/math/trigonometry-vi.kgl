@@ -1,0 +1,265 @@
+// Lượng giác: gặp bài toán thì dùng công thức nào, và mỗi công thức suy ra từ đâu.
+// Bản tiếng Việt toàn phần của trigonometry.kgl: tên nút, nhãn và chú thích đều bằng tiếng Việt.
+// Chỉ các động từ của KGL (contains, leads to, uses, when, for) giữ nguyên tiếng Anh.
+//
+// Cách đọc sơ đồ
+//   Khung            một nhóm công thức (Pythagore, nhân đôi, ...).
+//   Nút công thức    nhãn chính là công thức.
+//   "leads to"       suy ra: nhãn trên mũi tên cho biết biến đổi gì để ra công thức kế tiếp.
+//   "uses"           phụ thuộc: một dạng bài (bước) dùng một công thức, nhãn cho biết
+//                    khi nào nên dùng; hoặc một công thức cần công thức phụ trợ.
+//
+// Góc là a và b. Cạnh tam giác là a, b, c, đối diện các góc A, B, C.
+Graph Lượng giác.
+Draw top to bottom.
+
+// ---------------------------------------------------------------------------
+// 1. Nền tảng: đường tròn đơn vị và định nghĩa các tỉ số
+// ---------------------------------------------------------------------------
+Nền tảng is a thing called "1. Nền tảng".
+Nền tảng contains Đường tròn đơn vị, Radian, Góc đặc biệt, Định nghĩa tan, Định nghĩa cot, Định nghĩa sec and Định nghĩa csc.
+
+Đường tròn đơn vị is a thing called "điểm (cos a, sin a) trên đường tròn x² + y² = 1".
+Radian is a thing called "π rad = 180°".
+Góc đặc biệt is a thing called "sin 30° = ½, sin 45° = √2/2, sin 60° = √3/2".
+Định nghĩa tan is a thing called "tan a = sin a / cos a".
+Định nghĩa cot is a thing called "cot a = cos a / sin a".
+Định nghĩa sec is a thing called "sec a = 1 / cos a".
+Định nghĩa csc is a thing called "csc a = 1 / sin a".
+
+Đường tròn đơn vị leads to Góc đặc biệt for đọc tọa độ của điểm.
+
+// ---------------------------------------------------------------------------
+// 2. Hằng đẳng thức Pythagore
+// ---------------------------------------------------------------------------
+Nhóm Pythagore is a thing called "2. Hằng đẳng thức Pythagore".
+Nhóm Pythagore contains Pythagore cơ bản, Sin bình phương theo cos, Cos bình phương theo sin, Pythagore tan and Pythagore cot.
+
+Pythagore cơ bản is a thing called "sin²a + cos²a = 1".
+Sin bình phương theo cos is a thing called "sin²a = 1 - cos²a".
+Cos bình phương theo sin is a thing called "cos²a = 1 - sin²a".
+Pythagore tan is a thing called "1 + tan²a = sec²a".
+Pythagore cot is a thing called "1 + cot²a = csc²a".
+
+Đường tròn đơn vị leads to Pythagore cơ bản for "x² + y² = 1".
+Pythagore cơ bản leads to Sin bình phương theo cos for "chuyển cos²a sang vế phải".
+Pythagore cơ bản leads to Cos bình phương theo sin for "chuyển sin²a sang vế phải".
+Pythagore cơ bản leads to Pythagore tan for "÷ cos²a".
+Pythagore cơ bản leads to Pythagore cot for "÷ sin²a".
+
+// ---------------------------------------------------------------------------
+// 3. Công thức cộng (động cơ của mọi nhóm công thức sau)
+// ---------------------------------------------------------------------------
+Nhóm cộng trừ góc is a thing called "3. Công thức cộng và trừ góc".
+Nhóm cộng trừ góc contains Cos của hiệu, Cos của tổng, Sin của tổng, Sin của hiệu, Tan của tổng and Tan của hiệu.
+
+Cos của hiệu is a thing called "cos(a - b) = cos a cos b + sin a sin b".
+Cos của tổng is a thing called "cos(a + b) = cos a cos b - sin a sin b".
+Sin của tổng is a thing called "sin(a + b) = sin a cos b + cos a sin b".
+Sin của hiệu is a thing called "sin(a - b) = sin a cos b - cos a sin b".
+Tan của tổng is a thing called "tan(a + b) = (tan a + tan b) / (1 - tan a tan b)".
+Tan của hiệu is a thing called "tan(a - b) = (tan a - tan b) / (1 + tan a tan b)".
+
+Đường tròn đơn vị leads to Cos của hiệu for tính khoảng cách giữa hai điểm.
+Cos của hiệu leads to Cos của tổng for "thay b bằng -b".
+Cos của tổng leads to Sin của tổng for đổi sang các hàm phụ nhau.
+Sin của tổng leads to Sin của hiệu for "thay b bằng -b".
+Sin của tổng and Cos của tổng leads to Tan của tổng for chia cho cos a cos b.
+Tan của tổng leads to Tan của hiệu for "thay b bằng -b".
+
+// ---------------------------------------------------------------------------
+// 4. Đối xứng, góc phụ nhau và đưa về góc phần tư thứ nhất
+// ---------------------------------------------------------------------------
+Nhóm đối phụ bù is a thing called "4. Góc đối, phụ, bù và tuần hoàn".
+Nhóm đối phụ bù contains Góc đối, Góc phụ, Góc bù and Tuần hoàn.
+
+Góc đối is a thing called "sin(-a) = -sin a, cos(-a) = cos a, tan(-a) = -tan a".
+Góc phụ is a thing called "sin(90° - a) = cos a, cos(90° - a) = sin a".
+Góc bù is a thing called "sin(180° - a) = sin a, cos(180° - a) = -cos a".
+Tuần hoàn is a thing called "sin(a + 360°) = sin a, tan(a + 180°) = tan a".
+
+Đường tròn đơn vị leads to Góc đối for lấy đối xứng qua trục hoành.
+Đường tròn đơn vị leads to Tuần hoàn for đi hết một vòng.
+Cos của hiệu leads to Góc phụ for "đặt a = 90°".
+Cos của tổng leads to Góc bù for "đặt a = 180°".
+
+// ---------------------------------------------------------------------------
+// 5. Góc nhân đôi và nhân ba: đặt b = a trong công thức cộng
+// ---------------------------------------------------------------------------
+Nhóm nhân đôi nhân ba is a thing called "5. Góc nhân đôi và nhân ba".
+Nhóm nhân đôi nhân ba contains Sin nhân đôi, Cos nhân đôi, Cos nhân đôi theo sin, Cos nhân đôi theo cos, Tan nhân đôi, Sin nhân ba and Cos nhân ba.
+
+Sin nhân đôi is a thing called "sin 2a = 2 sin a cos a".
+Cos nhân đôi is a thing called "cos 2a = cos²a - sin²a".
+Cos nhân đôi theo sin is a thing called "cos 2a = 1 - 2 sin²a".
+Cos nhân đôi theo cos is a thing called "cos 2a = 2 cos²a - 1".
+Tan nhân đôi is a thing called "tan 2a = 2 tan a / (1 - tan²a)".
+Sin nhân ba is a thing called "sin 3a = 3 sin a - 4 sin³a".
+Cos nhân ba is a thing called "cos 3a = 4 cos³a - 3 cos a".
+
+Sin của tổng leads to Sin nhân đôi for "đặt b = a".
+Cos của tổng leads to Cos nhân đôi for "đặt b = a".
+Tan của tổng leads to Tan nhân đôi for "đặt b = a".
+Cos nhân đôi leads to Cos nhân đôi theo sin for "cos²a → 1 - sin²a".
+Cos nhân đôi leads to Cos nhân đôi theo cos for "sin²a → 1 - cos²a".
+Sin của tổng and Cos của tổng leads to Sin nhân ba for "đặt b = 2a".
+Cos nhân đôi theo sin and Cos nhân đôi theo cos leads to Cos nhân ba for "đặt b = 2a".
+
+// Hằng đẳng thức Pythagore là công thức phụ trợ để đưa cos 2a về dạng chỉ còn một hàm.
+Cos nhân đôi theo sin uses Pythagore cơ bản for "khử cos²a".
+Cos nhân đôi theo cos uses Pythagore cơ bản for "khử sin²a".
+
+// ---------------------------------------------------------------------------
+// 6. Hạ bậc: đọc công thức nhân đôi theo chiều ngược lại
+// ---------------------------------------------------------------------------
+Nhóm hạ bậc is a thing called "6. Công thức hạ bậc".
+Nhóm hạ bậc contains Hạ bậc sin, Hạ bậc cos and Hạ bậc tan.
+
+Hạ bậc sin is a thing called "sin²a = (1 - cos 2a) / 2".
+Hạ bậc cos is a thing called "cos²a = (1 + cos 2a) / 2".
+Hạ bậc tan is a thing called "tan²a = (1 - cos 2a) / (1 + cos 2a)".
+
+Cos nhân đôi theo sin leads to Hạ bậc sin for "giải ra sin²a".
+Cos nhân đôi theo cos leads to Hạ bậc cos for "giải ra cos²a".
+Hạ bậc sin and Hạ bậc cos leads to Hạ bậc tan for chia hai công thức.
+
+// ---------------------------------------------------------------------------
+// 7. Góc chia đôi: hạ bậc với a thay bằng a/2
+// ---------------------------------------------------------------------------
+Nhóm góc chia đôi is a thing called "7. Công thức góc chia đôi".
+Nhóm góc chia đôi contains Sin nửa góc, Cos nửa góc, Tan nửa góc and Đặt t bằng tan nửa góc.
+
+Sin nửa góc is a thing called "sin(a/2) = ±√((1 - cos a) / 2)".
+Cos nửa góc is a thing called "cos(a/2) = ±√((1 + cos a) / 2)".
+Tan nửa góc is a thing called "tan(a/2) = sin a / (1 + cos a) = (1 - cos a) / sin a".
+Đặt t bằng tan nửa góc is a thing called "t = tan(a/2): sin a = 2t/(1+t²), cos a = (1-t²)/(1+t²)".
+
+Hạ bậc sin leads to Sin nửa góc for "a thành a/2, khai căn".
+Hạ bậc cos leads to Cos nửa góc for "a thành a/2, khai căn".
+Sin nửa góc and Cos nửa góc leads to Tan nửa góc for chia hai công thức.
+Tan nửa góc leads to Đặt t bằng tan nửa góc for viết mọi thứ theo t.
+
+// ---------------------------------------------------------------------------
+// 8. Biến đổi tích thành tổng và tổng thành tích
+// ---------------------------------------------------------------------------
+Nhóm tích tổng is a thing called "8. Tích thành tổng, tổng thành tích".
+Nhóm tích tổng contains Tích cos cos, Tích sin sin, Tích sin cos, Tổng sin thành tích, Hiệu sin thành tích, Tổng cos thành tích and Hiệu cos thành tích.
+
+Tích cos cos is a thing called "cos a cos b = [cos(a - b) + cos(a + b)] / 2".
+Tích sin sin is a thing called "sin a sin b = [cos(a - b) - cos(a + b)] / 2".
+Tích sin cos is a thing called "sin a cos b = [sin(a + b) + sin(a - b)] / 2".
+Tổng sin thành tích is a thing called "sin x + sin y = 2 sin((x+y)/2) cos((x-y)/2)".
+Hiệu sin thành tích is a thing called "sin x - sin y = 2 cos((x+y)/2) sin((x-y)/2)".
+Tổng cos thành tích is a thing called "cos x + cos y = 2 cos((x+y)/2) cos((x-y)/2)".
+Hiệu cos thành tích is a thing called "cos x - cos y = -2 sin((x+y)/2) sin((x-y)/2)".
+
+Cos của tổng and Cos của hiệu leads to Tích cos cos for cộng hai đẳng thức.
+Cos của tổng and Cos của hiệu leads to Tích sin sin for trừ hai đẳng thức.
+Sin của tổng and Sin của hiệu leads to Tích sin cos for cộng hai đẳng thức.
+Tích cos cos leads to Tổng cos thành tích for "a = (x+y)/2, b = (x-y)/2".
+Tích sin sin leads to Hiệu cos thành tích for "a = (x+y)/2, b = (x-y)/2".
+Tích sin cos leads to Tổng sin thành tích for "a = (x+y)/2, b = (x-y)/2".
+Tích sin cos leads to Hiệu sin thành tích for "a = (x+y)/2, b = (x-y)/2".
+
+// ---------------------------------------------------------------------------
+// 9. Một sóng: a sin x + b cos x
+// ---------------------------------------------------------------------------
+Nhóm một sóng is a thing called "9. Gộp thành một sóng".
+Nhóm một sóng contains Góc phụ trợ.
+
+Góc phụ trợ is a thing called "a sin x + b cos x = R sin(x + φ), R = √(a² + b²), tan φ = b/a".
+
+Sin của tổng leads to Góc phụ trợ for đồng nhất hệ số của sin x và cos x.
+
+// ---------------------------------------------------------------------------
+// 10. Tam giác
+// ---------------------------------------------------------------------------
+Nhóm tam giác is a thing called "10. Hệ thức trong tam giác".
+Nhóm tam giác contains Tổng ba góc, Định lý sin, Định lý cos, Diện tích tam giác and Định lý Pythagore.
+
+Tổng ba góc is a thing called "A + B + C = 180°".
+Định lý sin is a thing called "a / sin A = b / sin B = c / sin C = 2R".
+Định lý cos is a thing called "c² = a² + b² - 2ab cos C".
+Diện tích tam giác is a thing called "S = ½ ab sin C".
+Định lý Pythagore is a thing called "c² = a² + b² khi C = 90°".
+
+Định lý cos leads to Định lý Pythagore when "C = 90°, cos C = 0".
+Tổng ba góc leads to Góc bù for "sin C = sin(180° - A - B) = sin(A + B)".
+
+// ---------------------------------------------------------------------------
+// 11. Phương trình và hàm ngược
+// ---------------------------------------------------------------------------
+Nhóm phương trình is a thing called "11. Phương trình cơ bản và hàm ngược".
+Nhóm phương trình contains Phương trình sin, Phương trình cos, Phương trình tan, Arcsin cộng arccos and Miền giá trị hàm ngược.
+
+Phương trình sin is a thing called "sin x = sin a: x = a + 2kπ hoặc x = π - a + 2kπ".
+Phương trình cos is a thing called "cos x = cos a: x = ±a + 2kπ".
+Phương trình tan is a thing called "tan x = tan a: x = a + kπ".
+Arcsin cộng arccos is a thing called "arcsin x + arccos x = π/2".
+Miền giá trị hàm ngược is a thing called "arcsin thuộc [-π/2, π/2], arccos thuộc [0, π], arctan thuộc (-π/2, π/2)".
+
+Góc bù leads to Phương trình sin for nghiệm thứ hai nằm ở góc phần tư thứ hai.
+Góc đối leads to Phương trình cos for nghiệm thứ hai là điểm đối xứng.
+Tuần hoàn leads to Phương trình tan for tan lặp lại sau mỗi nửa vòng.
+Góc phụ leads to Arcsin cộng arccos for "áp dụng với x = sin y".
+
+// ---------------------------------------------------------------------------
+// 12. Cẩm nang: bắt đầu từ bài toán, tìm công cụ
+// ---------------------------------------------------------------------------
+Cẩm nang is a thing called "12. Cẩm nang giải bài".
+Cẩm nang contains Rút gọn, Chứng minh, Giá trị chính xác, Giải phương trình, Lớn nhất nhỏ nhất, Hạ bậc bài toán and Giải tam giác.
+
+Rút gọn is a step called Rút gọn biểu thức.
+Chứng minh is a step called Chứng minh đẳng thức.
+Giá trị chính xác is a step called Tính giá trị chính xác.
+Giải phương trình is a step called Giải phương trình lượng giác.
+Lớn nhất nhỏ nhất is a step called "Tìm giá trị lớn nhất, nhỏ nhất".
+Hạ bậc bài toán is a step called "Hạ bậc (tích phân, giới hạn)".
+Giải tam giác is a step called Giải tam giác.
+
+// Rút gọn
+Rút gọn uses Pythagore cơ bản when "sin² + cos² đi cùng".
+Rút gọn uses Sin nhân đôi when xuất hiện 2 sin a cos a.
+Rút gọn uses Cos nhân đôi when "xuất hiện cos² - sin²".
+Rút gọn uses Định nghĩa tan when "có tan, cot, sec, csc".
+Rút gọn uses Góc đối when góc có dấu âm.
+
+// Chứng minh đẳng thức
+Chứng minh uses Định nghĩa tan when "có tan, cot, sec, csc".
+Chứng minh uses Pythagore cơ bản when có bình phương.
+Chứng minh uses Nhóm cộng trừ góc when có tổng hoặc hiệu của hai góc.
+Chứng minh uses Nhóm nhân đôi nhân ba when có 2a đi cùng a.
+Chứng minh uses Nhóm tích tổng when "tổng hoặc tích sin, cos".
+
+// Giá trị chính xác
+Giá trị chính xác uses Góc đặc biệt when "góc là 0°, 30°, 45°, 60° hoặc 90°".
+Giá trị chính xác uses Nhóm đối phụ bù when "góc lớn hơn 90°: đưa về góc phần tư thứ nhất".
+Giá trị chính xác uses Nhóm cộng trừ góc when "góc 15°, 75°, 105°".
+Giá trị chính xác uses Nhóm góc chia đôi when "góc bằng nửa một góc đặc biệt, ví dụ 22,5°".
+
+// Giải phương trình
+Giải phương trình uses Pythagore cơ bản when "sin² và cos² lẫn nhau".
+Giải phương trình uses Cos nhân đôi theo sin when cos 2x lẫn với sin x.
+Giải phương trình uses Cos nhân đôi theo cos when cos 2x lẫn với cos x.
+Giải phương trình uses Sin nhân đôi when "sin 2x lẫn với cos x: đặt cos x làm nhân tử chung".
+Giải phương trình uses Tổng sin thành tích when "sin x + sin y".
+Giải phương trình uses Tổng cos thành tích when tổng hai cos bằng 0 hoặc bằng một tích.
+Giải phương trình uses Góc phụ trợ when "a sin x + b cos x = c".
+Giải phương trình uses Nhóm phương trình when viết họ nghiệm.
+
+// Lớn nhất, nhỏ nhất
+Lớn nhất nhỏ nhất uses Góc phụ trợ when "a sin x + b cos x".
+Lớn nhất nhỏ nhất uses Cos nhân đôi theo sin when cos 2x và sin x.
+
+// Hạ bậc
+Hạ bậc bài toán uses Nhóm hạ bậc when "sin² hoặc cos² của x".
+Hạ bậc bài toán uses Nhóm tích tổng when tích của sin và cos với các góc khác nhau.
+Hạ bậc bài toán uses Cos nhân đôi theo cos when "cos 2x và cos x: đưa về tam thức bậc hai theo cos x".
+
+// Giải tam giác
+Giải tam giác uses Tổng ba góc when biết hai góc.
+Giải tam giác uses Định lý sin when biết một cạnh và góc đối diện với nó.
+Giải tam giác uses Định lý cos when "hai cạnh và góc xen giữa, hoặc ba cạnh".
+Giải tam giác uses Diện tích tam giác when diện tích từ hai cạnh và góc xen giữa.
+
+Show everything.

@@ -1,0 +1,73 @@
+Graph Insurance Motivation.
+Use ArchiMate.
+
+// People and groups who care about the insurer
+Customer Community is a stakeholder.
+Shareholder is a stakeholder.
+Insurance Regulator is a stakeholder.
+Claims Director is a stakeholder.
+
+// What drives them
+Claims Cost Pressure is a driver.
+Customer Expectations is a driver.
+Regulatory Scrutiny is a driver.
+
+// What we find when we look at each driver
+High Claims Leakage is an assessment.
+Slow Claim Settlement is an assessment.
+Open Audit Findings is an assessment.
+
+// What the insurer wants
+Reduce Claims Cost is a goal.
+Improve Customer Experience is a goal.
+Stay Compliant is a goal.
+
+// The end results that show a goal is met
+Lower Claims Leakage is an outcome.
+Faster Claim Settlement is an outcome.
+Clean Audit Result is an outcome.
+
+// Rules that guide every decision
+Fair Claims Handling is a principle.
+Privacy By Design is a principle.
+
+// What the business and its systems must do
+Real Time Fraud Scoring is a requirement.
+Automated Claim Intake is a requirement.
+Explainable Claim Decisions is a requirement.
+Complete Audit Trail is a requirement.
+
+// A driver is a concern of a stakeholder
+Shareholder is associated with Claims Cost Pressure.
+Claims Director is associated with Claims Cost Pressure.
+Customer Community is associated with Customer Expectations.
+Insurance Regulator is associated with Regulatory Scrutiny.
+
+// A driver pushes an assessment, an assessment pushes a goal
+Claims Cost Pressure influences High Claims Leakage.
+Customer Expectations influences Slow Claim Settlement.
+Regulatory Scrutiny influences Open Audit Findings.
+High Claims Leakage influences Reduce Claims Cost.
+Slow Claim Settlement influences Improve Customer Experience.
+Open Audit Findings influences Stay Compliant.
+
+// A stakeholder also pushes a goal directly
+Insurance Regulator influences Stay Compliant.
+
+// Outcomes and principles realize goals
+Lower Claims Leakage realizes Reduce Claims Cost.
+Faster Claim Settlement realizes Improve Customer Experience.
+Clean Audit Result realizes Stay Compliant.
+Fair Claims Handling realizes Improve Customer Experience.
+Privacy By Design realizes Stay Compliant.
+
+// Requirements realize outcomes and principles
+Real Time Fraud Scoring realizes Lower Claims Leakage.
+Automated Claim Intake realizes Faster Claim Settlement.
+Complete Audit Trail realizes Clean Audit Result.
+Explainable Claim Decisions realizes Fair Claims Handling.
+
+// A principle limits a requirement
+Privacy By Design influences Real Time Fraud Scoring.
+
+Show Stay Compliant as ArchiMate.

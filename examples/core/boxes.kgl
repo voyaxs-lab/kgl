@@ -1,0 +1,33 @@
+Graph boxes.
+
+// Case 1: box to sibling box
+Shop is a system.
+Shop contains Web and Api.
+Web is a part.
+Api is a part.
+Bank is a system.
+Bank contains Ledger.
+Ledger is a part.
+Shop uses Bank.
+
+// Case 2: node to box and box to node
+Customer is a person.
+Customer uses Shop.
+Bank uses Mailer.
+Mailer is a service.
+
+// Case 3: box to its own child, and child to its own box
+Shop uses Api.
+Ledger uses Bank.
+
+// Case 4: nested box to a box outside its parent
+Api contains Orders.
+Orders is a part.
+Api uses Ledger.
+
+// Case 5: box to a box nested inside another box
+Customer uses Api.
+
+// Case 6: two lines between the same two boxes, with labels
+Bank calls Shop.
+Api uses Bank.

@@ -1,0 +1,40 @@
+// An online shop's checkout as an EventStorming board. Events lead
+// to one another on the timeline; a user or a policy issues a command, an
+// aggregate handles it and raises an event; a bounded context is a box.
+
+Graph Checkout Board.
+Use EventStorming.
+Draw left to right.
+
+Customer is a user.
+Cart, Order and Payment are aggregates.
+Add Item, Place Order and Charge Card are commands.
+Item Added, Order Placed, Payment Taken and Payment Failed are domain events.
+Charge On Order is a policy.
+Order Summary is a read model.
+Card Gateway is an external system.
+Stock Unclear is a hot spot.
+Sales and Billing are bounded contexts.
+
+Customer issues Add Item and Place Order.
+Cart handles Add Item.
+Cart raises Item Added.
+Order handles Place Order.
+Order raises Order Placed.
+Order Placed updates Order Summary.
+Customer reads from Order Summary.
+Charge On Order reacts to Order Placed.
+Charge On Order issues Charge Card.
+Payment handles Charge Card.
+Payment raises Payment Taken.
+Card Gateway raises Payment Failed.
+Item Added leads to Order Placed.
+Order Placed leads to Payment Taken.
+Stock Unclear questions Order.
+
+Sales contains Cart, Order, Place Order, Add Item, Item Added, Order Placed and Order Summary.
+Billing contains Payment, Charge On Order, Charge Card and Payment Taken.
+
+Show process.
+Show design of Order.
+Show contexts.

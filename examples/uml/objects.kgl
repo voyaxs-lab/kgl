@@ -1,0 +1,27 @@
+Graph Order Snapshot.
+Use UML.
+Draw left to right.
+
+Order is a class with id as int, status as string and total as float.
+Order Line is a class with qty as int and price as float.
+Customer is a class with name as string.
+Product is a class with sku as string and title as string.
+
+order1 is an object.
+order1 is an instance of Order.
+order1 has values id is 1001, status is open and total is 19.99.
+cust is an object.
+cust is an instance of Customer.
+cust has values name is "Ada Lovelace".
+line1 is an object.
+line1 is an instance of Order Line.
+line1 has values qty is 2 and price is 9.99.
+book is an object.
+book is an instance of Product.
+book has values sku is BN-220 and title is "The Hobbit".
+
+order1 has one cust for placed by.
+order1 has many line1 for lines.
+line1 has one book for references.
+
+Show objects.

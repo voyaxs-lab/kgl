@@ -1,0 +1,74 @@
+Graph Insurance Applications.
+Use ArchiMate.
+
+// The systems that run insurance work
+Policy Admin System is an application component.
+Claims System is an application component.
+Billing System is an application component.
+CRM System is an application component.
+Customer Portal is an application component.
+Rating Engine is an application component.
+Fraud Detection System is an application component.
+Document Management System is an application component.
+
+// What the systems offer to each other
+Policy Maintenance Service is an application service.
+Claim Registration Service is an application service.
+Payment Collection Service is an application service.
+Customer Profile Service is an application service.
+Premium Rating Service is an application service.
+Fraud Scoring Service is an application service.
+Document Storage Service is an application service.
+
+// How the services are reached
+Claims API is an application interface.
+Fraud Scoring API is an application interface.
+
+// The data the systems keep
+Policy is a data object.
+Claim is a data object.
+Customer is a data object.
+Payment is a data object.
+
+// Each system provides its services
+Policy Admin System realizes Policy Maintenance Service.
+Claims System realizes Claim Registration Service.
+Billing System realizes Payment Collection Service.
+CRM System realizes Customer Profile Service.
+Rating Engine realizes Premium Rating Service.
+Fraud Detection System realizes Fraud Scoring Service.
+Document Management System realizes Document Storage Service.
+
+// Some services are reached through an interface of the system
+Claims System is composed of Claims API.
+Fraud Detection System is composed of Fraud Scoring API.
+Claims API is assigned to Claim Registration Service.
+Fraud Scoring API is assigned to Fraud Scoring Service.
+
+// Which system is served by which service
+Claim Registration Service serves Customer Portal.
+Customer Profile Service serves Customer Portal.
+Policy Maintenance Service serves Customer Portal.
+Premium Rating Service serves Policy Admin System.
+Fraud Scoring Service serves Claims System.
+
+// Data flowing from system to system
+Customer Portal flows to Claims System for claim submissions.
+CRM System flows to Policy Admin System for customer changes.
+Rating Engine flows to Policy Admin System for premiums.
+Policy Admin System flows to Billing System for premium invoices.
+Claims System flows to Billing System for claim payments.
+Claims System flows to Document Management System for claim documents.
+
+// What each system reads and writes
+Policy Admin System accesses Policy for read and write.
+Claims System accesses Claim for read and write.
+Billing System accesses Payment for read and write.
+CRM System accesses Customer for read and write.
+Fraud Detection System accesses Claim for read.
+
+// How the data relate
+Claim is associated with Policy.
+Policy is associated with Customer.
+
+Show Claims System as ArchiMate.

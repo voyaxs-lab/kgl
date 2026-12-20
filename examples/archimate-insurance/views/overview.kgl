@@ -1,0 +1,15 @@
+// The whole model, layer above layer. This file imports every layer file and
+// only chooses how to look at them.
+
+Use "../application/claims-support.kgl".
+Use "../application/components.kgl".
+Use "../business/actors-roles.kgl".
+Use "../business/processes/claims.kgl".
+Use "../business/products.kgl".
+Use "../motivation/stakeholders.kgl".
+Use "../strategy/capabilities.kgl".
+
+Graph Insurance Overview.
+Use ArchiMate.
+
+Show layered.

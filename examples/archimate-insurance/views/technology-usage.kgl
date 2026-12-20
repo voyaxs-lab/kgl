@@ -1,0 +1,12 @@
+// How the application layer sits on the technology layer: the nodes and their
+// system software, the network, the platform and integration services, and the
+// deployable packages that realize the application components.
+
+Use "../application/components.kgl".
+Use "../technology/integration.kgl".
+Use "../technology/platform.kgl".
+
+Graph Insurance Technology Usage.
+Use ArchiMate.
+
+Show technology usage.

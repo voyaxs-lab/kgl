@@ -1,0 +1,44 @@
+Graph Insurance Claims Support.
+Use ArchiMate.
+
+// How the application layer supports the claims process: the one place where
+// the two layers meet. Each name is declared again, so the file reads on its own.
+
+// Business side
+"First Notice Of Loss" is a business process.
+Assess Claim is a business process.
+Investigate Fraud is a business process.
+Settle Claim is a business process.
+Close Claim is a business process.
+Policyholder is a business role.
+Claims Handler is a business role.
+Fraud Investigator is a business role.
+Claim Notice is a business object.
+Payment Order is a business object.
+
+// Application side
+Customer Portal is an application component.
+Claim Registration Service is an application service.
+Fraud Scoring Service is an application service.
+Payment Collection Service is an application service.
+Document Storage Service is an application service.
+Claim is a data object.
+Payment is a data object.
+
+// An application service serves the step that uses it
+Claim Registration Service serves "First Notice Of Loss".
+Claim Registration Service serves Assess Claim.
+Fraud Scoring Service serves Investigate Fraud.
+Payment Collection Service serves Settle Claim.
+Document Storage Service serves Close Claim.
+
+// And the people who do the work
+Customer Portal serves Policyholder.
+Claim Registration Service serves Claims Handler.
+Fraud Scoring Service serves Fraud Investigator.
+
+// A data object is the stored form of a business object
+Claim realizes Claim Notice.
+Payment realizes Payment Order.
+
+Show Claim Registration Service as ArchiMate.

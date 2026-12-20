@@ -1,0 +1,16 @@
+// Symbol style of uml/door-states.kgl (same graph). Core symbols only where a verb has one.
+
+Graph Door States.
+Use UML.
+Draw left to right.
+
+Open, Closed and Locked are states.
+
+Start at Open.
+Open -> Closed when push.
+Closed -> Open when pull.
+Closed -> Locked when engage.
+Locked -> Closed when release.
+End at Locked.
+
+Show states.

@@ -1,0 +1,15 @@
+// Word style of the graph in generic/web-tiers-symbols.kgl (same graph).
+Graph Web Tiers.
+Draw top to bottom.
+
+// No group syntax: containment draws the boxes.
+Frontend contains Browser and Single Page App.
+Backend contains API Server, Auth Service and Redis.
+
+Browser leads to Single Page App then API Server then Auth Service.
+API Server uses Redis.
+
+Redis is a store.
+
+Place Redis below API Server.
+Show everything.

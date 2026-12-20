@@ -1,0 +1,49 @@
+Graph Insurance Products.
+Use ArchiMate.
+
+// The products the insurer sells
+Motor Insurance is a product.
+Home Insurance is a product.
+Life Insurance is a product.
+
+// The contracts that come with them
+Insurance Contract is a contract.
+Motor Policy is a contract.
+Home Policy is a contract.
+Life Policy is a contract.
+Policy Document is a representation.
+
+// The claims service every product builds on, and what each product offers
+Claims Settlement Service is a business service.
+Motor Claims Service is a business service.
+Home Claims Service is a business service.
+Roadside Assistance Service is a business service.
+Home Emergency Repair Service is a business service.
+Death Benefit Payout Service is a business service.
+
+// The customer of the products
+Policyholder is a business role.
+
+// A product is made of its contract and its own services
+Motor Insurance aggregates Motor Policy, Motor Claims Service and Roadside Assistance Service.
+Home Insurance aggregates Home Policy, Home Claims Service and Home Emergency Repair Service.
+Life Insurance aggregates Life Policy and Death Benefit Payout Service.
+
+// Every policy is a kind of insurance contract
+Motor Policy is a specialization of Insurance Contract.
+Home Policy is a specialization of Insurance Contract.
+Life Policy is a specialization of Insurance Contract.
+
+// Every claims payout is a kind of claims settlement
+Motor Claims Service is a specialization of Claims Settlement Service.
+Home Claims Service is a specialization of Claims Settlement Service.
+Death Benefit Payout Service is a specialization of Claims Settlement Service.
+
+// The policy document is the form the contract takes
+Policy Document realizes Insurance Contract.
+
+// Who the services and contracts are for
+Claims Settlement Service serves Policyholder.
+Insurance Contract is associated with Policyholder.
+
+Show Motor Insurance as ArchiMate.

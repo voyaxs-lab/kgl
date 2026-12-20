@@ -1,0 +1,30 @@
+// An order-processing flow as a UML activity diagram, with a decision, a fork,
+// a join and a merge. The shape follows the first example of the Mermaid
+// flowchart documentation (MIT): a start, a decision with two ways out, a step
+// that loops back. Here it is written as sentences.
+// `Start at` and `End at` give the initial and final nodes; a guard is `when`.
+
+Graph Order Processing.
+Use UML.
+
+Receive Order, Check Stock, Restock, Take Payment, Pack Items and Ship Order are activities.
+Retry is a merge node.
+Available is a decision node.
+Fulfil is a fork node.
+Fulfilled is a join node.
+
+Start at Receive Order.
+Receive Order leads to Retry.
+Retry leads to Check Stock.
+Check Stock leads to Available.
+Available leads to Fulfil when in stock.
+Available leads to Restock when out of stock.
+Restock leads to Retry.
+Fulfil leads to Take Payment.
+Fulfil leads to Pack Items.
+Take Payment leads to Fulfilled.
+Pack Items leads to Fulfilled.
+Fulfilled leads to Ship Order.
+End at Ship Order.
+
+Show activities.

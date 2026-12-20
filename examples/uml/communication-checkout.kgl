@@ -1,0 +1,16 @@
+Graph Shop Checkout.
+Use UML.
+
+Customer is an actor.
+Shop and Warehouse are components.
+
+Checkout goes as follows.
+  Customer calls Shop for place order.
+  Loop for each item.
+    Shop calls Warehouse for reserve.
+    Warehouse replies to Shop for reserved.
+  End loop.
+  Shop replies to Customer for order placed.
+End Checkout.
+
+Show communication of Checkout.

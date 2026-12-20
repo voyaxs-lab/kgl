@@ -1,0 +1,15 @@
+// How the application components work together: the services they offer, the
+// interfaces they expose, the data they keep and the flows between them.
+// Claims System is where the claims path leaves the applications: it goes
+// deeper into the technology platform it runs on. A link needs the node to be
+// named in the file that writes it, so the system is declared here again.
+
+Use "../application/components.kgl".
+
+Graph Insurance Application Cooperation.
+Use ArchiMate.
+
+Claims System is an application component.
+Claims System is detailed in "../technology/platform.kgl".
+
+Show application cooperation.

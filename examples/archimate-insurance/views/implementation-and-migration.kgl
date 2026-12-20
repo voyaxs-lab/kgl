@@ -1,0 +1,10 @@
+// How the target state is reached: the plateaus, the gaps between them, the
+// work packages that close the gaps, the deliverables, the go-live events and
+// the application components the deliverables realize.
+
+Use "../implementation/roadmap.kgl".
+
+Graph Insurance Implementation And Migration.
+Use ArchiMate.
+
+Show implementation and migration.

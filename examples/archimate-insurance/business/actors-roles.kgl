@@ -1,0 +1,47 @@
+Graph Insurance Actors And Roles.
+Use ArchiMate.
+
+// The insurer and its departments
+Insurer is a business actor.
+Claims Department is a business actor.
+Special Investigations Unit is a business actor.
+Underwriting Department is a business actor.
+Customer Service Centre is a business actor.
+
+// People and firms outside the insurer
+Private Customer is a business actor.
+Business Customer is a business actor.
+Broker Firm is a business actor.
+Sales Agency is a business actor.
+
+// Roles that actors play in insurance work
+Policyholder is a business role.
+Broker is a business role.
+Insurance Agent is a business role.
+Claims Handler is a business role.
+Fraud Investigator is a business role.
+Underwriter is a business role.
+Policy Administrator is a business role.
+
+// Organisation structure: a whole is made of its parts
+Insurer is composed of Claims Department, Underwriting Department and Customer Service Centre.
+Claims Department is composed of Special Investigations Unit.
+
+// Each actor is assigned to the role it plays
+Private Customer is assigned to Policyholder.
+Business Customer is assigned to Policyholder.
+Broker Firm is assigned to Broker.
+Sales Agency is assigned to Insurance Agent.
+Claims Department is assigned to Claims Handler.
+Special Investigations Unit is assigned to Fraud Investigator.
+Underwriting Department is assigned to Underwriter.
+Customer Service Centre is assigned to Policy Administrator.
+
+// Who works for whom
+Broker serves Policyholder.
+Insurance Agent serves Policyholder.
+Claims Handler serves Policyholder.
+Underwriter serves Broker.
+Fraud Investigator serves Claims Handler.
+
+Show Policyholder as ArchiMate.

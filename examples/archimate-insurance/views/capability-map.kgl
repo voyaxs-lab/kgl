@@ -1,0 +1,9 @@
+// What the insurer is able to do: capabilities, nested as parts of bigger ones,
+// and the resources they draw on.
+
+Use "../strategy/capabilities.kgl".
+
+Graph Insurance Capability Map.
+Use ArchiMate.
+
+Show capability map.

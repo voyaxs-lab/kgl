@@ -1,0 +1,48 @@
+// Layer 1, owner: BA / BO. Business words only: no screens, URLs, test names or class names.
+Graph checkout spec.
+Use Spec.
+
+// 1. Glossary: the capitalized words a step may use
+Customer, Cart, Order, Receipt and Refund are terms.
+Cart is a term described as the items a Customer means to buy.
+
+// 2. Feature, requirements and acceptance criteria
+Checkout is a feature called Checkout and pay.
+REQ-CHECKOUT-001 is a requirement called "Pay for a Cart".
+REQ-CHECKOUT-002 is a requirement called Refund an Order.
+AC-CHECKOUT-001 is an acceptance criterion described as a Customer pays by card and gets a Receipt.
+AC-CHECKOUT-002 is an acceptance criterion described as a declined card places no Order.
+AC-CHECKOUT-003 is an acceptance criterion described as a Refund is accepted within 30 days.
+REQ-CHECKOUT-001 contains AC-CHECKOUT-001 and AC-CHECKOUT-002.
+REQ-CHECKOUT-002 contains AC-CHECKOUT-003.
+
+// 3. Shared starting point for every scenario of the feature
+Checkout goes as follows.
+  Given the Customer is signed in.
+  And the Cart has 2 items.
+End Checkout.
+
+// 4. Scenarios: one behaviour, one acceptance criterion, one When
+Checkout contains CHECKOUT-001, CHECKOUT-002 and CHECKOUT-003.
+CHECKOUT-001 is a scenario called "Pay by card" that covers AC-CHECKOUT-001 goes as follows.
+  When the Customer pays by card.
+  Then an Order is placed.
+  And the Customer gets a Receipt.
+End CHECKOUT-001.
+
+CHECKOUT-002 is a scenario called "Card is declined" that covers AC-CHECKOUT-002 goes as follows.
+  Given the card is declined by the bank.
+  When the Customer pays by card.
+  Then no Order is placed.
+  And the Cart is kept.
+End CHECKOUT-002.
+
+CHECKOUT-003 is a scenario called "Refund within 30 days" that covers AC-CHECKOUT-003 goes as follows.
+  Given an Order was placed 10 days ago.
+  When the Customer asks for a Refund.
+  Then the Refund is accepted.
+  But the Receipt stays readable.
+End CHECKOUT-003.
+
+Show scenarios of Checkout.
+Show glossary.

@@ -1,0 +1,24 @@
+// A cash machine as a UML use case diagram. The subsystem is the system
+// boundary: `contains` draws it as a box around its use cases. An actor
+// `participates in` a use case; `includes` and `extends` run between use cases
+// (`Withdraw Cash includes Authenticate`, `Print Receipt extends Withdraw Cash`).
+
+Graph ATM Use Cases.
+Use UML.
+Draw left to right.
+
+Customer and Bank are actors.
+ATM is a subsystem.
+Withdraw Cash, Check Balance, Authenticate, Print Receipt and Report Failure are usecases.
+
+ATM contains Withdraw Cash, Check Balance, Authenticate, Print Receipt and Report Failure.
+
+Customer participates in Withdraw Cash and Check Balance.
+Bank participates in Authenticate.
+
+Withdraw Cash includes Authenticate.
+Check Balance includes Authenticate.
+Print Receipt extends Withdraw Cash.
+Report Failure extends Authenticate.
+
+Show usecases.

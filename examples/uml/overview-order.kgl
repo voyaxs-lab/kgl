@@ -1,0 +1,35 @@
+Graph Order Flow.
+Use UML.
+
+Customer is an actor.
+Shop, Gateway and Warehouse are components.
+
+Checkout goes as follows.
+  Customer calls Shop for place order.
+  Shop replies to Customer for accepted.
+End Checkout.
+
+Take Payment goes as follows.
+  Shop calls Gateway for charge.
+  Gateway replies to Shop for approved.
+End Take Payment.
+
+Ship goes as follows.
+  Shop sends to Warehouse for ship.
+End Ship.
+
+Cancel goes as follows.
+  Shop sends to Customer for cancelled.
+End Cancel.
+
+Paid is a decision node.
+
+Start at Checkout.
+Checkout leads to Take Payment.
+Take Payment leads to Paid.
+Paid leads to Ship when approved.
+Paid leads to Cancel when declined.
+End at Ship.
+End at Cancel.
+
+Show overviews.

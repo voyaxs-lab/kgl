@@ -1,0 +1,58 @@
+// The insurance model from above: the entry point to open first.
+//
+// This file declares a few summary nodes, one or two for each layer, and says
+// where each one goes deeper with `is detailed in`. It imports nothing: an
+// import would pull every node of a file in here, and a detail link does not
+// merge its target. Each target is a complete graph on its own.
+
+Graph Insurance Model.
+Use ArchiMate.
+
+// Strategy: the main capabilities
+Policy Management is a capability.
+Claims Management is a capability.
+Customer Management is a capability.
+
+// Motivation: what the insurer wants
+Reduce Claims Cost is a goal.
+Improve Customer Experience is a goal.
+Stay Compliant is a goal.
+
+// Business: who does the work, and the claims process in three steps
+Insurer is a business actor.
+Policyholder is a business role.
+Claims Handler is a business role.
+"First Notice Of Loss" is a business process.
+Assess Claim is a business process.
+Settle Claim is a business process.
+
+// Application: the main systems
+Customer Portal is an application component.
+Policy Admin System is an application component.
+Claims System is an application component.
+Billing System is an application component.
+
+// How the layers meet
+"First Notice Of Loss", Assess Claim and Settle Claim realizes Claims Management.
+Claims Management influences Reduce Claims Cost.
+Claims Handler serves Policyholder.
+Claims Handler is assigned to "First Notice Of Loss".
+Claims Handler is assigned to Assess Claim.
+Claims Handler is assigned to Settle Claim.
+"First Notice Of Loss" triggers Assess Claim.
+Assess Claim triggers Settle Claim when the claim is clear.
+Customer Portal serves Policyholder.
+Customer Portal flows to Claims System for claim submissions.
+Claims System flows to Billing System for claim payments.
+Policy Admin System flows to Billing System for premium invoices.
+
+// Where to go deeper. A node has one link, in the whole model too, so the
+// links further down the path sit on other nodes (see the README): Claims
+// System, for one, has its link in views/application-cooperation.kgl.
+Policy Management, Claims Management and Customer Management are detailed in "views/capability-map.kgl", view "capability map".
+Reduce Claims Cost, Improve Customer Experience and Stay Compliant are detailed in "views/motivation.kgl", view "motivation".
+Insurer, Policyholder and Claims Handler are detailed in "business/actors-roles.kgl".
+"First Notice Of Loss", Assess Claim and Settle Claim are detailed in "views/claims-end-to-end.kgl", view "business process cooperation".
+Customer Portal, Policy Admin System and Billing System are detailed in "views/application-cooperation.kgl", view "application cooperation".
+
+Show layered.

@@ -1,0 +1,59 @@
+Graph Insurance Claims Process.
+Use ArchiMate.
+
+// A business event starts the process, another one ends it
+Loss Reported is a business event.
+Claim Closed is a business event.
+
+// The claims process, one step after another
+"First Notice Of Loss" is a business process.
+Assess Claim is a business process.
+Investigate Fraud is a business process.
+Settle Claim is a business process.
+Close Claim is a business process.
+
+// The service the process gives to the customer
+Claims Settlement Service is a business service.
+
+// Roles that do the work
+Policyholder is a business role.
+Claims Handler is a business role.
+Fraud Investigator is a business role.
+
+// Business objects the steps work on
+Claim Notice is a business object.
+Damage Assessment is a business object.
+Fraud Report is a business object.
+Payment Order is a business object.
+
+// Order of the steps
+Loss Reported triggers "First Notice Of Loss".
+"First Notice Of Loss" triggers Assess Claim.
+Assess Claim triggers Investigate Fraud when fraud is suspected.
+Assess Claim triggers Settle Claim when the claim is clear.
+Investigate Fraud triggers Settle Claim.
+Settle Claim triggers Close Claim.
+Close Claim triggers Claim Closed.
+
+// The process gives the service
+Settle Claim realizes Claims Settlement Service.
+
+// Who does each step
+Policyholder is assigned to "First Notice Of Loss".
+Claims Handler is assigned to "First Notice Of Loss".
+Claims Handler is assigned to Assess Claim.
+Fraud Investigator is assigned to Investigate Fraud.
+Claims Handler is assigned to Settle Claim.
+Claims Handler is assigned to Close Claim.
+
+// What each step reads and writes
+"First Notice Of Loss" accesses Claim Notice for write.
+Assess Claim accesses Claim Notice for read.
+Assess Claim accesses Damage Assessment for write.
+Investigate Fraud accesses Damage Assessment for read.
+Investigate Fraud accesses Fraud Report for write.
+Settle Claim accesses Fraud Report for read.
+Settle Claim accesses Payment Order for write.
+Close Claim accesses Payment Order for read.
+
+Show Settle Claim as ArchiMate.

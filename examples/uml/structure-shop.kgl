@@ -1,0 +1,17 @@
+Graph Shop Structure.
+Use UML.
+Draw left to right.
+
+Web Shop, Basket, Catalog and Cart are components.
+Cart API and Payment API are interfaces.
+Cart Port and Catalog Port are ports.
+
+Web Shop contains Basket and Catalog.
+Basket is an instance of Cart.
+Basket contains Cart Port.
+Catalog contains Catalog Port.
+Cart Port implements Cart API.
+Catalog Port depends on Payment API.
+Cart Port sends to Basket.
+
+Show structure of Web Shop.

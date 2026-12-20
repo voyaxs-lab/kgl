@@ -1,0 +1,30 @@
+// An online shop as a UML deployment diagram. A device is hardware; an
+// execution environment runs software on it; an artifact is a file that is
+// deployed on one (`Shop Jar is assigned to Tomcat`). `contains` draws a 3D box
+// inside a 3D box. A device and an environment are UML nodes; ArchiMate has a
+// `node`, a `device` and an `artifact` too, so a document that loads both
+// writes `a UML node` or `an ArchiMate node`.
+
+Graph Shop Deployment.
+Use UML.
+Draw top to bottom.
+
+Customer Laptop, Web Server, Application Server and Database Server are devices.
+Browser, Reverse Proxy, Tomcat and PostgreSQL are execution environments.
+Static Site, Shop Jar, Order Jar and Shop Schema are artifacts.
+
+Customer Laptop contains Browser.
+Web Server contains Reverse Proxy.
+Application Server contains Tomcat.
+Database Server contains PostgreSQL.
+
+Static Site is assigned to Reverse Proxy.
+Shop Jar is assigned to Tomcat.
+Order Jar is assigned to Tomcat.
+Shop Schema is assigned to PostgreSQL.
+
+Customer Laptop calls Web Server using HTTPS.
+Web Server calls Application Server using HTTP.
+Application Server calls Database Server using JDBC.
+
+Show deployments.

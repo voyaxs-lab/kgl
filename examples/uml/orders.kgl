@@ -1,0 +1,14 @@
+Graph Orders.
+
+Order is a class with id as int, status as string and total as float.
+Order Line is a class with qty as int and price as float.
+Customer is a class with name as string and email as string.
+Product is a class with sku as string and title as string.
+Shippable is an interface that can ship.
+
+Order contains Order Line.
+Order has one Customer for placed by.
+Order Line has one Product for references.
+Order implements Shippable.
+
+Show classes.

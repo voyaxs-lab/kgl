@@ -1,0 +1,10 @@
+Graph Greeting.
+Use UML.
+
+Greeting goes as follows.
+  Alice calls John for "Hello John, how are you?".
+  John replies to Alice for "Great!".
+  Alice sends to John for "See you later!".
+End Greeting.
+
+Show sequence of Greeting.

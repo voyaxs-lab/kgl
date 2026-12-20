@@ -1,0 +1,40 @@
+Graph Insurance Technology Integration.
+Use ArchiMate.
+
+// The integration infrastructure: system software that runs on the Kubernetes
+// cluster of the platform. The node is declared again so the file reads on its own.
+Kubernetes Cluster is a node.
+API Gateway is a system software.
+Event Bus is a system software.
+Batch Scheduler is a system software.
+Kubernetes Cluster is composed of API Gateway.
+Kubernetes Cluster is composed of Event Bus.
+Kubernetes Cluster is composed of Batch Scheduler.
+
+// The integration services the software realizes
+API Routing Service is a technology service.
+Event Delivery Service is a technology service.
+Batch Execution Service is a technology service.
+API Gateway realizes API Routing Service.
+Event Bus realizes Event Delivery Service.
+Batch Scheduler realizes Batch Execution Service.
+
+// The application interfaces and components that use the integration services
+Claims API is an application interface.
+Fraud Scoring API is an application interface.
+Claims System is an application component.
+Billing System is an application component.
+Customer Portal is an application component.
+Rating Engine is an application component.
+
+// Calls reach the systems through the API gateway
+API Routing Service serves Claims API.
+API Routing Service serves Fraud Scoring API.
+API Routing Service serves Customer Portal.
+
+// Events published by the claims and billing systems travel over the event bus
+Event Delivery Service serves Claims System.
+Event Delivery Service serves Billing System.
+
+// Batch jobs of the rating engine are run by the scheduler
+Batch Execution Service serves Rating Engine.

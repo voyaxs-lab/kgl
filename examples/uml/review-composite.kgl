@@ -1,0 +1,22 @@
+// Mermaid composite state example (Draft, Review, Published) in KGL.
+// Review contains Screening and Decision: `contains` draws Review as a box.
+// Mermaid's inner [*] markers (start and end inside Review) are not expressed:
+// `Start at` and `End at` are graph-wide, one start per graph, so the inner
+// markers are left out. Only the outer ones are written.
+
+Graph Review Process.
+Use UML.
+Draw left to right.
+
+Draft, Submitted, Review, Screening, Decision and Published are states.
+Review contains Screening and Decision.
+
+Start at Draft.
+Draft leads to Submitted when submit.
+Submitted leads to Review.
+Screening leads to Decision.
+Review leads to Published when approved.
+Review leads to Draft when rejected.
+End at Published.
+
+Show states.

@@ -1,0 +1,43 @@
+Graph Insurance Implementation Roadmap.
+Use ArchiMate.
+
+// The states the platform is in. One plateau triggers the next.
+Current State is a plateau.
+Target State is a plateau.
+Current State triggers Target State.
+
+// What is missing between the two
+Fraud Detection Gap is a gap.
+Claims Modernisation Gap is a gap.
+Fraud Detection Gap is associated with Current State.
+Fraud Detection Gap is associated with Target State.
+Claims Modernisation Gap is associated with Current State.
+Claims Modernisation Gap is associated with Target State.
+
+// The systems the work changes
+Fraud Detection System is an application component.
+Claims System is an application component.
+
+// The work that closes each gap
+Build Fraud Detection Work Package is a work package.
+Modernise Claims System Work Package is a work package.
+Build Fraud Detection Work Package is associated with Fraud Detection Gap.
+Modernise Claims System Work Package is associated with Claims Modernisation Gap.
+
+// The result of the work: a release of the system, which also completes the target state
+Fraud Detection System Release is a deliverable.
+Claims System Release is a deliverable.
+Build Fraud Detection Work Package realizes Fraud Detection System Release.
+Modernise Claims System Work Package realizes Claims System Release.
+Fraud Detection System Release realizes Fraud Detection System.
+Claims System Release realizes Claims System.
+Fraud Detection System Release realizes Target State.
+Claims System Release realizes Target State.
+
+// The moment each piece of work ends
+Fraud Detection Go-Live is an implementation event.
+Claims System Go-Live is an implementation event.
+Build Fraud Detection Work Package triggers Fraud Detection Go-Live.
+Modernise Claims System Work Package triggers Claims System Go-Live.
+Fraud Detection Go-Live triggers Target State.
+Claims System Go-Live triggers Target State.

@@ -1,0 +1,28 @@
+Graph ledger.
+Use C4.
+Use UML.
+Use EventStorming.
+
+// One node of every core kind: thing, person, system, part, service, store, data, step, event
+Notes is a thing.
+Customer is a person.
+Shop is a system.
+Web is a part.
+Pricing is a service.
+Orders Db is a store.
+Order Form is a data.
+Checkout is a step.
+Payment Taken is an event.
+
+// Kinds that refine a core kind
+Shop Api is a container.
+Order is a class.
+Support Agent is an actor.
+Order Placed is a domain event.
+
+// Facts between them
+Shop contains Web.
+Customer uses Web.
+Web uses Pricing.
+Pricing reads from Orders Db.
+Checkout uses Payment Taken.

@@ -1,0 +1,25 @@
+// Symbol style of c4/shop.kgl (same graph). Core symbols only where a verb has one.
+
+// A generic sketch first, then refinement. The first block is already a
+// valid graph; the second adds kinds and views without editing it.
+
+Graph Shop.
+
+Customer -.-> Web App for browsing.
+Web App calls Order Service using HTTPS.
+Order Service -.-> Payment Service.
+Order Service writes to Order Database.
+Order has many Order Lines.
+
+Customer is a person.
+Shop is a software system.
+Shop *-> Web App, Order Service and Order Database.
+Web App and Order Service are containers.
+Order Database is a container using PostgreSQL.
+Order and Order Line are classes.
+Order has fields id, total as money and status.
+Order can ship and cancel.
+
+Show context of Shop.
+Show containers of Shop.
+Show classes.

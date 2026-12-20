@@ -1,0 +1,46 @@
+// Mermaid class relationships in KGL. Arrow to sentence:
+//   classA <|-- classB     (inheritance, B is a kind of A)  ->  B is a kind of A.
+//   classM <|.. classN     (realization, N realizes M)      ->  N implements M.
+//   classC *-- classD      (composition)                    ->  C contains D.
+//   classE o-- classF      (aggregation)                    ->  E has many F.  KGL has no
+//                          aggregation verb: `has` is association, so the hollow
+//                          diamond is lost (only the link is kept).
+//   classG --> classH      (association, with cardinality)  ->  G has one H. / G has many Hs.
+//   classI -- classJ       (plain link)                     ->  I has J.
+//   classK ..> classL      (dependency)                     ->  K depends on L.
+//   "1" / "*" labels       (cardinality)                    ->  has one / has many.
+//   label text             (relation label)                 ->  `for` modifier.
+// Not expressible yet: abstract (<<abstract>>, *) and static ($) markers; generics
+// (~T~); visibility markers (+ - # ~) and method () signatures (members are
+// plain words); multiplicity ranges such as "1..*" and free labels on both ends;
+// lollipop interfaces (bar ()-- foo); namespaces; notes; link/click/callback
+// interaction; styling (classDef, :::); direction is a view property (Draw ...).
+//
+
+Graph Class Relationships.
+Use UML.
+Draw left to right.
+
+Vehicle is a class with wheels as int that can drive.
+Car is a class with doors as int that can honk.
+Payable is an interface that can pay.
+Card Payment is a class with amount as float that can pay.
+Order is a class with id as int and total as float.
+Order Line is a class with qty as int and price as float.
+Department is a class with name as string.
+Employee is a class with name as string.
+Address is a class with street as string and city as string.
+Customer is a class with name as string.
+Order Status is an enumeration with Open, Paid and Shipped.
+Checkout is a class that can checkout.
+
+Car is a kind of Vehicle.
+Card Payment implements Payable.
+Order contains Order Line.
+Department has many Employees for staffs.
+Customer has one Address for lives at.
+Customer has many Orders for places.
+Order has one Order Status for status.
+Checkout depends on Payable.
+
+Show classes.

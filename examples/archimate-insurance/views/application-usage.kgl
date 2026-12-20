@@ -1,0 +1,11 @@
+// Which application components and services support which steps of the claims
+// process, and which data objects stand for which business objects.
+
+Use "../application/claims-support.kgl".
+Use "../application/components.kgl".
+Use "../business/processes/claims.kgl".
+
+Graph Insurance Application Usage.
+Use ArchiMate.
+
+Show application usage.

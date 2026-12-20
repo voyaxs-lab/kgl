@@ -1,0 +1,15 @@
+// Symbol style of uml/animals.kgl (same graph). Core symbols only where a verb has one.
+
+Graph Animals.
+Use UML.
+
+Animal is a class with age as int and gender as string that can mate and be mammal.
+Duck is a class with beak color as string that can swim and quack.
+Fish is a class with size in feet as int that can eat.
+Zebra is a class with wild as bool that can run.
+
+Duck -|> Animal.
+Fish -|> Animal.
+Zebra -|> Animal.
+
+Show classes.

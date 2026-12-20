@@ -1,0 +1,76 @@
+Graph Insurance Technology Platform.
+Use ArchiMate.
+
+// The infrastructure that runs the applications
+Cloud Region is a node.
+Kubernetes Cluster is a node.
+PostgreSQL Database Server is a node.
+Cloud Region is composed of Kubernetes Cluster.
+Cloud Region is composed of PostgreSQL Database Server.
+
+// The software each node is made of
+Kubernetes Runtime is a system software.
+PostgreSQL Database is a system software.
+Kubernetes Cluster is composed of Kubernetes Runtime.
+PostgreSQL Database Server is composed of PostgreSQL Database.
+
+// The deployable packages of the main applications
+Policy Admin System Package is an artifact.
+Claims System Package is an artifact.
+Billing System Package is an artifact.
+CRM System Package is an artifact.
+Customer Portal Package is an artifact.
+Rating Engine Package is an artifact.
+Fraud Detection System Package is an artifact.
+Document Management System Package is an artifact.
+
+// The Kubernetes cluster deploys each package: the node is assigned to the artifact
+Kubernetes Cluster is assigned to Policy Admin System Package.
+Kubernetes Cluster is assigned to Claims System Package.
+Kubernetes Cluster is assigned to Billing System Package.
+Kubernetes Cluster is assigned to CRM System Package.
+Kubernetes Cluster is assigned to Customer Portal Package.
+Kubernetes Cluster is assigned to Rating Engine Package.
+Kubernetes Cluster is assigned to Fraud Detection System Package.
+Kubernetes Cluster is assigned to Document Management System Package.
+
+// The network that carries traffic between the nodes
+Insurance Cloud Network is a communication network.
+Insurance Cloud Network is associated with Kubernetes Cluster.
+Insurance Cloud Network is associated with PostgreSQL Database Server.
+
+// The platform services the infrastructure offers
+Container Orchestration Service is a technology service.
+Database Access Service is a technology service.
+Kubernetes Runtime realizes Container Orchestration Service.
+PostgreSQL Database realizes Database Access Service.
+
+// The application components, each realized by its package
+Policy Admin System is an application component.
+Claims System is an application component.
+Billing System is an application component.
+CRM System is an application component.
+Customer Portal is an application component.
+Rating Engine is an application component.
+Fraud Detection System is an application component.
+Document Management System is an application component.
+Policy Admin System Package realizes Policy Admin System.
+Claims System Package realizes Claims System.
+Billing System Package realizes Billing System.
+CRM System Package realizes CRM System.
+Customer Portal Package realizes Customer Portal.
+Rating Engine Package realizes Rating Engine.
+Fraud Detection System Package realizes Fraud Detection System.
+Document Management System Package realizes Document Management System.
+
+// The platform services serve the components that use them
+Container Orchestration Service serves Policy Admin System.
+Container Orchestration Service serves Claims System.
+Container Orchestration Service serves Billing System.
+Container Orchestration Service serves CRM System.
+Container Orchestration Service serves Customer Portal.
+Container Orchestration Service serves Rating Engine.
+Container Orchestration Service serves Fraud Detection System.
+Container Orchestration Service serves Document Management System.
+Database Access Service serves Claims System.
+Database Access Service serves Fraud Detection System.
