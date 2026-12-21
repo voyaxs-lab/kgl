@@ -50,12 +50,22 @@ The [examples](examples/) folder has models to open and change: C4, UML, ArchiMa
 
 ## Report a problem
 
-Open an [issue](https://github.com/voyaxs-lab/kgl-tools/issues) with your KGL and editor versions and a small `.kgl` file that shows the problem. For a security problem, write to contact@voyaxs.com instead (see [SECURITY.md](SECURITY.md)).
+Open an [issue](https://github.com/voyaxs-lab/kgl-tools/issues) with your KGL and editor versions and a small `.kgl` file that shows the problem. For a security problem, write to contact@voyaxs.com instead (see [SECURITY.md](SECURITY.md)). To suggest a change or send code, read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 ## Licence and privacy
 
 KGL is shared as built files under the [KGL Freeware License](LICENSE.md): free for personal and commercial use. The notices of the open-source parts it contains are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). KGL collects nothing; see the [privacy page](https://voyaxs.com/kgl/privacy).
 
 This repository holds releases, examples and issues. It has no source code.
+
+## Licences
+
+| What | Licence |
+|---|---|
+| The programs in the release downloads: the VS Code extension (`.vsix`), `kgl`, `kgl-lsp` and `kgl-codemap` | [KGL Freeware License 1.0](LICENSE.md), licensor VO MINH TAM, trading as Voyaxs |
+| Third-party parts inside those programs | Their own licences, listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) |
+| [`examples/`](examples/) | No licence file of their own. [`examples/README.md`](examples/README.md) says you may copy, change and use them freely, including at work and in your own models |
+
+Each folder that has its own licence will carry its own `LICENSE` file, and this table names them.
 
 More at [voyaxs.com/kgl](https://voyaxs.com/kgl/).
