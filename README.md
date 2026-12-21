@@ -64,7 +64,7 @@ This repository holds releases, examples and issues. It has no source code.
 |---|---|
 | The programs in the release downloads: the VS Code extension (`.vsix`), `kgl`, `kgl-lsp` and `kgl-codemap` | [KGL Freeware License 1.0](LICENSE.md), licensor VO MINH TAM, trading as Voyaxs |
 | Third-party parts inside those programs | Their own licences, listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) |
-| [`examples/`](examples/) | No licence file of their own. [`examples/README.md`](examples/README.md) says you may copy, change and use them freely, including at work and in your own models |
+| [`examples/`](examples/) | [MIT No Attribution (MIT-0)](examples/LICENSE) |
 
 Each folder that has its own licence will carry its own `LICENSE` file, and this table names them.
 

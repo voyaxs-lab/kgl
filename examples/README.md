@@ -14,4 +14,4 @@ Models to open, read and change. Open a folder in VS Code with the KGL extension
 | `core/` | boxes and a ledger |
 | `math/` | trigonometry identities, in English and in Vietnamese |
 
-You may copy, change and use these example files freely, including at work and in your own models.
+These example files are under the MIT No Attribution licence (MIT-0, see [LICENSE](LICENSE)): you may copy, change and use them freely, including at work and in your own models, with no need to credit anyone.
