@@ -2,6 +2,8 @@
 
 KGL turns plain text into diagrams. You write short sentences in a `.kgl` file, and the diagram appears next to them.
 
+This repository holds the KGL tools you can download and use: the VS Code extension, the command line, examples and, soon, the Claude Code plugin. The KGL compiler itself is not open source.
+
 ```
 Customer uses Web App.
 Web App reads from Orders Database.
@@ -18,7 +20,7 @@ KGL draws C4, UML (class, sequence, activity, state, use case, component, packag
 **VS Code, VSCodium or Cursor**
 
 - From the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=voyaxs-lab.kgl-vscode) or [Open VSX](https://open-vsx.org/extension/voyaxs-lab/kgl-vscode): search for **KGL** in the Extensions view.
-- Or download `kgl-vscode-<version>.vsix` from [Releases](https://github.com/voyaxs-lab/kgl/releases) or [voyaxs.com/kgl/download](https://voyaxs.com/kgl/download/), then in the Extensions view choose `...` > **Install from VSIX…**, or run:
+- Or download `kgl-vscode-<version>.vsix` from [Releases](https://github.com/voyaxs-lab/kgl-tools/releases) or [voyaxs.com/kgl/download](https://voyaxs.com/kgl/download/), then in the Extensions view choose `...` > **Install from VSIX…**, or run:
 
   ```bash
   code --install-extension kgl-vscode-0.2.2.vsix
@@ -28,7 +30,7 @@ The extension carries everything it needs; there is nothing else to install.
 
 **Coming from an earlier KGL?** Versions up to 0.2.0 were published as `naur.kgl-vscode`. When both are installed, the new one asks to remove the earlier one, with one click. If you have 0.2.1 or later, install the new file or take the Marketplace update: it replaces the old one in place.
 
-**The `kgl` command line**, for the terminal, CI and AI agents: download the archive for your platform from [Releases](https://github.com/voyaxs-lab/kgl/releases) (Linux x64 and ARM64, macOS Intel and Apple Silicon, Windows x64), unpack it and put `kgl` on your `PATH`. The archive holds `kgl`, `kgl-lsp` and `kgl-codemap`; `kgl codemap` runs `kgl-codemap`, so keep them together.
+**The `kgl` command line**, for the terminal, CI and AI agents: download the archive for your platform from [Releases](https://github.com/voyaxs-lab/kgl-tools/releases) (Linux x64 and ARM64, macOS Intel and Apple Silicon, Windows x64), unpack it and put `kgl` on your `PATH`. The archive holds `kgl`, `kgl-lsp` and `kgl-codemap`; `kgl codemap` runs `kgl-codemap`, so keep them together.
 
 ```bash
 kgl check model.kgl     # report errors and warnings
@@ -48,7 +50,7 @@ The [examples](examples/) folder has models to open and change: C4, UML, ArchiMa
 
 ## Report a problem
 
-Open an [issue](https://github.com/voyaxs-lab/kgl/issues) with your KGL and editor versions and a small `.kgl` file that shows the problem. For a security problem, write to contact@voyaxs.com instead (see [SECURITY.md](SECURITY.md)).
+Open an [issue](https://github.com/voyaxs-lab/kgl-tools/issues) with your KGL and editor versions and a small `.kgl` file that shows the problem. For a security problem, write to contact@voyaxs.com instead (see [SECURITY.md](SECURITY.md)).
 
 ## Licence and privacy
 
