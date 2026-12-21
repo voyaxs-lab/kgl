@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kv-svg" data-theme="light" width="1521" height="233" viewBox="-20 -20 1521 233">
+<style>
+.kv-svg {
+  --kv-bg: #ffffff;
+  --kv-node-fill: #e8f0fe;
+  --kv-node-stroke: #1f3b73;
+  --kv-text: #1b1f24;
+  --kv-edge: #333333;
+  --kv-group-fill: #f5f7fb;
+  --kv-group-stroke: #aab4c8;
+  --kv-dim: 0.25;
+  --kv-selected: #e8590c;
+  --kv-added: #2b8a3e;
+  --kv-removed: #c92a2a;
+  --kv-changed: #e67700;
+  background: var(--kv-bg);
+}
+.kv-svg[data-theme="dark"] {
+  --kv-bg: #15181d;
+  --kv-node-fill: #1f2a3d;
+  --kv-node-stroke: #8fb3ff;
+  --kv-text: #e6e9ef;
+  --kv-edge: #b8c0cc;
+  --kv-group-fill: #1b1f26;
+  --kv-group-stroke: #4a5568;
+  --kv-dim: 0.25;
+  --kv-selected: #ff922b;
+  --kv-added: #51cf66;
+  --kv-removed: #ff6b6b;
+  --kv-changed: #fcc419;
+}
+@media (prefers-color-scheme: dark) { .kv-svg:not([data-theme]) {
+  --kv-bg: #15181d;
+  --kv-node-fill: #1f2a3d;
+  --kv-node-stroke: #8fb3ff;
+  --kv-text: #e6e9ef;
+  --kv-edge: #b8c0cc;
+  --kv-group-fill: #1b1f26;
+  --kv-group-stroke: #4a5568;
+  --kv-dim: 0.25;
+  --kv-selected: #ff922b;
+  --kv-added: #51cf66;
+  --kv-removed: #ff6b6b;
+  --kv-changed: #fcc419;
+} }
+.kv-bg { fill: var(--kv-bg); }
+.kv-halo { fill: none; stroke: var(--kv-bg); stroke-width: 8; }
+.kv-group { fill: var(--kv-group-fill); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-group:where([data-border="plain"]) { stroke-width: 1; }
+.kv-group-extra { fill: none; stroke: var(--kv-group-stroke); stroke-width: 1.5; pointer-events: none; }
+.kv-group-title { fill: var(--kv-text); font: 13px Arial, 'Liberation Sans', Helvetica, sans-serif; cursor: pointer; }
+.kv-group-id { fill: var(--kv-text); font: 600 13px Arial, 'Liberation Sans', Helvetica, sans-serif; cursor: pointer; }
+.kv-status-chip { fill: var(--kv-bg); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-status-text { fill: var(--kv-text); font: 10px Arial, 'Liberation Sans', Helvetica, sans-serif; pointer-events: none; }
+.kv-box-mark { fill: none; stroke: var(--kv-group-stroke); stroke-width: 1.5; pointer-events: none; }
+.kv-box-mark--dot { fill: var(--kv-group-stroke); }
+.kv-group-toggle { cursor: pointer; outline: none; }
+.kv-group-toggle .kv-toggle-hit { fill: none; stroke: none; pointer-events: all; }
+.kv-group-toggle .kv-toggle-icon { fill: var(--kv-text); font: 12px Arial, 'Liberation Sans', Helvetica, sans-serif; }
+.kv-group-toggle:focus-visible .kv-toggle-hit { stroke: var(--kv-selected); stroke-width: 2; }
+.kv-group-g.is-selected .kv-group, .kv-group-g.is-selected .kv-group-extra { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-node .kv-shape { fill: var(--kv-node-fill); stroke: var(--kv-node-stroke); stroke-width: 2; }
+.kv-node .kv-shape.kv-group { fill: var(--kv-group-fill); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-node .kv-shape.kv-group:where([data-border="plain"]) { stroke-width: 1; }
+.kv-node--folded .kv-label { stroke: var(--kv-group-fill); }
+.kv-node--folded .kv-group-extra { stroke: var(--kv-group-stroke); }
+.kv-node--folded.is-selected .kv-group-extra { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-node, .kv-edge-g { cursor: pointer; }
+.kv-edge { fill: none; stroke: var(--kv-edge); stroke-width: 2; }
+.kv-edge--thick { stroke-width: 4; }
+.kv-edge--dashed { stroke-dasharray: 6 4; }
+.kv-edge--dotted { stroke-dasharray: 2 4; }
+.kv-edge-g.is-active .kv-edge { stroke-dasharray: 10 6; animation: kv-flow 0.8s linear infinite; }
+@keyframes kv-flow { to { stroke-dashoffset: -16; } }
+@media (prefers-reduced-motion: reduce) { .kv-edge-g.is-active .kv-edge { animation: none; } }
+.kv-label {
+  fill: var(--kv-text);
+  font: 13px Arial, 'Liberation Sans', Helvetica, sans-serif;
+  paint-order: stroke;
+  stroke: var(--kv-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.kv-node .kv-label { stroke: var(--kv-node-fill); }
+.kv-node .kv-shape--solid { fill: var(--kv-node-stroke); }
+.kv-node .kv-shape--fold { fill: none; }
+.kv-node .kv-shape--line { fill: none; }
+.kv-node .kv-node-text { font-size: 11px; }
+.kv-classbox .kv-classname { font-weight: bold; }
+.kv-classbox .kv-instance { text-decoration: underline; }
+.kv-classbox .kv-member, .kv-classbox .kv-stereotype { font-size: 12px; }
+.kv-classbox-line { stroke: var(--kv-node-stroke); stroke-width: 1; }
+.kv-edge-label .kv-label { font-size: 12px; stroke-width: 8px; }
+.kv-node--dot .kv-label.kv-dotlabel { font-size: 11px; fill: var(--kv-text); stroke: var(--kv-bg); stroke-width: 3px; }
+.kv-node--dot .kv-shape { stroke-width: 1.5; }
+.kv-edges--bundled .kv-edge { stroke-width: 1.2; }
+.kv-node--dot.is-selected .kv-dotlabel { font-weight: bold; }
+.kv-badge rect { fill: var(--kv-node-stroke); }
+.kv-badge text { fill: var(--kv-bg); font: bold 11px Arial, 'Liberation Sans', Helvetica, sans-serif; pointer-events: none; }
+.kv-node.is-selected .kv-shape { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-edge-g.is-selected .kv-edge { stroke: var(--kv-selected); }
+.kv-node.is-added .kv-shape, .kv-edge-g.is-added .kv-edge { stroke: var(--kv-added); }
+.kv-node.is-removed .kv-shape, .kv-edge-g.is-removed .kv-edge { stroke: var(--kv-removed); }
+.kv-node.is-changed .kv-shape, .kv-edge-g.is-changed .kv-edge { stroke: var(--kv-changed); }
+.kv-marker path, .kv-marker circle { stroke: var(--kv-edge); stroke-width: 1.5; stroke-linejoin: round; }
+.kv-marker--open path { fill: none; }
+.kv-marker--filled path, .kv-marker--filled circle { fill: var(--kv-edge); }
+.kv-marker--hollow path, .kv-marker--hollow circle { fill: var(--kv-bg); }
+@supports (fill: context-stroke) {
+  .kv-marker path, .kv-marker circle { stroke: context-stroke; }
+  .kv-marker--filled path, .kv-marker--filled circle { fill: context-stroke; }
+}
+
+.kv-node--fill .kv-shape:where(:not(.kv-shape--solid, .kv-shape--fold, .kv-shape--line)) { fill: var(--kv-fill); stroke: #3c3c3c; }
+.kv-node--fill:where(:not(.kv-node--dot)) .kv-label { fill: #1a1a1a; stroke: none; }
+
+.kv-node--line .kv-shape { stroke: var(--kv-line); }
+.kv-node--line .kv-shape--solid { fill: var(--kv-line); }
+.kv-node--line .kv-classbox-line { stroke: var(--kv-line); }
+.kv-node.kv-node--text .kv-label { fill: var(--kv-text); }
+.kv-group-g--fill .kv-group { fill: var(--kv-fill); }
+.kv-group-g--fill .kv-group, .kv-group-g--fill .kv-group-extra { stroke: #3c3c3c; }
+.kv-group-g--fill .kv-group-title, .kv-group-g--fill .kv-group-id, .kv-group-g--fill .kv-toggle-icon { fill: #1a1a1a; }
+.kv-group-g--line .kv-group, .kv-group-g--line .kv-group-extra { stroke: var(--kv-line); }
+.kv-group-g--text .kv-group-title, .kv-group-g--text .kv-group-id, .kv-group-g--text .kv-toggle-icon { fill: var(--kv-text); }
+.kv-node--folded.kv-node--fill .kv-shape.kv-group { fill: var(--kv-fill); stroke: #3c3c3c; }
+.kv-node--folded.kv-node--line .kv-shape.kv-group, .kv-node--folded.kv-node--line .kv-group-extra { stroke: var(--kv-line); }
+.kv-edge.kv-edge--coloured { stroke: var(--kv-line); }
+.kv-edge-label--text .kv-label { fill: var(--kv-text); }
+</style>
+<defs><marker id="kv-head-triangle" class="kv-marker kv-marker--open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11" /></marker><marker id="kv-head-triangle-filled" class="kv-marker kv-marker--filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11 Z" /></marker><marker id="kv-head-triangle-hollow" class="kv-marker kv-marker--hollow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11 Z" /></marker><marker id="kv-head-diamond-filled" class="kv-marker kv-marker--filled" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,5 L 8,1 L 15,5 L 8,9 Z" /></marker><marker id="kv-head-diamond-hollow" class="kv-marker kv-marker--hollow" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,5 L 8,1 L 15,5 L 8,9 Z" /></marker><marker id="kv-head-circle" class="kv-marker kv-marker--filled" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><circle cx="5" cy="5" r="4" /></marker></defs>
+<rect class="kv-bg" x="-20" y="-20" width="1521" height="233" />
+<g class="kv-viewport">
+<g class="kv-groups"><g class="kv-group-g kv-group-g--fill" data-id="KubernetesCluster" style="--kv-fill:#c9e7b7"><rect class="kv-group" x="500" y="0" width="466" height="93" rx="2" data-border="plain"/><g transform="translate(500,0)"><g class="kv-icon" transform="translate(446,4) scale(1)" fill="none" stroke="currentColor" stroke-width="1.25" style="color: #3c3c3c"><path d="M1,4L12,4L12,15L1,15Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,4L4,1L15,1L12,4Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M12,4L15,1L15,12L12,15Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g></g><text class="kv-group-title" x="524" y="18" text-anchor="start">Kubernetes Cluster</text><g class="kv-group-toggle" role="button" tabindex="0" data-toggle="KubernetesCluster" aria-label="Collapse Kubernetes Cluster" aria-expanded="true"><rect class="kv-toggle-hit" x="504" y="6" width="16" height="16" rx="3" /><text class="kv-toggle-icon" x="508" y="18">▾</text></g></g></g>
+<g class="kv-edges"><g class="kv-edge-g" data-id="fc3628056bebd" data-source="APIGateway" data-target="APIRoutingService"><path class="kv-edge kv-edge--realization kv-edge--dashed" d="M 577,78 L 577,165 Q 577,173,569,173 L 365,173" marker-end="url(#kv-head-triangle-hollow)" /></g><g class="kv-edge-g" data-id="fce2ca3f1a68a" data-source="EventBus" data-target="EventDeliveryService"><path class="kv-edge kv-edge--realization kv-edge--dashed" d="M 723,78 L 723,165 Q 723,173,731,173 L 974,173" marker-end="url(#kv-head-triangle-hollow)" /></g><g class="kv-edge-g" data-id="f195782432b5a" data-source="BatchScheduler" data-target="BatchExecutionService"><path class="kv-edge kv-edge--realization kv-edge--dashed" d="M 879,78 L 879,108 Q 879,116,887,116 L 1347,116 Q 1355,116,1355,124 L 1355,153" marker-end="url(#kv-head-triangle-hollow)" /></g><g class="kv-edge-g" data-id="feb9562285809" data-source="ClaimsAPI" data-target="APIRoutingService"><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 57,66 L 57,165 Q 57,173,65,173 L 200,173" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="fb2d097ea19e0" data-source="FraudScoringAPI" data-target="APIRoutingService"><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 238,66 L 238,153" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="f921f8d52f942" data-source="CustomerPortal" data-target="APIRoutingService"><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 355,66 L 355,153" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="fb044adc22a87" data-source="ClaimsSystem" data-target="EventDeliveryService"><path class="kv-halo" d="M 1064,110 L 1064,122" /><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 1064,66 L 1064,153" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="feb1c9be631d5" data-source="BillingSystem" data-target="EventDeliveryService"><path class="kv-halo" d="M 1226,110 L 1226,122" /><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 1226,66 L 1226,165 Q 1226,173,1218,173 L 1153,173" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="ff9233a6e8ec7" data-source="RatingEngine" data-target="BatchExecutionService"><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 1402,66 L 1402,153" marker-end="url(#kv-head-triangle)" /></g></g>
+<g class="kv-labels"><g class="kv-edge-label" data-id="fc3628056bebd"><text class="kv-label" x="471" y="173" text-anchor="middle" dominant-baseline="central">realizes</text></g><g class="kv-edge-label" data-id="fce2ca3f1a68a"><text class="kv-label" x="849" y="173" text-anchor="middle" dominant-baseline="central">realizes</text></g><g class="kv-edge-label" data-id="f195782432b5a"><text class="kv-label" x="1117" y="116" text-anchor="middle" dominant-baseline="central">realizes</text></g><g class="kv-edge-label" data-id="feb9562285809"><text class="kv-label" x="129" y="173" text-anchor="middle" dominant-baseline="central">serves</text></g><g class="kv-edge-label" data-id="fb2d097ea19e0"><text class="kv-label" x="238" y="110" text-anchor="middle" dominant-baseline="central">serves</text></g><g class="kv-edge-label" data-id="f921f8d52f942"><text class="kv-label" x="355" y="110" text-anchor="middle" dominant-baseline="central">serves</text></g><g class="kv-edge-label" data-id="fb044adc22a87"><text class="kv-label" x="1064" y="110" text-anchor="middle" dominant-baseline="central">serves</text></g><g class="kv-edge-label" data-id="feb1c9be631d5"><text class="kv-label" x="1226" y="120" text-anchor="middle" dominant-baseline="central">serves</text></g><g class="kv-edge-label" data-id="ff9233a6e8ec7"><text class="kv-label" x="1402" y="110" text-anchor="middle" dominant-baseline="central">serves</text></g></g>
+<g class="kv-nodes"><g class="kv-node kv-node--box kv-node--fill" data-id="APIGateway" transform="translate(515,38)" style="--kv-fill:#c9e7b7"><rect class="kv-shape" width="124" height="40" /><g class="kv-icon" transform="translate(104,4) scale(1.07)" fill="none" stroke="currentColor" stroke-width="1.17" style="color: #3c3c3c"><path d="M11.25,11.266A5.5,5.5,0,1,0,3.74,3.756" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,8.506A5.5,5.5,0,1,0,12,8.506A5.5,5.5,0,1,0,1,8.506Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="62" y="20" text-anchor="middle" dominant-baseline="central">API Gateway</text></g><g class="kv-node kv-node--box kv-node--fill" data-id="EventBus" transform="translate(669,38)" style="--kv-fill:#c9e7b7"><rect class="kv-shape" width="108" height="40" /><g class="kv-icon" transform="translate(88,4) scale(1.07)" fill="none" stroke="currentColor" stroke-width="1.17" style="color: #3c3c3c"><path d="M11.25,11.266A5.5,5.5,0,1,0,3.74,3.756" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,8.506A5.5,5.5,0,1,0,12,8.506A5.5,5.5,0,1,0,1,8.506Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="54" y="20" text-anchor="middle" dominant-baseline="central">Event Bus</text></g><g class="kv-node kv-node--box kv-node--fill" data-id="BatchScheduler" transform="translate(807,38)" style="--kv-fill:#c9e7b7"><rect class="kv-shape" width="144" height="40" /><g class="kv-icon" transform="translate(124,4) scale(1.07)" fill="none" stroke="currentColor" stroke-width="1.17" style="color: #3c3c3c"><path d="M11.25,11.266A5.5,5.5,0,1,0,3.74,3.756" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,8.506A5.5,5.5,0,1,0,12,8.506A5.5,5.5,0,1,0,1,8.506Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="72" y="20" text-anchor="middle" dominant-baseline="central">Batch Scheduler</text></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="APIRoutingService" transform="translate(200,153)" style="--kv-fill:#c9e7b7"><rect class="kv-shape" width="165" height="40" rx="12" /><g class="kv-icon" transform="translate(145,4) scale(0.89)" fill="none" stroke="currentColor" stroke-width="1.41" style="color: #3c3c3c"><path d="M5,4.5L13,4.5A4,4.5,0,0,1,13,13.5L5,13.5A4,4.5,0,0,1,5,4.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="82.5" y="20" text-anchor="middle" dominant-baseline="central">API Routing Service</text></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="EventDeliveryService" transform="translate(974,153)" style="--kv-fill:#c9e7b7"><rect class="kv-shape" width="179" height="40" rx="12" /><g class="kv-icon" transform="translate(159,4) scale(0.89)" fill="none" stroke="currentColor" stroke-width="1.41" style="color: #3c3c3c"><path d="M5,4.5L13,4.5A4,4.5,0,0,1,13,13.5L5,13.5A4,4.5,0,0,1,5,4.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="89.5" y="20" text-anchor="middle" dominant-baseline="central">Event Delivery Service</text></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="BatchExecutionService" transform="translate(1292,153)" style="--kv-fill:#c9e7b7"><rect class="kv-shape" width="189" height="40" rx="12" /><g class="kv-icon" transform="translate(169,4) scale(0.89)" fill="none" stroke="currentColor" stroke-width="1.41" style="color: #3c3c3c"><path d="M5,4.5L13,4.5A4,4.5,0,0,1,13,13.5L5,13.5A4,4.5,0,0,1,5,4.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="94.5" y="20" text-anchor="middle" dominant-baseline="central">Batch Execution Service</text></g><g class="kv-node kv-node--box kv-node--fill" data-id="ClaimsAPI" transform="translate(0,26)" style="--kv-fill:#b5ffff"><rect class="kv-shape" width="113" height="40" /><g class="kv-icon" transform="translate(93,4) scale(0.84)" fill="none" stroke="currentColor" stroke-width="1.48" style="color: #3c3c3c"><path d="M8,9.5A5,5,0,1,0,18,9.5A5,5,0,1,0,8,9.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M8,9.5L1,9.5"/></g><text class="kv-label" x="56.5" y="20" text-anchor="middle" dominant-baseline="central">Claims API</text></g><g class="kv-node kv-node--box kv-node--fill" data-id="FraudScoringAPI" transform="translate(143,26)" style="--kv-fill:#b5ffff"><rect class="kv-shape" width="155" height="40" /><g class="kv-icon" transform="translate(135,4) scale(0.84)" fill="none" stroke="currentColor" stroke-width="1.48" style="color: #3c3c3c"><path d="M8,9.5A5,5,0,1,0,18,9.5A5,5,0,1,0,8,9.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M8,9.5L1,9.5"/></g><text class="kv-label" x="77.5" y="20" text-anchor="middle" dominant-baseline="central">Fraud Scoring API</text></g><g class="kv-node kv-node--box kv-node--fill" data-id="ClaimsSystem" transform="translate(996,26)" style="--kv-fill:#b5ffff"><rect class="kv-shape" width="135" height="40" /><g class="kv-icon" transform="translate(115,4) scale(1.07)" fill="none" stroke="currentColor" stroke-width="1.17" style="color: #3c3c3c"><path d="M4,14L4,10M4,8L4,6M4,3L4,1L14,1L14,14L3.5,14" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,3L7,3L7,5.5L1,5.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,8L7,8L7,10.5L1,10.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="67.5" y="20" text-anchor="middle" dominant-baseline="central">Claims System</text></g><g class="kv-node kv-node--box kv-node--fill" data-id="BillingSystem" transform="translate(1161,26)" style="--kv-fill:#b5ffff"><rect class="kv-shape" width="130" height="40" /><g class="kv-icon" transform="translate(110,4) scale(1.07)" fill="none" stroke="currentColor" stroke-width="1.17" style="color: #3c3c3c"><path d="M4,14L4,10M4,8L4,6M4,3L4,1L14,1L14,14L3.5,14" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,3L7,3L7,5.5L1,5.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,8L7,8L7,10.5L1,10.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="65" y="20" text-anchor="middle" dominant-baseline="central">Billing System</text></g><g class="kv-node kv-node--box kv-node--fill" data-id="CustomerPortal" transform="translate(328,26)" style="--kv-fill:#b5ffff"><rect class="kv-shape" width="142" height="40" /><g class="kv-icon" transform="translate(122,4) scale(1.07)" fill="none" stroke="currentColor" stroke-width="1.17" style="color: #3c3c3c"><path d="M4,14L4,10M4,8L4,6M4,3L4,1L14,1L14,14L3.5,14" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,3L7,3L7,5.5L1,5.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,8L7,8L7,10.5L1,10.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="71" y="20" text-anchor="middle" dominant-baseline="central">Customer Portal</text></g><g class="kv-node kv-node--box kv-node--fill" data-id="RatingEngine" transform="translate(1321,26)" style="--kv-fill:#b5ffff"><rect class="kv-shape" width="130" height="40" /><g class="kv-icon" transform="translate(110,4) scale(1.07)" fill="none" stroke="currentColor" stroke-width="1.17" style="color: #3c3c3c"><path d="M4,14L4,10M4,8L4,6M4,3L4,1L14,1L14,14L3.5,14" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,3L7,3L7,5.5L1,5.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,8L7,8L7,10.5L1,10.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="65" y="20" text-anchor="middle" dominant-baseline="central">Rating Engine</text></g></g>
+</g>
+</svg>

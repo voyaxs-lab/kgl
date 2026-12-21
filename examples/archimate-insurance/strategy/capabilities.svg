@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kv-svg" data-theme="light" width="983" height="633" viewBox="-40 -20 983 633">
+<style>
+.kv-svg {
+  --kv-bg: #ffffff;
+  --kv-node-fill: #e8f0fe;
+  --kv-node-stroke: #1f3b73;
+  --kv-text: #1b1f24;
+  --kv-edge: #333333;
+  --kv-group-fill: #f5f7fb;
+  --kv-group-stroke: #aab4c8;
+  --kv-dim: 0.25;
+  --kv-selected: #e8590c;
+  --kv-added: #2b8a3e;
+  --kv-removed: #c92a2a;
+  --kv-changed: #e67700;
+  background: var(--kv-bg);
+}
+.kv-svg[data-theme="dark"] {
+  --kv-bg: #15181d;
+  --kv-node-fill: #1f2a3d;
+  --kv-node-stroke: #8fb3ff;
+  --kv-text: #e6e9ef;
+  --kv-edge: #b8c0cc;
+  --kv-group-fill: #1b1f26;
+  --kv-group-stroke: #4a5568;
+  --kv-dim: 0.25;
+  --kv-selected: #ff922b;
+  --kv-added: #51cf66;
+  --kv-removed: #ff6b6b;
+  --kv-changed: #fcc419;
+}
+@media (prefers-color-scheme: dark) { .kv-svg:not([data-theme]) {
+  --kv-bg: #15181d;
+  --kv-node-fill: #1f2a3d;
+  --kv-node-stroke: #8fb3ff;
+  --kv-text: #e6e9ef;
+  --kv-edge: #b8c0cc;
+  --kv-group-fill: #1b1f26;
+  --kv-group-stroke: #4a5568;
+  --kv-dim: 0.25;
+  --kv-selected: #ff922b;
+  --kv-added: #51cf66;
+  --kv-removed: #ff6b6b;
+  --kv-changed: #fcc419;
+} }
+.kv-bg { fill: var(--kv-bg); }
+.kv-halo { fill: none; stroke: var(--kv-bg); stroke-width: 8; }
+.kv-group { fill: var(--kv-group-fill); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-group:where([data-border="plain"]) { stroke-width: 1; }
+.kv-group-extra { fill: none; stroke: var(--kv-group-stroke); stroke-width: 1.5; pointer-events: none; }
+.kv-group-title { fill: var(--kv-text); font: 13px Arial, 'Liberation Sans', Helvetica, sans-serif; cursor: pointer; }
+.kv-group-id { fill: var(--kv-text); font: 600 13px Arial, 'Liberation Sans', Helvetica, sans-serif; cursor: pointer; }
+.kv-status-chip { fill: var(--kv-bg); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-status-text { fill: var(--kv-text); font: 10px Arial, 'Liberation Sans', Helvetica, sans-serif; pointer-events: none; }
+.kv-box-mark { fill: none; stroke: var(--kv-group-stroke); stroke-width: 1.5; pointer-events: none; }
+.kv-box-mark--dot { fill: var(--kv-group-stroke); }
+.kv-group-toggle { cursor: pointer; outline: none; }
+.kv-group-toggle .kv-toggle-hit { fill: none; stroke: none; pointer-events: all; }
+.kv-group-toggle .kv-toggle-icon { fill: var(--kv-text); font: 12px Arial, 'Liberation Sans', Helvetica, sans-serif; }
+.kv-group-toggle:focus-visible .kv-toggle-hit { stroke: var(--kv-selected); stroke-width: 2; }
+.kv-group-g.is-selected .kv-group, .kv-group-g.is-selected .kv-group-extra { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-node .kv-shape { fill: var(--kv-node-fill); stroke: var(--kv-node-stroke); stroke-width: 2; }
+.kv-node .kv-shape.kv-group { fill: var(--kv-group-fill); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-node .kv-shape.kv-group:where([data-border="plain"]) { stroke-width: 1; }
+.kv-node--folded .kv-label { stroke: var(--kv-group-fill); }
+.kv-node--folded .kv-group-extra { stroke: var(--kv-group-stroke); }
+.kv-node--folded.is-selected .kv-group-extra { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-node, .kv-edge-g { cursor: pointer; }
+.kv-edge { fill: none; stroke: var(--kv-edge); stroke-width: 2; }
+.kv-edge--thick { stroke-width: 4; }
+.kv-edge--dashed { stroke-dasharray: 6 4; }
+.kv-edge--dotted { stroke-dasharray: 2 4; }
+.kv-edge-g.is-active .kv-edge { stroke-dasharray: 10 6; animation: kv-flow 0.8s linear infinite; }
+@keyframes kv-flow { to { stroke-dashoffset: -16; } }
+@media (prefers-reduced-motion: reduce) { .kv-edge-g.is-active .kv-edge { animation: none; } }
+.kv-label {
+  fill: var(--kv-text);
+  font: 13px Arial, 'Liberation Sans', Helvetica, sans-serif;
+  paint-order: stroke;
+  stroke: var(--kv-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.kv-node .kv-label { stroke: var(--kv-node-fill); }
+.kv-node .kv-shape--solid { fill: var(--kv-node-stroke); }
+.kv-node .kv-shape--fold { fill: none; }
+.kv-node .kv-shape--line { fill: none; }
+.kv-node .kv-node-text { font-size: 11px; }
+.kv-classbox .kv-classname { font-weight: bold; }
+.kv-classbox .kv-instance { text-decoration: underline; }
+.kv-classbox .kv-member, .kv-classbox .kv-stereotype { font-size: 12px; }
+.kv-classbox-line { stroke: var(--kv-node-stroke); stroke-width: 1; }
+.kv-edge-label .kv-label { font-size: 12px; stroke-width: 8px; }
+.kv-node--dot .kv-label.kv-dotlabel { font-size: 11px; fill: var(--kv-text); stroke: var(--kv-bg); stroke-width: 3px; }
+.kv-node--dot .kv-shape { stroke-width: 1.5; }
+.kv-edges--bundled .kv-edge { stroke-width: 1.2; }
+.kv-node--dot.is-selected .kv-dotlabel { font-weight: bold; }
+.kv-badge rect { fill: var(--kv-node-stroke); }
+.kv-badge text { fill: var(--kv-bg); font: bold 11px Arial, 'Liberation Sans', Helvetica, sans-serif; pointer-events: none; }
+.kv-node.is-selected .kv-shape { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-edge-g.is-selected .kv-edge { stroke: var(--kv-selected); }
+.kv-node.is-added .kv-shape, .kv-edge-g.is-added .kv-edge { stroke: var(--kv-added); }
+.kv-node.is-removed .kv-shape, .kv-edge-g.is-removed .kv-edge { stroke: var(--kv-removed); }
+.kv-node.is-changed .kv-shape, .kv-edge-g.is-changed .kv-edge { stroke: var(--kv-changed); }
+.kv-marker path, .kv-marker circle { stroke: var(--kv-edge); stroke-width: 1.5; stroke-linejoin: round; }
+.kv-marker--open path { fill: none; }
+.kv-marker--filled path, .kv-marker--filled circle { fill: var(--kv-edge); }
+.kv-marker--hollow path, .kv-marker--hollow circle { fill: var(--kv-bg); }
+@supports (fill: context-stroke) {
+  .kv-marker path, .kv-marker circle { stroke: context-stroke; }
+  .kv-marker--filled path, .kv-marker--filled circle { fill: context-stroke; }
+}
+
+.kv-node--fill .kv-shape:where(:not(.kv-shape--solid, .kv-shape--fold, .kv-shape--line)) { fill: var(--kv-fill); stroke: #3c3c3c; }
+.kv-node--fill:where(:not(.kv-node--dot)) .kv-label { fill: #1a1a1a; stroke: none; }
+
+.kv-node--line .kv-shape { stroke: var(--kv-line); }
+.kv-node--line .kv-shape--solid { fill: var(--kv-line); }
+.kv-node--line .kv-classbox-line { stroke: var(--kv-line); }
+.kv-node.kv-node--text .kv-label { fill: var(--kv-text); }
+.kv-group-g--fill .kv-group { fill: var(--kv-fill); }
+.kv-group-g--fill .kv-group, .kv-group-g--fill .kv-group-extra { stroke: #3c3c3c; }
+.kv-group-g--fill .kv-group-title, .kv-group-g--fill .kv-group-id, .kv-group-g--fill .kv-toggle-icon { fill: #1a1a1a; }
+.kv-group-g--line .kv-group, .kv-group-g--line .kv-group-extra { stroke: var(--kv-line); }
+.kv-group-g--text .kv-group-title, .kv-group-g--text .kv-group-id, .kv-group-g--text .kv-toggle-icon { fill: var(--kv-text); }
+.kv-node--folded.kv-node--fill .kv-shape.kv-group { fill: var(--kv-fill); stroke: #3c3c3c; }
+.kv-node--folded.kv-node--line .kv-shape.kv-group, .kv-node--folded.kv-node--line .kv-group-extra { stroke: var(--kv-line); }
+.kv-edge.kv-edge--coloured { stroke: var(--kv-line); }
+.kv-edge-label--text .kv-label { fill: var(--kv-text); }
+</style>
+<defs><marker id="kv-head-triangle" class="kv-marker kv-marker--open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11" /></marker><marker id="kv-head-triangle-filled" class="kv-marker kv-marker--filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11 Z" /></marker><marker id="kv-head-triangle-hollow" class="kv-marker kv-marker--hollow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11 Z" /></marker><marker id="kv-head-diamond-filled" class="kv-marker kv-marker--filled" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,5 L 8,1 L 15,5 L 8,9 Z" /></marker><marker id="kv-head-diamond-hollow" class="kv-marker kv-marker--hollow" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,5 L 8,1 L 15,5 L 8,9 Z" /></marker><marker id="kv-head-circle" class="kv-marker kv-marker--filled" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><circle cx="5" cy="5" r="4" /></marker></defs>
+<rect class="kv-bg" x="-40" y="-20" width="983" height="633" />
+<g class="kv-viewport">
+<g class="kv-groups"><g class="kv-group-g kv-group-g--fill" data-id="InsureARisk" style="--kv-fill:#f5deaa"><rect class="kv-group" x="343" y="100" width="183" height="493" rx="16" data-border="rounded"/><g transform="translate(343,100)"><g class="kv-icon" transform="translate(163,4) scale(0.94)" fill="none" stroke="currentColor" stroke-width="1.33" style="color: #3c3c3c"><path d="M1,3.5L11,3.5L16,8.5L11,13.5L1,13.5L6,8.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g></g><text class="kv-group-title" x="367" y="118" text-anchor="start">Insure A Risk</text><g class="kv-group-toggle" role="button" tabindex="0" data-toggle="InsureARisk" aria-label="Collapse Insure A Risk" aria-expanded="true"><rect class="kv-toggle-hit" x="347" y="106" width="16" height="16" rx="3" /><text class="kv-toggle-icon" x="351" y="118">▾</text></g></g></g>
+<g class="kv-edges"><g class="kv-edge-g" data-id="f70038f373d53" data-source="AcquireCustomer" data-target="UnderwriteRisk"><path class="kv-edge kv-edge--triggering" d="M 435,178 L 435,238" marker-end="url(#kv-head-triangle-filled)" /></g><g class="kv-edge-g" data-id="f6dfb05694b34" data-source="UnderwriteRisk" data-target="ServicePolicy"><path class="kv-edge kv-edge--triggering" d="M 435,278 L 435,338" marker-end="url(#kv-head-triangle-filled)" /></g><g class="kv-edge-g" data-id="fe896abc4592f" data-source="ServicePolicy" data-target="ResolveClaim"><path class="kv-edge kv-edge--triggering" d="M 446,378 L 446,438" marker-end="url(#kv-head-triangle-filled)" /></g><g class="kv-edge-g" data-id="f3abbc36e93bf" data-source="ResolveClaim" data-target="RenewCover"><path class="kv-edge kv-edge--triggering" d="M 435,478 L 435,538" marker-end="url(#kv-head-triangle-filled)" /></g><g class="kv-edge-g" data-id="f1c1dcd473e42" data-source="DistributionManagement" data-target="AcquireCustomer"><path class="kv-edge kv-edge--serving" d="M 645,40 L 645,119 Q 645,127,637,127 L 440.5,127 Q 435,127,435,132.5 L 435,138" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="f95c5a554a443" data-source="Underwriting" data-target="UnderwriteRisk"><path class="kv-edge kv-edge--serving" d="M 0,20 L -12,20 Q -20,20,-20,28 L -20,250 Q -20,258,-12,258 L 365,258" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="f7cca4518de2f" data-source="PolicyAdministration" data-target="ServicePolicy"><path class="kv-halo" d="M 131,252 L 131,264" /><path class="kv-edge kv-edge--serving" d="M 151,20 L 139,20 Q 131,20,131,28 L 131,350 Q 131,358,139,358 L 370,358" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="fd56b24b2b231" data-source="ClaimsManagement" data-target="ResolveClaim"><path class="kv-halo" d="M 348,252 L 348,264" /><path class="kv-halo" d="M 348,352 L 348,364" /><path class="kv-edge kv-edge--serving" d="M 434,40 L 434,69 Q 434,77,426,77 L 356,77 Q 348,77,348,85 L 348,400 Q 348,408,356,408 L 405,408 Q 413,408,413,416 L 413,438" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="f8405046e608d" data-source="CustomerService" data-target="RenewCover"><path class="kv-edge kv-edge--serving" d="M 847,40 L 847,550 Q 847,558,839,558 L 498,558" marker-end="url(#kv-head-triangle)" /></g></g>
+<g class="kv-labels"><g class="kv-edge-label" data-id="f70038f373d53"><text class="kv-label" x="435.5" y="208" text-anchor="middle" dominant-baseline="central">triggers</text></g><g class="kv-edge-label" data-id="f6dfb05694b34"><text class="kv-label" x="435.5" y="308" text-anchor="middle" dominant-baseline="central">triggers</text></g><g class="kv-edge-label" data-id="fe896abc4592f"><text class="kv-label" x="446.5" y="408" text-anchor="middle" dominant-baseline="central">triggers</text></g><g class="kv-edge-label" data-id="f3abbc36e93bf"><text class="kv-label" x="435.5" y="508" text-anchor="middle" dominant-baseline="central">triggers</text></g><g class="kv-edge-label" data-id="f1c1dcd473e42"><text class="kv-label" x="540" y="127" text-anchor="middle" dominant-baseline="central">serves</text></g><g class="kv-edge-label" data-id="f95c5a554a443"><text class="kv-label" x="173" y="258" text-anchor="middle" dominant-baseline="central">serves</text></g><g class="kv-edge-label" data-id="f7cca4518de2f"><text class="kv-label" x="131" y="189" text-anchor="middle" dominant-baseline="central">serves</text></g><g class="kv-edge-label" data-id="fd56b24b2b231"><text class="kv-label" x="391" y="77" text-anchor="middle" dominant-baseline="central">serves</text></g><g class="kv-edge-label" data-id="f8405046e608d"><text class="kv-label" x="847" y="299" text-anchor="middle" dominant-baseline="central">serves</text></g></g>
+<g class="kv-nodes"><g class="kv-node kv-node--rounded kv-node--fill" data-id="Underwriting" transform="translate(0,0)" style="--kv-fill:#f5deaa"><rect class="kv-shape" width="121" height="40" rx="12" /><g class="kv-icon" transform="translate(101,4) scale(1.14)" fill="none" stroke="currentColor" stroke-width="1.09" style="color: #3c3c3c"><path d="M9,1L13,1L13,5L9,5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M5,5L9,5L9,9L5,9Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M9,5L13,5L13,9L9,9Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,9L5,9L5,13L1,13Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M5,9L9,9L9,13L5,13Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M9,9L13,9L13,13L9,13Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="60.5" y="20" text-anchor="middle" dominant-baseline="central">Underwriting</text></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="PolicyAdministration" transform="translate(151,0)" style="--kv-fill:#f5deaa"><rect class="kv-shape" width="169" height="40" rx="12" /><g class="kv-icon" transform="translate(149,4) scale(1.14)" fill="none" stroke="currentColor" stroke-width="1.09" style="color: #3c3c3c"><path d="M9,1L13,1L13,5L9,5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M5,5L9,5L9,9L5,9Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M9,5L13,5L13,9L9,9Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,9L5,9L5,13L1,13Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M5,9L9,9L9,13L5,13Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M9,9L13,9L13,13L9,13Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="84.5" y="20" text-anchor="middle" dominant-baseline="central">Policy Administration</text></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="ClaimsManagement" transform="translate(350,0)" style="--kv-fill:#f5deaa"><rect class="kv-shape" width="168" height="40" rx="12" /><g class="kv-icon" transform="translate(148,4) scale(1.14)" fill="none" stroke="currentColor" stroke-width="1.09" style="color: #3c3c3c"><path d="M9,1L13,1L13,5L9,5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M5,5L9,5L9,9L5,9Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M9,5L13,5L13,9L9,9Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,9L5,9L5,13L1,13Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M5,9L9,9L9,13L5,13Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M9,9L13,9L13,13L9,13Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="84" y="20" text-anchor="middle" dominant-baseline="central">Claims Management</text><g class="kv-badge" transform="translate(151,32)"><rect width="25" height="16" rx="8" /><text x="12.5" y="8" text-anchor="middle" dominant-baseline="central">+3</text></g></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="DistributionManagement" transform="translate(548,0)" style="--kv-fill:#f5deaa"><rect class="kv-shape" width="193" height="40" rx="12" /><g class="kv-icon" transform="translate(173,4) scale(1.14)" fill="none" stroke="currentColor" stroke-width="1.09" style="color: #3c3c3c"><path d="M9,1L13,1L13,5L9,5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M5,5L9,5L9,9L5,9Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M9,5L13,5L13,9L9,9Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,9L5,9L5,13L1,13Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M5,9L9,9L9,13L5,13Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M9,9L13,9L13,13L9,13Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="96.5" y="20" text-anchor="middle" dominant-baseline="central">Distribution Management</text></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="CustomerService" transform="translate(771,0)" style="--kv-fill:#f5deaa"><rect class="kv-shape" width="152" height="40" rx="12" /><g class="kv-icon" transform="translate(132,4) scale(1.14)" fill="none" stroke="currentColor" stroke-width="1.09" style="color: #3c3c3c"><path d="M9,1L13,1L13,5L9,5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M5,5L9,5L9,9L5,9Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M9,5L13,5L13,9L9,9Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,9L5,9L5,13L1,13Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M5,9L9,9L9,13L5,13Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M9,9L13,9L13,13L9,13Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="76" y="20" text-anchor="middle" dominant-baseline="central">Customer Service</text></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="AcquireCustomer" transform="translate(358,138)" style="--kv-fill:#f5deaa"><rect class="kv-shape" width="153" height="40" rx="12" /><g class="kv-icon" transform="translate(133,4) scale(0.94)" fill="none" stroke="currentColor" stroke-width="1.33" style="color: #3c3c3c"><path d="M1,3.5L11,3.5L16,8.5L11,13.5L1,13.5L6,8.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="76.5" y="20" text-anchor="middle" dominant-baseline="central">Acquire Customer</text></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="UnderwriteRisk" transform="translate(365,238)" style="--kv-fill:#f5deaa"><rect class="kv-shape" width="140" height="40" rx="12" /><g class="kv-icon" transform="translate(120,4) scale(0.94)" fill="none" stroke="currentColor" stroke-width="1.33" style="color: #3c3c3c"><path d="M1,3.5L11,3.5L16,8.5L11,13.5L1,13.5L6,8.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="70" y="20" text-anchor="middle" dominant-baseline="central">Underwrite Risk</text></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="ServicePolicy" transform="translate(370,338)" style="--kv-fill:#f5deaa"><rect class="kv-shape" width="130" height="40" rx="12" /><g class="kv-icon" transform="translate(110,4) scale(0.94)" fill="none" stroke="currentColor" stroke-width="1.33" style="color: #3c3c3c"><path d="M1,3.5L11,3.5L16,8.5L11,13.5L1,13.5L6,8.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="65" y="20" text-anchor="middle" dominant-baseline="central">Service Policy</text></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="ResolveClaim" transform="translate(369,438)" style="--kv-fill:#f5deaa"><rect class="kv-shape" width="132" height="40" rx="12" /><g class="kv-icon" transform="translate(112,4) scale(0.94)" fill="none" stroke="currentColor" stroke-width="1.33" style="color: #3c3c3c"><path d="M1,3.5L11,3.5L16,8.5L11,13.5L1,13.5L6,8.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="66" y="20" text-anchor="middle" dominant-baseline="central">Resolve Claim</text></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="RenewCover" transform="translate(371,538)" style="--kv-fill:#f5deaa"><rect class="kv-shape" width="127" height="40" rx="12" /><g class="kv-icon" transform="translate(107,4) scale(0.94)" fill="none" stroke="currentColor" stroke-width="1.33" style="color: #3c3c3c"><path d="M1,3.5L11,3.5L16,8.5L11,13.5L1,13.5L6,8.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="63.5" y="20" text-anchor="middle" dominant-baseline="central">Renew Cover</text></g></g>
+</g>
+</svg>

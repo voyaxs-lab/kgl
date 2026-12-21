@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kv-svg" data-theme="light" width="338" height="338" viewBox="4 -8 338 338">
+<style>
+.kv-svg {
+  --kv-bg: #ffffff;
+  --kv-node-fill: #e8f0fe;
+  --kv-node-stroke: #1f3b73;
+  --kv-text: #1b1f24;
+  --kv-edge: #333333;
+  --kv-group-fill: #f5f7fb;
+  --kv-group-stroke: #aab4c8;
+  --kv-dim: 0.25;
+  --kv-selected: #e8590c;
+  --kv-added: #2b8a3e;
+  --kv-removed: #c92a2a;
+  --kv-changed: #e67700;
+  background: var(--kv-bg);
+}
+.kv-svg[data-theme="dark"] {
+  --kv-bg: #15181d;
+  --kv-node-fill: #1f2a3d;
+  --kv-node-stroke: #8fb3ff;
+  --kv-text: #e6e9ef;
+  --kv-edge: #b8c0cc;
+  --kv-group-fill: #1b1f26;
+  --kv-group-stroke: #4a5568;
+  --kv-dim: 0.25;
+  --kv-selected: #ff922b;
+  --kv-added: #51cf66;
+  --kv-removed: #ff6b6b;
+  --kv-changed: #fcc419;
+}
+@media (prefers-color-scheme: dark) { .kv-svg:not([data-theme]) {
+  --kv-bg: #15181d;
+  --kv-node-fill: #1f2a3d;
+  --kv-node-stroke: #8fb3ff;
+  --kv-text: #e6e9ef;
+  --kv-edge: #b8c0cc;
+  --kv-group-fill: #1b1f26;
+  --kv-group-stroke: #4a5568;
+  --kv-dim: 0.25;
+  --kv-selected: #ff922b;
+  --kv-added: #51cf66;
+  --kv-removed: #ff6b6b;
+  --kv-changed: #fcc419;
+} }
+.kv-bg { fill: var(--kv-bg); }
+.kv-halo { fill: none; stroke: var(--kv-bg); stroke-width: 8; }
+.kv-group { fill: var(--kv-group-fill); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-group:where([data-border="plain"]) { stroke-width: 1; }
+.kv-group-extra { fill: none; stroke: var(--kv-group-stroke); stroke-width: 1.5; pointer-events: none; }
+.kv-group-title { fill: var(--kv-text); font: 13px Arial, 'Liberation Sans', Helvetica, sans-serif; cursor: pointer; }
+.kv-group-id { fill: var(--kv-text); font: 600 13px Arial, 'Liberation Sans', Helvetica, sans-serif; cursor: pointer; }
+.kv-status-chip { fill: var(--kv-bg); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-status-text { fill: var(--kv-text); font: 10px Arial, 'Liberation Sans', Helvetica, sans-serif; pointer-events: none; }
+.kv-box-mark { fill: none; stroke: var(--kv-group-stroke); stroke-width: 1.5; pointer-events: none; }
+.kv-box-mark--dot { fill: var(--kv-group-stroke); }
+.kv-group-toggle { cursor: pointer; outline: none; }
+.kv-group-toggle .kv-toggle-hit { fill: none; stroke: none; pointer-events: all; }
+.kv-group-toggle .kv-toggle-icon { fill: var(--kv-text); font: 12px Arial, 'Liberation Sans', Helvetica, sans-serif; }
+.kv-group-toggle:focus-visible .kv-toggle-hit { stroke: var(--kv-selected); stroke-width: 2; }
+.kv-group-g.is-selected .kv-group, .kv-group-g.is-selected .kv-group-extra { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-node .kv-shape { fill: var(--kv-node-fill); stroke: var(--kv-node-stroke); stroke-width: 2; }
+.kv-node .kv-shape.kv-group { fill: var(--kv-group-fill); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-node .kv-shape.kv-group:where([data-border="plain"]) { stroke-width: 1; }
+.kv-node--folded .kv-label { stroke: var(--kv-group-fill); }
+.kv-node--folded .kv-group-extra { stroke: var(--kv-group-stroke); }
+.kv-node--folded.is-selected .kv-group-extra { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-node, .kv-edge-g { cursor: pointer; }
+.kv-edge { fill: none; stroke: var(--kv-edge); stroke-width: 2; }
+.kv-edge--thick { stroke-width: 4; }
+.kv-edge--dashed { stroke-dasharray: 6 4; }
+.kv-edge--dotted { stroke-dasharray: 2 4; }
+.kv-edge-g.is-active .kv-edge { stroke-dasharray: 10 6; animation: kv-flow 0.8s linear infinite; }
+@keyframes kv-flow { to { stroke-dashoffset: -16; } }
+@media (prefers-reduced-motion: reduce) { .kv-edge-g.is-active .kv-edge { animation: none; } }
+.kv-label {
+  fill: var(--kv-text);
+  font: 13px Arial, 'Liberation Sans', Helvetica, sans-serif;
+  paint-order: stroke;
+  stroke: var(--kv-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.kv-node .kv-label { stroke: var(--kv-node-fill); }
+.kv-node .kv-shape--solid { fill: var(--kv-node-stroke); }
+.kv-node .kv-shape--fold { fill: none; }
+.kv-node .kv-shape--line { fill: none; }
+.kv-node .kv-node-text { font-size: 11px; }
+.kv-classbox .kv-classname { font-weight: bold; }
+.kv-classbox .kv-instance { text-decoration: underline; }
+.kv-classbox .kv-member, .kv-classbox .kv-stereotype { font-size: 12px; }
+.kv-classbox-line { stroke: var(--kv-node-stroke); stroke-width: 1; }
+.kv-edge-label .kv-label { font-size: 12px; stroke-width: 8px; }
+.kv-node--dot .kv-label.kv-dotlabel { font-size: 11px; fill: var(--kv-text); stroke: var(--kv-bg); stroke-width: 3px; }
+.kv-node--dot .kv-shape { stroke-width: 1.5; }
+.kv-edges--bundled .kv-edge { stroke-width: 1.2; }
+.kv-node--dot.is-selected .kv-dotlabel { font-weight: bold; }
+.kv-badge rect { fill: var(--kv-node-stroke); }
+.kv-badge text { fill: var(--kv-bg); font: bold 11px Arial, 'Liberation Sans', Helvetica, sans-serif; pointer-events: none; }
+.kv-node.is-selected .kv-shape { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-edge-g.is-selected .kv-edge { stroke: var(--kv-selected); }
+.kv-node.is-added .kv-shape, .kv-edge-g.is-added .kv-edge { stroke: var(--kv-added); }
+.kv-node.is-removed .kv-shape, .kv-edge-g.is-removed .kv-edge { stroke: var(--kv-removed); }
+.kv-node.is-changed .kv-shape, .kv-edge-g.is-changed .kv-edge { stroke: var(--kv-changed); }
+.kv-marker path, .kv-marker circle { stroke: var(--kv-edge); stroke-width: 1.5; stroke-linejoin: round; }
+.kv-marker--open path { fill: none; }
+.kv-marker--filled path, .kv-marker--filled circle { fill: var(--kv-edge); }
+.kv-marker--hollow path, .kv-marker--hollow circle { fill: var(--kv-bg); }
+@supports (fill: context-stroke) {
+  .kv-marker path, .kv-marker circle { stroke: context-stroke; }
+  .kv-marker--filled path, .kv-marker--filled circle { fill: context-stroke; }
+}
+
+.kv-frame { fill: none; stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-frame-tab { fill: var(--kv-group-fill); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-frame-op { fill: var(--kv-text); font: bold 11px Arial, 'Liberation Sans', Helvetica, sans-serif; }
+.kv-frame-text { fill: var(--kv-text); font: 12px Arial, 'Liberation Sans', Helvetica, sans-serif; paint-order: stroke; stroke: var(--kv-bg); stroke-width: 4px; stroke-linejoin: round; }
+.kv-frame-sep { stroke: var(--kv-group-stroke); stroke-width: 1.2; stroke-dasharray: 6 4; }
+.kv-lifeline { stroke: var(--kv-group-stroke); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.kv-bar { fill: var(--kv-node-fill); stroke: var(--kv-node-stroke); stroke-width: 1.5; }
+.kv-cross { fill: none; stroke: var(--kv-edge); stroke-width: 2.5; stroke-linecap: round; }
+.kv-seq-frames, .kv-seq-lifelines, .kv-seq-bars { pointer-events: none; }
+.kv-edge-label .kv-label--sub { font-size: 11px; font-style: italic; }
+.kv-label-hit { fill: none; stroke: none; pointer-events: all; cursor: pointer; }
+</style>
+<defs><marker id="kv-head-triangle" class="kv-marker kv-marker--open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11" /></marker><marker id="kv-head-triangle-filled" class="kv-marker kv-marker--filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11 Z" /></marker><marker id="kv-head-triangle-hollow" class="kv-marker kv-marker--hollow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11 Z" /></marker><marker id="kv-head-diamond-filled" class="kv-marker kv-marker--filled" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,5 L 8,1 L 15,5 L 8,9 Z" /></marker><marker id="kv-head-diamond-hollow" class="kv-marker kv-marker--hollow" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,5 L 8,1 L 15,5 L 8,9 Z" /></marker><marker id="kv-head-circle" class="kv-marker kv-marker--filled" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><circle cx="5" cy="5" r="4" /></marker></defs>
+<rect class="kv-bg" x="4" y="-8" width="338" height="338" />
+<g class="kv-viewport">
+<g class="kv-groups"></g>
+<g class="kv-sequence-layer"><g class="kv-sequence"><g class="kv-seq-lifelines"><line class="kv-lifeline" data-id="Customer" x1="56" y1="92" x2="56" y2="310" /><line class="kv-lifeline" data-id="Shop" x1="166" y1="92" x2="166" y2="310" /><line class="kv-lifeline" data-id="Warehouse" x1="276" y1="92" x2="276" y2="310" /></g><g class="kv-seq-bars"><rect class="kv-bar" data-id="Shop" data-depth="0" x="161" y="133" width="10" height="159" /><rect class="kv-bar" data-id="Warehouse" data-depth="0" x="271" y="198" width="10" height="39" /></g><g class="kv-seq-frames"><g class="kv-seq-frame" data-id="fragment:1" data-operator="loop"><rect class="kv-frame" x="140" y="145" width="162" height="112" /><polygon class="kv-frame-tab" points="140,145 182,145 182,156 175,163 140,163" /><text class="kv-frame-op" x="148" y="154" dominant-baseline="central">loop</text><text class="kv-frame-text" x="190" y="154" dominant-baseline="central">[for each item]</text></g></g></g></g>
+<g class="kv-edges"><g class="kv-edge-g" data-id="step:0" data-source="Customer" data-target="Shop" data-sort="call"><path class="kv-edge kv-edge--triggering" d="M 56,133 L 161,133" marker-end="url(#kv-head-triangle-filled)" /></g><g class="kv-edge-g" data-id="step:1.0.0" data-source="Shop" data-target="Warehouse" data-sort="call"><path class="kv-edge kv-edge--triggering" d="M 171,198 L 271,198" marker-end="url(#kv-head-triangle-filled)" /></g><g class="kv-edge-g" data-id="step:1.0.1" data-source="Warehouse" data-target="Shop" data-sort="reply"><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 271,237 L 171,237" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="step:2" data-source="Shop" data-target="Customer" data-sort="reply"><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 161,292 L 56,292" marker-end="url(#kv-head-triangle)" /></g></g>
+<g class="kv-labels"><g class="kv-edge-label" data-id="step:0"><rect class="kv-label-hit" x="76" y="113" width="65" height="17" /><text class="kv-label" x="108.5" y="121.5" text-anchor="middle" dominant-baseline="central">place order</text></g><g class="kv-edge-label" data-id="step:1.0.0"><rect class="kv-label-hit" x="198.5" y="178" width="45" height="17" /><text class="kv-label" x="221" y="186.5" text-anchor="middle" dominant-baseline="central">reserve</text></g><g class="kv-edge-label" data-id="step:1.0.1"><rect class="kv-label-hit" x="195.5" y="217" width="51" height="17" /><text class="kv-label" x="221" y="225.5" text-anchor="middle" dominant-baseline="central">reserved</text></g><g class="kv-edge-label" data-id="step:2"><rect class="kv-label-hit" x="73" y="272" width="71" height="17" /><text class="kv-label" x="108.5" y="280.5" text-anchor="middle" dominant-baseline="central">order placed</text></g></g>
+<g class="kv-nodes"><g class="kv-node kv-node--stick" data-id="Customer" transform="translate(23.5,12)"><circle class="kv-shape" cx="32.5" cy="12" r="10" /><path class="kv-shape kv-shape--line" d="M 32.5,22 V 46 M 17.5,31 H 47.5 M 32.5,46 L 19.5,64 M 32.5,46 L 45.5,64" /><text class="kv-label" x="32.5" y="72" text-anchor="middle" dominant-baseline="central">Customer</text></g><g class="kv-node kv-node--box" data-id="Shop" transform="translate(131,52)"><rect class="kv-shape" width="70" height="40" /><g class="kv-icon kv-symbol" transform="translate(50,4) scale(0.67)" fill="none" stroke="currentColor" stroke-width="1.88" style="color: var(--kv-node-stroke)"><rect x="6" y="4" width="16" height="16" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="8" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="13" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="35" y="20" text-anchor="middle" dominant-baseline="central">Shop</text></g><g class="kv-node kv-node--box" data-id="Warehouse" transform="translate(230.5,52)"><rect class="kv-shape" width="91" height="40" /><g class="kv-icon kv-symbol" transform="translate(71,4) scale(0.67)" fill="none" stroke="currentColor" stroke-width="1.88" style="color: var(--kv-node-stroke)"><rect x="6" y="4" width="16" height="16" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="8" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="13" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="45.5" y="20" text-anchor="middle" dominant-baseline="central">Warehouse</text></g></g>
+</g>
+</svg>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kv-svg" data-theme="light" width="615" height="680" viewBox="-20 -20 615 680">
+<style>
+.kv-svg {
+  --kv-bg: #ffffff;
+  --kv-node-fill: #e8f0fe;
+  --kv-node-stroke: #1f3b73;
+  --kv-text: #1b1f24;
+  --kv-edge: #333333;
+  --kv-group-fill: #f5f7fb;
+  --kv-group-stroke: #aab4c8;
+  --kv-dim: 0.25;
+  --kv-selected: #e8590c;
+  --kv-added: #2b8a3e;
+  --kv-removed: #c92a2a;
+  --kv-changed: #e67700;
+  background: var(--kv-bg);
+}
+.kv-svg[data-theme="dark"] {
+  --kv-bg: #15181d;
+  --kv-node-fill: #1f2a3d;
+  --kv-node-stroke: #8fb3ff;
+  --kv-text: #e6e9ef;
+  --kv-edge: #b8c0cc;
+  --kv-group-fill: #1b1f26;
+  --kv-group-stroke: #4a5568;
+  --kv-dim: 0.25;
+  --kv-selected: #ff922b;
+  --kv-added: #51cf66;
+  --kv-removed: #ff6b6b;
+  --kv-changed: #fcc419;
+}
+@media (prefers-color-scheme: dark) { .kv-svg:not([data-theme]) {
+  --kv-bg: #15181d;
+  --kv-node-fill: #1f2a3d;
+  --kv-node-stroke: #8fb3ff;
+  --kv-text: #e6e9ef;
+  --kv-edge: #b8c0cc;
+  --kv-group-fill: #1b1f26;
+  --kv-group-stroke: #4a5568;
+  --kv-dim: 0.25;
+  --kv-selected: #ff922b;
+  --kv-added: #51cf66;
+  --kv-removed: #ff6b6b;
+  --kv-changed: #fcc419;
+} }
+.kv-bg { fill: var(--kv-bg); }
+.kv-halo { fill: none; stroke: var(--kv-bg); stroke-width: 8; }
+.kv-group { fill: var(--kv-group-fill); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-group:where([data-border="plain"]) { stroke-width: 1; }
+.kv-group-extra { fill: none; stroke: var(--kv-group-stroke); stroke-width: 1.5; pointer-events: none; }
+.kv-group-title { fill: var(--kv-text); font: 13px Arial, 'Liberation Sans', Helvetica, sans-serif; cursor: pointer; }
+.kv-group-id { fill: var(--kv-text); font: 600 13px Arial, 'Liberation Sans', Helvetica, sans-serif; cursor: pointer; }
+.kv-status-chip { fill: var(--kv-bg); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-status-text { fill: var(--kv-text); font: 10px Arial, 'Liberation Sans', Helvetica, sans-serif; pointer-events: none; }
+.kv-box-mark { fill: none; stroke: var(--kv-group-stroke); stroke-width: 1.5; pointer-events: none; }
+.kv-box-mark--dot { fill: var(--kv-group-stroke); }
+.kv-group-toggle { cursor: pointer; outline: none; }
+.kv-group-toggle .kv-toggle-hit { fill: none; stroke: none; pointer-events: all; }
+.kv-group-toggle .kv-toggle-icon { fill: var(--kv-text); font: 12px Arial, 'Liberation Sans', Helvetica, sans-serif; }
+.kv-group-toggle:focus-visible .kv-toggle-hit { stroke: var(--kv-selected); stroke-width: 2; }
+.kv-group-g.is-selected .kv-group, .kv-group-g.is-selected .kv-group-extra { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-node .kv-shape { fill: var(--kv-node-fill); stroke: var(--kv-node-stroke); stroke-width: 2; }
+.kv-node .kv-shape.kv-group { fill: var(--kv-group-fill); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-node .kv-shape.kv-group:where([data-border="plain"]) { stroke-width: 1; }
+.kv-node--folded .kv-label { stroke: var(--kv-group-fill); }
+.kv-node--folded .kv-group-extra { stroke: var(--kv-group-stroke); }
+.kv-node--folded.is-selected .kv-group-extra { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-node, .kv-edge-g { cursor: pointer; }
+.kv-edge { fill: none; stroke: var(--kv-edge); stroke-width: 2; }
+.kv-edge--thick { stroke-width: 4; }
+.kv-edge--dashed { stroke-dasharray: 6 4; }
+.kv-edge--dotted { stroke-dasharray: 2 4; }
+.kv-edge-g.is-active .kv-edge { stroke-dasharray: 10 6; animation: kv-flow 0.8s linear infinite; }
+@keyframes kv-flow { to { stroke-dashoffset: -16; } }
+@media (prefers-reduced-motion: reduce) { .kv-edge-g.is-active .kv-edge { animation: none; } }
+.kv-label {
+  fill: var(--kv-text);
+  font: 13px Arial, 'Liberation Sans', Helvetica, sans-serif;
+  paint-order: stroke;
+  stroke: var(--kv-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.kv-node .kv-label { stroke: var(--kv-node-fill); }
+.kv-node .kv-shape--solid { fill: var(--kv-node-stroke); }
+.kv-node .kv-shape--fold { fill: none; }
+.kv-node .kv-shape--line { fill: none; }
+.kv-node .kv-node-text { font-size: 11px; }
+.kv-classbox .kv-classname { font-weight: bold; }
+.kv-classbox .kv-instance { text-decoration: underline; }
+.kv-classbox .kv-member, .kv-classbox .kv-stereotype { font-size: 12px; }
+.kv-classbox-line { stroke: var(--kv-node-stroke); stroke-width: 1; }
+.kv-edge-label .kv-label { font-size: 12px; stroke-width: 8px; }
+.kv-node--dot .kv-label.kv-dotlabel { font-size: 11px; fill: var(--kv-text); stroke: var(--kv-bg); stroke-width: 3px; }
+.kv-node--dot .kv-shape { stroke-width: 1.5; }
+.kv-edges--bundled .kv-edge { stroke-width: 1.2; }
+.kv-node--dot.is-selected .kv-dotlabel { font-weight: bold; }
+.kv-badge rect { fill: var(--kv-node-stroke); }
+.kv-badge text { fill: var(--kv-bg); font: bold 11px Arial, 'Liberation Sans', Helvetica, sans-serif; pointer-events: none; }
+.kv-node.is-selected .kv-shape { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-edge-g.is-selected .kv-edge { stroke: var(--kv-selected); }
+.kv-node.is-added .kv-shape, .kv-edge-g.is-added .kv-edge { stroke: var(--kv-added); }
+.kv-node.is-removed .kv-shape, .kv-edge-g.is-removed .kv-edge { stroke: var(--kv-removed); }
+.kv-node.is-changed .kv-shape, .kv-edge-g.is-changed .kv-edge { stroke: var(--kv-changed); }
+.kv-marker path, .kv-marker circle { stroke: var(--kv-edge); stroke-width: 1.5; stroke-linejoin: round; }
+.kv-marker--open path { fill: none; }
+.kv-marker--filled path, .kv-marker--filled circle { fill: var(--kv-edge); }
+.kv-marker--hollow path, .kv-marker--hollow circle { fill: var(--kv-bg); }
+@supports (fill: context-stroke) {
+  .kv-marker path, .kv-marker circle { stroke: context-stroke; }
+  .kv-marker--filled path, .kv-marker--filled circle { fill: context-stroke; }
+}
+</style>
+<defs><marker id="kv-head-triangle" class="kv-marker kv-marker--open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11" /></marker><marker id="kv-head-triangle-filled" class="kv-marker kv-marker--filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11 Z" /></marker><marker id="kv-head-triangle-hollow" class="kv-marker kv-marker--hollow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11 Z" /></marker><marker id="kv-head-diamond-filled" class="kv-marker kv-marker--filled" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,5 L 8,1 L 15,5 L 8,9 Z" /></marker><marker id="kv-head-diamond-hollow" class="kv-marker kv-marker--hollow" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,5 L 8,1 L 15,5 L 8,9 Z" /></marker><marker id="kv-head-circle" class="kv-marker kv-marker--filled" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><circle cx="5" cy="5" r="4" /></marker></defs>
+<rect class="kv-bg" x="-20" y="-20" width="615" height="680" />
+<g class="kv-viewport">
+<g class="kv-groups"><g class="kv-group-g" data-id="CustomerLaptop"><path class="kv-group" d="M 0,6 H 192 V 115 H 0 Z M 0,6 L 6,0 H 198 L 192,6 Z M 192,6 L 198,0 V 109 L 192,115 Z" data-border="cube"/><text class="kv-group-title" x="24" y="20" text-anchor="start">«device» Customer Laptop</text><g class="kv-group-toggle" role="button" tabindex="0" data-toggle="CustomerLaptop" aria-label="Collapse Customer Laptop" aria-expanded="true"><rect class="kv-toggle-hit" x="4" y="8" width="16" height="16" rx="3" /><text class="kv-toggle-icon" x="8" y="20">▾</text></g></g><g class="kv-group-g" data-id="WebServer"><path class="kv-group" d="M 91,181 H 283 V 290 H 91 Z M 91,181 L 97,175 H 289 L 283,181 Z M 283,181 L 289,175 V 284 L 283,290 Z" data-border="cube"/><text class="kv-group-title" x="115" y="195" text-anchor="start">«device» Web Server</text><g class="kv-group-toggle" role="button" tabindex="0" data-toggle="WebServer" aria-label="Collapse Web Server" aria-expanded="true"><rect class="kv-toggle-hit" x="95" y="183" width="16" height="16" rx="3" /><text class="kv-toggle-icon" x="99" y="195">▾</text></g></g><g class="kv-group-g" data-id="ApplicationServer"><path class="kv-group" d="M 217,356 H 409 V 465 H 217 Z M 217,356 L 223,350 H 415 L 409,356 Z M 409,356 L 415,350 V 459 L 409,465 Z" data-border="cube"/><text class="kv-group-title" x="241" y="370" text-anchor="start">«device» Application Server</text><g class="kv-group-toggle" role="button" tabindex="0" data-toggle="ApplicationServer" aria-label="Collapse Application Server" aria-expanded="true"><rect class="kv-toggle-hit" x="221" y="358" width="16" height="16" rx="3" /><text class="kv-toggle-icon" x="225" y="370">▾</text></g></g><g class="kv-group-g" data-id="DatabaseServer"><path class="kv-group" d="M 368,531 H 560 V 640 H 368 Z M 368,531 L 374,525 H 566 L 560,531 Z M 560,531 L 566,525 V 634 L 560,640 Z" data-border="cube"/><text class="kv-group-title" x="392" y="545" text-anchor="start">«device» Database Server</text><g class="kv-group-toggle" role="button" tabindex="0" data-toggle="DatabaseServer" aria-label="Collapse Database Server" aria-expanded="true"><rect class="kv-toggle-hit" x="372" y="533" width="16" height="16" rx="3" /><text class="kv-toggle-icon" x="376" y="545">▾</text></g></g></g>
+<g class="kv-edges"><g class="kv-edge-g" data-id="f290a9cec063b" data-source="StaticSite" data-target="ReverseProxy"><path class="kv-edge kv-edge--assignment" d="M 282,85 L 282,194 Q 282,202,274,202 L 195.5,202 Q 190,202,190,207.5 L 190,213" marker-end="url(#kv-head-triangle)" marker-start="url(#kv-head-circle)" /></g><g class="kv-edge-g" data-id="f331fe73cb41b" data-source="ShopJar" data-target="Tomcat"><path class="kv-edge kv-edge--assignment" d="M 319,232 L 314,232 Q 309,232,309,237 L 309,343 Q 309,351,301,351 L 230,351 Q 222,351,222,359 L 222,369 Q 222,377,230,377 L 310.5,377 Q 316,377,316,382.5 L 316,388" marker-end="url(#kv-head-triangle)" marker-start="url(#kv-head-circle)" /></g><g class="kv-edge-g" data-id="f54a0de4c2110" data-source="OrderJar" data-target="Tomcat"><path class="kv-edge kv-edge--assignment" d="M 451,232 L 446,232 Q 441,232,441,237 L 441,318 Q 441,326,433,326 L 418,326 Q 410,326,410,334 L 410,414 Q 410,419,405,419 L 400,419" marker-end="url(#kv-head-triangle)" marker-start="url(#kv-head-circle)" /></g><g class="kv-edge-g" data-id="f46c674c3594f" data-source="ShopSchema" data-target="PostgreSQL"><path class="kv-edge kv-edge--assignment" d="M 510,435 L 510,440 Q 510,445,515,445 L 550,445 Q 558,445,558,453 L 558,539 Q 558,542,561,542 L 561,542 Q 564,542,564,545 L 564,587.5 Q 564,594,557.5,594 L 551,594" marker-end="url(#kv-head-triangle)" marker-start="url(#kv-head-circle)" /></g><g class="kv-edge-g" data-id="fe080e0d5187a" data-source="CustomerLaptop" data-target="WebServer"><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 145,115 L 145,175" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="faed76a2f2174" data-source="WebServer" data-target="ApplicationServer"><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 253,290 L 253,350" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="f58a40d183cc0" data-source="ApplicationServer" data-target="DatabaseServer"><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 392,465 L 392,525" marker-end="url(#kv-head-triangle)" /></g></g>
+<g class="kv-labels"><g class="kv-edge-label" data-id="fe080e0d5187a"><text class="kv-label" x="145.5" y="145" text-anchor="middle" dominant-baseline="central">[HTTPS]</text></g><g class="kv-edge-label" data-id="faed76a2f2174"><text class="kv-label" x="253.5" y="320" text-anchor="middle" dominant-baseline="central">[HTTP]</text></g><g class="kv-edge-label" data-id="f58a40d183cc0"><text class="kv-label" x="392.5" y="495" text-anchor="middle" dominant-baseline="central">[JDBC]</text></g></g>
+<g class="kv-nodes"><g class="kv-node kv-node--cube" data-id="Browser" transform="translate(15,38)"><path class="kv-shape" d="M 0,6 H 162 V 62 H 0 Z M 0,6 L 6,0 H 168 L 162,6 Z M 162,6 L 168,0 V 56 L 162,62 Z" /><text class="kv-label" x="81" y="42" text-anchor="middle" dominant-baseline="central">Browser</text><text class="kv-label kv-stereotype" style="font-size:12px" x="81" y="26" text-anchor="middle" dominant-baseline="central">«executionEnvironment»</text></g><g class="kv-node kv-node--cube" data-id="ReverseProxy" transform="translate(106,213)"><path class="kv-shape" d="M 0,6 H 162 V 62 H 0 Z M 0,6 L 6,0 H 168 L 162,6 Z M 162,6 L 168,0 V 56 L 162,62 Z" /><text class="kv-label" x="81" y="42" text-anchor="middle" dominant-baseline="central">Reverse Proxy</text><text class="kv-label kv-stereotype" style="font-size:12px" x="81" y="26" text-anchor="middle" dominant-baseline="central">«executionEnvironment»</text></g><g class="kv-node kv-node--cube" data-id="Tomcat" transform="translate(232,388)"><path class="kv-shape" d="M 0,6 H 162 V 62 H 0 Z M 0,6 L 6,0 H 168 L 162,6 Z M 162,6 L 168,0 V 56 L 162,62 Z" /><text class="kv-label" x="81" y="42" text-anchor="middle" dominant-baseline="central">Tomcat</text><text class="kv-label kv-stereotype" style="font-size:12px" x="81" y="26" text-anchor="middle" dominant-baseline="central">«executionEnvironment»</text></g><g class="kv-node kv-node--cube" data-id="PostgreSQL" transform="translate(383,563)"><path class="kv-shape" d="M 0,6 H 162 V 62 H 0 Z M 0,6 L 6,0 H 168 L 162,6 Z M 162,6 L 168,0 V 56 L 162,62 Z" /><text class="kv-label" x="81" y="42" text-anchor="middle" dominant-baseline="central">PostgreSQL</text><text class="kv-label kv-stereotype" style="font-size:12px" x="81" y="26" text-anchor="middle" dominant-baseline="central">«executionEnvironment»</text></g><g class="kv-node kv-node--box" data-id="StaticSite" transform="translate(228,29)"><rect class="kv-shape" width="107" height="56" /><g class="kv-icon kv-symbol" transform="translate(87,4) scale(0.67)" fill="none" stroke="currentColor" stroke-width="1.88" style="color: var(--kv-node-stroke)"><path d="M5,2 H15 L20,7 V22 H5 Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M15,2 V7 H20"/></g><text class="kv-label" x="53.5" y="36" text-anchor="middle" dominant-baseline="central">Static Site</text><text class="kv-label kv-stereotype" style="font-size:12px" x="53.5" y="20" text-anchor="middle" dominant-baseline="central">«artifact»</text></g><g class="kv-node kv-node--box" data-id="ShopJar" transform="translate(319,204)"><rect class="kv-shape" width="102" height="56" /><g class="kv-icon kv-symbol" transform="translate(82,4) scale(0.67)" fill="none" stroke="currentColor" stroke-width="1.88" style="color: var(--kv-node-stroke)"><path d="M5,2 H15 L20,7 V22 H5 Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M15,2 V7 H20"/></g><text class="kv-label" x="51" y="36" text-anchor="middle" dominant-baseline="central">Shop Jar</text><text class="kv-label kv-stereotype" style="font-size:12px" x="51" y="20" text-anchor="middle" dominant-baseline="central">«artifact»</text></g><g class="kv-node kv-node--box" data-id="OrderJar" transform="translate(451,204)"><rect class="kv-shape" width="103" height="56" /><g class="kv-icon kv-symbol" transform="translate(83,4) scale(0.67)" fill="none" stroke="currentColor" stroke-width="1.88" style="color: var(--kv-node-stroke)"><path d="M5,2 H15 L20,7 V22 H5 Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M15,2 V7 H20"/></g><text class="kv-label" x="51.5" y="36" text-anchor="middle" dominant-baseline="central">Order Jar</text><text class="kv-label kv-stereotype" style="font-size:12px" x="51.5" y="20" text-anchor="middle" dominant-baseline="central">«artifact»</text></g><g class="kv-node kv-node--box" data-id="ShopSchema" transform="translate(445,379)"><rect class="kv-shape" width="130" height="56" /><g class="kv-icon kv-symbol" transform="translate(110,4) scale(0.67)" fill="none" stroke="currentColor" stroke-width="1.88" style="color: var(--kv-node-stroke)"><path d="M5,2 H15 L20,7 V22 H5 Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M15,2 V7 H20"/></g><text class="kv-label" x="65" y="36" text-anchor="middle" dominant-baseline="central">Shop Schema</text><text class="kv-label kv-stereotype" style="font-size:12px" x="65" y="20" text-anchor="middle" dominant-baseline="central">«artifact»</text></g></g>
+</g>
+</svg>
