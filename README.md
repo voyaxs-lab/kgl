@@ -21,14 +21,14 @@ KGL draws C4, UML (class, sequence, activity, state, use case, component, packag
 - Or download `kgl-vscode-<version>.vsix` from [Releases](https://github.com/voyaxs-lab/kgl/releases) or [voyaxs.com/kgl/download](https://voyaxs.com/kgl/download/), then in the Extensions view choose `...` > **Install from VSIX…**, or run:
 
   ```bash
-  code --install-extension kgl-vscode-0.2.1.vsix
+  code --install-extension kgl-vscode-0.2.2.vsix
   ```
 
 The extension carries everything it needs; there is nothing else to install.
 
-**Coming from an earlier KGL?** Versions up to 0.2.0 were published as `naur.kgl-vscode`. When both are installed, the new one asks to remove the earlier one, with one click.
+**Coming from an earlier KGL?** Versions up to 0.2.0 were published as `naur.kgl-vscode`. When both are installed, the new one asks to remove the earlier one, with one click. If you have 0.2.1 or later, install the new file or take the Marketplace update: it replaces the old one in place.
 
-**The `kgl` command line**, for the terminal, CI and AI agents: download the archive for your platform from [Releases](https://github.com/voyaxs-lab/kgl/releases) (Linux x64 and ARM64, macOS Intel and Apple Silicon, Windows x64), unpack it and put `kgl` on your `PATH`.
+**The `kgl` command line**, for the terminal, CI and AI agents: download the archive for your platform from [Releases](https://github.com/voyaxs-lab/kgl/releases) (Linux x64 and ARM64, macOS Intel and Apple Silicon, Windows x64), unpack it and put `kgl` on your `PATH`. The archive holds `kgl`, `kgl-lsp` and `kgl-codemap`; `kgl codemap` runs `kgl-codemap`, so keep them together.
 
 ```bash
 kgl check model.kgl     # report errors and warnings

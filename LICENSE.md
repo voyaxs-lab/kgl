@@ -2,7 +2,10 @@
 
 SPDX identifier: `LicenseRef-KGL-Freeware-1.0`
 
-Copyright (c) Voyaxs. All rights reserved.
+Copyright (c) 2026 VO MINH TAM, trading as Voyaxs. All rights reserved.
+
+"Voyaxs" in this license means VO MINH TAM, an individual in Vietnam, trading
+as Voyaxs, until the company Voyaxs is registered and takes over these rights.
 
 This license covers the KGL extension for Visual Studio Code, the programs it
 carries (`kgl-lsp`, and `kgl` where it is shipped), and their documentation

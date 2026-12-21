@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2
+
+- The licence now names the licensor: VO MINH TAM, trading as Voyaxs.
+- The command-line download now includes the `kgl-codemap` program, which `kgl codemap` runs. Keep it next to `kgl`.
+- `kgl export` can write a view's nodes and edges as JSON: `--view <name>` for one view, or `--all-views`, with `--format json`.
+
 ## 0.2.1
 
 - First version listed on the Visual Studio Marketplace and Open VSX.
