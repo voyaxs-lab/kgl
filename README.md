@@ -11,6 +11,18 @@ Web App reads from Orders Database.
 
 ![KGL in VS Code](https://voyaxs.com/kgl/demo-poster.jpg)
 
+## See it
+
+Each example in [examples](examples/) has its drawing next to it, so you can look before you install anything.
+
+[![C4 containers of an online shop](images/c4-shop.png)](examples/c4/shop.kgl)
+
+[![UML sequence of a checkout](images/uml-sequence-checkout.png)](examples/uml/sequence-checkout.kgl)
+
+[![ArchiMate capability map of an insurance company](images/archimate-insurance-overview.png)](examples/archimate-insurance/views/capability-map.kgl)
+
+C4, UML sequence and ArchiMate, drawn from `shop.kgl`, `sequence-checkout.kgl` and `capability-map.kgl`. See the [gallery](examples/README.md#gallery) for the rest.
+
 **KGL is free**: no account, no key, no end date, and you may use it at work. It makes no network call, and your files never leave your computer.
 
 KGL draws C4, UML (class, sequence, activity, state, use case, component, package, deployment), ArchiMate and EventStorming diagrams, and feature specs with Given/When/Then scenarios.

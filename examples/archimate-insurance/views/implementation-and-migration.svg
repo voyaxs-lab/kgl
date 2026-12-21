@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kv-svg" data-theme="light" width="1252" height="566" viewBox="-20 5 1252 566">
+<style>
+.kv-svg {
+  --kv-bg: #ffffff;
+  --kv-node-fill: #e8f0fe;
+  --kv-node-stroke: #1f3b73;
+  --kv-text: #1b1f24;
+  --kv-edge: #333333;
+  --kv-group-fill: #f5f7fb;
+  --kv-group-stroke: #aab4c8;
+  --kv-dim: 0.25;
+  --kv-selected: #e8590c;
+  --kv-added: #2b8a3e;
+  --kv-removed: #c92a2a;
+  --kv-changed: #e67700;
+  background: var(--kv-bg);
+}
+.kv-svg[data-theme="dark"] {
+  --kv-bg: #15181d;
+  --kv-node-fill: #1f2a3d;
+  --kv-node-stroke: #8fb3ff;
+  --kv-text: #e6e9ef;
+  --kv-edge: #b8c0cc;
+  --kv-group-fill: #1b1f26;
+  --kv-group-stroke: #4a5568;
+  --kv-dim: 0.25;
+  --kv-selected: #ff922b;
+  --kv-added: #51cf66;
+  --kv-removed: #ff6b6b;
+  --kv-changed: #fcc419;
+}
+@media (prefers-color-scheme: dark) { .kv-svg:not([data-theme]) {
+  --kv-bg: #15181d;
+  --kv-node-fill: #1f2a3d;
+  --kv-node-stroke: #8fb3ff;
+  --kv-text: #e6e9ef;
+  --kv-edge: #b8c0cc;
+  --kv-group-fill: #1b1f26;
+  --kv-group-stroke: #4a5568;
+  --kv-dim: 0.25;
+  --kv-selected: #ff922b;
+  --kv-added: #51cf66;
+  --kv-removed: #ff6b6b;
+  --kv-changed: #fcc419;
+} }
+.kv-bg { fill: var(--kv-bg); }
+.kv-halo { fill: none; stroke: var(--kv-bg); stroke-width: 8; }
+.kv-group { fill: var(--kv-group-fill); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-group:where([data-border="plain"]) { stroke-width: 1; }
+.kv-group-extra { fill: none; stroke: var(--kv-group-stroke); stroke-width: 1.5; pointer-events: none; }
+.kv-group-title { fill: var(--kv-text); font: 13px Arial, 'Liberation Sans', Helvetica, sans-serif; cursor: pointer; }
+.kv-group-id { fill: var(--kv-text); font: 600 13px Arial, 'Liberation Sans', Helvetica, sans-serif; cursor: pointer; }
+.kv-status-chip { fill: var(--kv-bg); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-status-text { fill: var(--kv-text); font: 10px Arial, 'Liberation Sans', Helvetica, sans-serif; pointer-events: none; }
+.kv-box-mark { fill: none; stroke: var(--kv-group-stroke); stroke-width: 1.5; pointer-events: none; }
+.kv-box-mark--dot { fill: var(--kv-group-stroke); }
+.kv-group-toggle { cursor: pointer; outline: none; }
+.kv-group-toggle .kv-toggle-hit { fill: none; stroke: none; pointer-events: all; }
+.kv-group-toggle .kv-toggle-icon { fill: var(--kv-text); font: 12px Arial, 'Liberation Sans', Helvetica, sans-serif; }
+.kv-group-toggle:focus-visible .kv-toggle-hit { stroke: var(--kv-selected); stroke-width: 2; }
+.kv-group-g.is-selected .kv-group, .kv-group-g.is-selected .kv-group-extra { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-node .kv-shape { fill: var(--kv-node-fill); stroke: var(--kv-node-stroke); stroke-width: 2; }
+.kv-node .kv-shape.kv-group { fill: var(--kv-group-fill); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-node .kv-shape.kv-group:where([data-border="plain"]) { stroke-width: 1; }
+.kv-node--folded .kv-label { stroke: var(--kv-group-fill); }
+.kv-node--folded .kv-group-extra { stroke: var(--kv-group-stroke); }
+.kv-node--folded.is-selected .kv-group-extra { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-node, .kv-edge-g { cursor: pointer; }
+.kv-edge { fill: none; stroke: var(--kv-edge); stroke-width: 2; }
+.kv-edge--thick { stroke-width: 4; }
+.kv-edge--dashed { stroke-dasharray: 6 4; }
+.kv-edge--dotted { stroke-dasharray: 2 4; }
+.kv-edge-g.is-active .kv-edge { stroke-dasharray: 10 6; animation: kv-flow 0.8s linear infinite; }
+@keyframes kv-flow { to { stroke-dashoffset: -16; } }
+@media (prefers-reduced-motion: reduce) { .kv-edge-g.is-active .kv-edge { animation: none; } }
+.kv-label {
+  fill: var(--kv-text);
+  font: 13px Arial, 'Liberation Sans', Helvetica, sans-serif;
+  paint-order: stroke;
+  stroke: var(--kv-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.kv-node .kv-label { stroke: var(--kv-node-fill); }
+.kv-node .kv-shape--solid { fill: var(--kv-node-stroke); }
+.kv-node .kv-shape--fold { fill: none; }
+.kv-node .kv-shape--line { fill: none; }
+.kv-node .kv-node-text { font-size: 11px; }
+.kv-classbox .kv-classname { font-weight: bold; }
+.kv-classbox .kv-instance { text-decoration: underline; }
+.kv-classbox .kv-member, .kv-classbox .kv-stereotype { font-size: 12px; }
+.kv-classbox-line { stroke: var(--kv-node-stroke); stroke-width: 1; }
+.kv-edge-label .kv-label { font-size: 12px; stroke-width: 8px; }
+.kv-node--dot .kv-label.kv-dotlabel { font-size: 11px; fill: var(--kv-text); stroke: var(--kv-bg); stroke-width: 3px; }
+.kv-node--dot .kv-shape { stroke-width: 1.5; }
+.kv-edges--bundled .kv-edge { stroke-width: 1.2; }
+.kv-node--dot.is-selected .kv-dotlabel { font-weight: bold; }
+.kv-badge rect { fill: var(--kv-node-stroke); }
+.kv-badge text { fill: var(--kv-bg); font: bold 11px Arial, 'Liberation Sans', Helvetica, sans-serif; pointer-events: none; }
+.kv-node.is-selected .kv-shape { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-edge-g.is-selected .kv-edge { stroke: var(--kv-selected); }
+.kv-node.is-added .kv-shape, .kv-edge-g.is-added .kv-edge { stroke: var(--kv-added); }
+.kv-node.is-removed .kv-shape, .kv-edge-g.is-removed .kv-edge { stroke: var(--kv-removed); }
+.kv-node.is-changed .kv-shape, .kv-edge-g.is-changed .kv-edge { stroke: var(--kv-changed); }
+.kv-marker path, .kv-marker circle { stroke: var(--kv-edge); stroke-width: 1.5; stroke-linejoin: round; }
+.kv-marker--open path { fill: none; }
+.kv-marker--filled path, .kv-marker--filled circle { fill: var(--kv-edge); }
+.kv-marker--hollow path, .kv-marker--hollow circle { fill: var(--kv-bg); }
+@supports (fill: context-stroke) {
+  .kv-marker path, .kv-marker circle { stroke: context-stroke; }
+  .kv-marker--filled path, .kv-marker--filled circle { fill: context-stroke; }
+}
+
+.kv-node--fill .kv-shape:where(:not(.kv-shape--solid, .kv-shape--fold, .kv-shape--line)) { fill: var(--kv-fill); stroke: #3c3c3c; }
+.kv-node--fill:where(:not(.kv-node--dot)) .kv-label { fill: #1a1a1a; stroke: none; }
+</style>
+<defs><marker id="kv-head-triangle" class="kv-marker kv-marker--open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11" /></marker><marker id="kv-head-triangle-filled" class="kv-marker kv-marker--filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11 Z" /></marker><marker id="kv-head-triangle-hollow" class="kv-marker kv-marker--hollow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11 Z" /></marker><marker id="kv-head-diamond-filled" class="kv-marker kv-marker--filled" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,5 L 8,1 L 15,5 L 8,9 Z" /></marker><marker id="kv-head-diamond-hollow" class="kv-marker kv-marker--hollow" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,5 L 8,1 L 15,5 L 8,9 Z" /></marker><marker id="kv-head-circle" class="kv-marker kv-marker--filled" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><circle cx="5" cy="5" r="4" /></marker></defs>
+<rect class="kv-bg" x="-20" y="5" width="1252" height="566" />
+<g class="kv-viewport">
+<g class="kv-groups"></g>
+<g class="kv-edges"><g class="kv-edge-g" data-id="ff952696fba9e" data-source="CurrentState" data-target="TargetState"><path class="kv-edge kv-edge--triggering" d="M 971,80 L 1024,80 Q 1032,80,1032,88 L 1032,250 Q 1032,258,1040,258 L 1092,258" marker-end="url(#kv-head-triangle-filled)" /></g><g class="kv-edge-g" data-id="f1f43dd256a01" data-source="FraudDetectionGap" data-target="CurrentState"><path class="kv-edge kv-edge--association" d="M 635,52 L 732,52 Q 740,52,740,60 L 740,65 Q 740,73,748,73 L 845,73" /></g><g class="kv-edge-g" data-id="f40362b6ab4aa" data-source="FraudDetectionGap" data-target="TargetState"><path class="kv-halo" d="M 800,67 L 800,79" /><path class="kv-edge kv-edge--association" d="M 635,38 L 792,38 Q 800,38,800,46 L 800,255 Q 800,263,808,263 L 1092,263" /></g><g class="kv-edge-g" data-id="fbe1c299da4f8" data-source="ClaimsModernisationGap" data-target="CurrentState"><path class="kv-halo" d="M 794,87 L 806,87" /><path class="kv-edge kv-edge--association" d="M 651,108 L 740,108 Q 748,108,748,100 L 748,95 Q 748,87,756,87 L 845,87" /></g><g class="kv-edge-g" data-id="f3bba7b870d65" data-source="ClaimsModernisationGap" data-target="TargetState"><path class="kv-edge kv-edge--association" d="M 651,122 L 784,122 Q 792,122,792,130 L 792,261 Q 792,269,800,269 L 1092,269" /></g><g class="kv-edge-g" data-id="f061e5cbc119c" data-source="BuildFraudDetectionWorkPackage" data-target="FraudDetectionGap"><path class="kv-edge kv-edge--association" d="M 144,221 L 144,53 Q 144,45,152,45 L 466,45" /></g><g class="kv-edge-g" data-id="f922a9168bdb4" data-source="ModerniseClaimsSystemWorkPackage" data-target="ClaimsModernisationGap"><path class="kv-edge kv-edge--association" d="M 288,427 L 361,427 Q 369,427,369,419 L 369,123 Q 369,115,377,115 L 449,115" /></g><g class="kv-edge-g" data-id="f0d10442caf7a" data-source="BuildFraudDetectionWorkPackage" data-target="FraudDetectionSystemRelease"><path class="kv-halo" d="M 363,238 L 375,238" /><path class="kv-edge kv-edge--realization kv-edge--dotted" d="M 275,238 L 431,238" marker-end="url(#kv-head-triangle-hollow)" /></g><g class="kv-edge-g" data-id="f9f4cc8f94250" data-source="ModerniseClaimsSystemWorkPackage" data-target="ClaimsSystemRelease"><path class="kv-edge kv-edge--realization kv-edge--dotted" d="M 288,437 L 457,437" marker-end="url(#kv-head-triangle-hollow)" /></g><g class="kv-edge-g" data-id="f214fa8cd16d8" data-source="FraudDetectionSystemRelease" data-target="FraudDetectionSystem"><path class="kv-halo" d="M 794,225 L 806,225" /><path class="kv-halo" d="M 786,225 L 798,225" /><path class="kv-edge kv-edge--realization kv-edge--dotted" d="M 670,225 L 814,225" marker-end="url(#kv-head-triangle-hollow)" /></g><g class="kv-edge-g" data-id="f145ebd2bac47" data-source="ClaimsSystemRelease" data-target="ClaimsSystem"><path class="kv-edge kv-edge--realization kv-edge--dotted" d="M 643,421 L 840,421" marker-end="url(#kv-head-triangle-hollow)" /></g><g class="kv-edge-g" data-id="f4abd1e3cf64a" data-source="FraudDetectionSystemRelease" data-target="TargetState"><path class="kv-edge kv-edge--realization kv-edge--dotted" d="M 670,248 L 773,248 Q 781,248,781,256 L 781,264 Q 781,272,789,272 L 1007.5,272 Q 1009,272,1009,273.5 L 1009,273.5 Q 1009,275,1010.5,275 L 1092,275" marker-end="url(#kv-head-triangle-hollow)" /></g><g class="kv-edge-g" data-id="f118963d64fa3" data-source="ClaimsSystemRelease" data-target="TargetState"><path class="kv-edge kv-edge--realization kv-edge--dotted" d="M 643,444 L 759,444 Q 767,444,767,452 L 767,460 Q 767,468,775,468 L 1009,468 Q 1017,468,1017,460 L 1017,294 Q 1017,286,1025,286 L 1092,286" marker-end="url(#kv-head-triangle-hollow)" /></g><g class="kv-edge-g" data-id="f7b55f9bd763d" data-source="BuildFraudDetectionWorkPackage" data-target="FraudDetectionGoLive"><path class="kv-halo" d="M 363,248 L 375,248" /><path class="kv-edge kv-edge--triggering" d="M 275,248 L 408,248 Q 416,248,416,256 L 416,327 Q 416,335,424,335 L 813,335" marker-end="url(#kv-head-triangle-filled)" /></g><g class="kv-edge-g" data-id="f25bd3bcff3fc" data-source="ModerniseClaimsSystemWorkPackage" data-target="ClaimsSystemGoLive"><path class="kv-edge kv-edge--triggering" d="M 288,447 L 440,447 Q 448,447,448,455 L 448,523 Q 448,531,456,531 L 816,531" marker-end="url(#kv-head-triangle-filled)" /></g><g class="kv-edge-g" data-id="fbebd7721ce3a" data-source="FraudDetectionGoLive" data-target="TargetState"><path class="kv-edge kv-edge--triggering" d="M 908,315 L 908,289 Q 908,281,916,281 L 1092,281" marker-end="url(#kv-head-triangle-filled)" /></g><g class="kv-edge-g" data-id="fe7e0919f106a" data-source="ClaimsSystemGoLive" data-target="TargetState"><path class="kv-edge kv-edge--triggering" d="M 1000,531 L 1144,531 Q 1152,531,1152,523 L 1152,292" marker-end="url(#kv-head-triangle-filled)" /></g></g>
+<g class="kv-labels"><g class="kv-edge-label" data-id="ff952696fba9e"><text class="kv-label" x="1032.5" y="169" text-anchor="middle" dominant-baseline="central">triggers</text></g><g class="kv-edge-label" data-id="f1f43dd256a01"><text class="kv-label" x="687.5" y="52" text-anchor="middle" dominant-baseline="central">is associated with</text></g><g class="kv-edge-label" data-id="f40362b6ab4aa"><text class="kv-label" x="946.5" y="263" text-anchor="middle" dominant-baseline="central">is associated with</text></g><g class="kv-edge-label" data-id="fbe1c299da4f8"><text class="kv-label" x="748.5" y="98" text-anchor="middle" dominant-baseline="central">is associated with</text></g><g class="kv-edge-label" data-id="f3bba7b870d65"><text class="kv-label" x="721.5" y="122" text-anchor="middle" dominant-baseline="central">is associated with</text></g><g class="kv-edge-label" data-id="f061e5cbc119c"><text class="kv-label" x="305.5" y="45" text-anchor="middle" dominant-baseline="central">is associated with</text></g><g class="kv-edge-label" data-id="f922a9168bdb4"><text class="kv-label" x="369.5" y="271" text-anchor="middle" dominant-baseline="central">is associated with</text></g><g class="kv-edge-label" data-id="f0d10442caf7a"><text class="kv-label" x="353" y="238" text-anchor="middle" dominant-baseline="central">realizes</text></g><g class="kv-edge-label" data-id="f9f4cc8f94250"><text class="kv-label" x="373" y="437" text-anchor="middle" dominant-baseline="central">realizes</text></g><g class="kv-edge-label" data-id="f214fa8cd16d8"><text class="kv-label" x="742" y="225" text-anchor="middle" dominant-baseline="central">realizes</text></g><g class="kv-edge-label" data-id="f145ebd2bac47"><text class="kv-label" x="742" y="421" text-anchor="middle" dominant-baseline="central">realizes</text></g><g class="kv-edge-label" data-id="f4abd1e3cf64a"><text class="kv-label" x="726" y="248" text-anchor="middle" dominant-baseline="central">realizes</text></g><g class="kv-edge-label" data-id="f118963d64fa3"><text class="kv-label" x="892" y="468" text-anchor="middle" dominant-baseline="central">realizes</text></g><g class="kv-edge-label" data-id="f7b55f9bd763d"><text class="kv-label" x="614.5" y="335" text-anchor="middle" dominant-baseline="central">triggers</text></g><g class="kv-edge-label" data-id="f25bd3bcff3fc"><text class="kv-label" x="632.5" y="531" text-anchor="middle" dominant-baseline="central">triggers</text></g><g class="kv-edge-label" data-id="fbebd7721ce3a"><text class="kv-label" x="1000.5" y="281" text-anchor="middle" dominant-baseline="central">triggers</text></g><g class="kv-edge-label" data-id="fe7e0919f106a"><text class="kv-label" x="1152.5" y="412" text-anchor="middle" dominant-baseline="central">triggers</text></g></g>
+<g class="kv-nodes"><g class="kv-node kv-node--box kv-node--fill" data-id="CurrentState" transform="translate(845,60)" style="--kv-fill:#ffe0e0"><rect class="kv-shape" width="126" height="40" /><g class="kv-icon" transform="translate(106,4) scale(0.89)" fill="none" stroke="currentColor" stroke-width="1.41" style="color: #3c3c3c"><path d="M1,12L13,12"/><path d="M3,9L15,9"/><path d="M5,6L17,6"/></g><text class="kv-label" x="63" y="20" text-anchor="middle" dominant-baseline="central">Current State</text></g><g class="kv-node kv-node--box kv-node--fill" data-id="TargetState" transform="translate(1092,252)" style="--kv-fill:#ffe0e0"><rect class="kv-shape" width="120" height="40" /><g class="kv-icon" transform="translate(100,4) scale(0.89)" fill="none" stroke="currentColor" stroke-width="1.41" style="color: #3c3c3c"><path d="M1,12L13,12"/><path d="M3,9L15,9"/><path d="M5,6L17,6"/></g><text class="kv-label" x="60" y="20" text-anchor="middle" dominant-baseline="central">Target State</text></g><g class="kv-node kv-node--box kv-node--fill" data-id="FraudDetectionGap" transform="translate(466,25)" style="--kv-fill:#ffe0e0"><rect class="kv-shape" width="169" height="40" /><g class="kv-icon" transform="translate(149,4) scale(0.84)" fill="none" stroke="currentColor" stroke-width="1.48" style="color: #3c3c3c"><path d="M3,9.5A6.5,6.5,0,1,0,16,9.5A6.5,6.5,0,1,0,3,9.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,8L18,8M1,11L18,11"/></g><text class="kv-label" x="84.5" y="20" text-anchor="middle" dominant-baseline="central">Fraud Detection Gap</text></g><g class="kv-node kv-node--box kv-node--fill" data-id="ClaimsModernisationGap" transform="translate(449,95)" style="--kv-fill:#ffe0e0"><rect class="kv-shape" width="202" height="40" /><g class="kv-icon" transform="translate(182,4) scale(0.84)" fill="none" stroke="currentColor" stroke-width="1.48" style="color: #3c3c3c"><path d="M3,9.5A6.5,6.5,0,1,0,16,9.5A6.5,6.5,0,1,0,3,9.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,8L18,8M1,11L18,11"/></g><text class="kv-label" x="101" y="20" text-anchor="middle" dominant-baseline="central">Claims Modernisation Gap</text></g><g class="kv-node kv-node--box kv-node--fill" data-id="FraudDetectionSystem" transform="translate(814,189)" style="--kv-fill:#b5ffff"><rect class="kv-shape" width="188" height="40" /><g class="kv-icon" transform="translate(168,4) scale(1.07)" fill="none" stroke="currentColor" stroke-width="1.17" style="color: #3c3c3c"><path d="M4,14L4,10M4,8L4,6M4,3L4,1L14,1L14,14L3.5,14" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,3L7,3L7,5.5L1,5.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,8L7,8L7,10.5L1,10.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="94" y="20" text-anchor="middle" dominant-baseline="central">Fraud Detection System</text></g><g class="kv-node kv-node--box kv-node--fill" data-id="ClaimsSystem" transform="translate(840,385)" style="--kv-fill:#b5ffff"><rect class="kv-shape" width="135" height="40" /><g class="kv-icon" transform="translate(115,4) scale(1.07)" fill="none" stroke="currentColor" stroke-width="1.17" style="color: #3c3c3c"><path d="M4,14L4,10M4,8L4,6M4,3L4,1L14,1L14,14L3.5,14" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,3L7,3L7,5.5L1,5.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/><path d="M1,8L7,8L7,10.5L1,10.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="67.5" y="20" text-anchor="middle" dominant-baseline="central">Claims System</text></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="BuildFraudDetectionWorkPackage" transform="translate(13,221)" style="--kv-fill:#ffe0e0"><rect class="kv-shape" width="262" height="40" rx="12" /><g class="kv-icon" transform="translate(242,4) scale(0.94)" fill="none" stroke="currentColor" stroke-width="1.33" style="color: #3c3c3c"><path d="M9.723,8.536A4.5,4.5,0,1,0,5.886,11.48M5.494,11.497L11.994,11.497"/><path d="M11.994,8.497L15.994,11.497L11.994,14.497Z" fill="currentColor"/></g><text class="kv-label" x="131" y="20" text-anchor="middle" dominant-baseline="central">Build Fraud Detection Work Package</text></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="ModerniseClaimsSystemWorkPackage" transform="translate(0,417)" style="--kv-fill:#ffe0e0"><rect class="kv-shape" width="288" height="40" rx="12" /><g class="kv-icon" transform="translate(268,4) scale(0.94)" fill="none" stroke="currentColor" stroke-width="1.33" style="color: #3c3c3c"><path d="M9.723,8.536A4.5,4.5,0,1,0,5.886,11.48M5.494,11.497L11.994,11.497"/><path d="M11.994,8.497L15.994,11.497L11.994,14.497Z" fill="currentColor"/></g><text class="kv-label" x="144" y="20" text-anchor="middle" dominant-baseline="central">Modernise Claims System Work Package</text></g><g class="kv-node kv-node--box kv-node--fill" data-id="FraudDetectionSystemRelease" transform="translate(431,221)" style="--kv-fill:#ffe0e0"><rect class="kv-shape" width="239" height="40" /><g class="kv-icon" transform="translate(219,4) scale(1.03)" fill="none" stroke="currentColor" stroke-width="1.21" style="color: #3c3c3c"><path d="M1,3.229L1,10.229Q4.5,13.729,9,11.229Q8.5,8.729,14.5,11.229L14,3.229Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="119.5" y="20" text-anchor="middle" dominant-baseline="central">Fraud Detection System Release</text></g><g class="kv-node kv-node--box kv-node--fill" data-id="ClaimsSystemRelease" transform="translate(457,417)" style="--kv-fill:#ffe0e0"><rect class="kv-shape" width="186" height="40" /><g class="kv-icon" transform="translate(166,4) scale(1.03)" fill="none" stroke="currentColor" stroke-width="1.21" style="color: #3c3c3c"><path d="M1,3.229L1,10.229Q4.5,13.729,9,11.229Q8.5,8.729,14.5,11.229L14,3.229Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="93" y="20" text-anchor="middle" dominant-baseline="central">Claims System Release</text></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="FraudDetectionGoLive" transform="translate(813,315)" style="--kv-fill:#ffe0e0"><rect class="kv-shape" width="190" height="40" rx="12" /><g class="kv-icon" transform="translate(170,4) scale(0.89)" fill="none" stroke="currentColor" stroke-width="1.41" style="color: #3c3c3c"><path d="M1,4.5L13,4.5A4,4.5,0,0,1,13,13.5L1,13.5A4,4.5,0,0,0,1,4.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="95" y="20" text-anchor="middle" dominant-baseline="central">Fraud Detection Go-Live</text></g><g class="kv-node kv-node--rounded kv-node--fill" data-id="ClaimsSystemGoLive" transform="translate(816,511)" style="--kv-fill:#ffe0e0"><rect class="kv-shape" width="184" height="40" rx="12" /><g class="kv-icon" transform="translate(164,4) scale(0.89)" fill="none" stroke="currentColor" stroke-width="1.41" style="color: #3c3c3c"><path d="M1,4.5L13,4.5A4,4.5,0,0,1,13,13.5L1,13.5A4,4.5,0,0,0,1,4.5Z" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="92" y="20" text-anchor="middle" dominant-baseline="central">Claims System Go-Live</text></g></g>
+</g>
+</svg>

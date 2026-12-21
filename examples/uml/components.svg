@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kv-svg" data-theme="light" width="479" height="664" viewBox="-20 -20 479 664">
+<style>
+.kv-svg {
+  --kv-bg: #ffffff;
+  --kv-node-fill: #e8f0fe;
+  --kv-node-stroke: #1f3b73;
+  --kv-text: #1b1f24;
+  --kv-edge: #333333;
+  --kv-group-fill: #f5f7fb;
+  --kv-group-stroke: #aab4c8;
+  --kv-dim: 0.25;
+  --kv-selected: #e8590c;
+  --kv-added: #2b8a3e;
+  --kv-removed: #c92a2a;
+  --kv-changed: #e67700;
+  background: var(--kv-bg);
+}
+.kv-svg[data-theme="dark"] {
+  --kv-bg: #15181d;
+  --kv-node-fill: #1f2a3d;
+  --kv-node-stroke: #8fb3ff;
+  --kv-text: #e6e9ef;
+  --kv-edge: #b8c0cc;
+  --kv-group-fill: #1b1f26;
+  --kv-group-stroke: #4a5568;
+  --kv-dim: 0.25;
+  --kv-selected: #ff922b;
+  --kv-added: #51cf66;
+  --kv-removed: #ff6b6b;
+  --kv-changed: #fcc419;
+}
+@media (prefers-color-scheme: dark) { .kv-svg:not([data-theme]) {
+  --kv-bg: #15181d;
+  --kv-node-fill: #1f2a3d;
+  --kv-node-stroke: #8fb3ff;
+  --kv-text: #e6e9ef;
+  --kv-edge: #b8c0cc;
+  --kv-group-fill: #1b1f26;
+  --kv-group-stroke: #4a5568;
+  --kv-dim: 0.25;
+  --kv-selected: #ff922b;
+  --kv-added: #51cf66;
+  --kv-removed: #ff6b6b;
+  --kv-changed: #fcc419;
+} }
+.kv-bg { fill: var(--kv-bg); }
+.kv-halo { fill: none; stroke: var(--kv-bg); stroke-width: 8; }
+.kv-group { fill: var(--kv-group-fill); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-group:where([data-border="plain"]) { stroke-width: 1; }
+.kv-group-extra { fill: none; stroke: var(--kv-group-stroke); stroke-width: 1.5; pointer-events: none; }
+.kv-group-title { fill: var(--kv-text); font: 13px Arial, 'Liberation Sans', Helvetica, sans-serif; cursor: pointer; }
+.kv-group-id { fill: var(--kv-text); font: 600 13px Arial, 'Liberation Sans', Helvetica, sans-serif; cursor: pointer; }
+.kv-status-chip { fill: var(--kv-bg); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-status-text { fill: var(--kv-text); font: 10px Arial, 'Liberation Sans', Helvetica, sans-serif; pointer-events: none; }
+.kv-box-mark { fill: none; stroke: var(--kv-group-stroke); stroke-width: 1.5; pointer-events: none; }
+.kv-box-mark--dot { fill: var(--kv-group-stroke); }
+.kv-group-toggle { cursor: pointer; outline: none; }
+.kv-group-toggle .kv-toggle-hit { fill: none; stroke: none; pointer-events: all; }
+.kv-group-toggle .kv-toggle-icon { fill: var(--kv-text); font: 12px Arial, 'Liberation Sans', Helvetica, sans-serif; }
+.kv-group-toggle:focus-visible .kv-toggle-hit { stroke: var(--kv-selected); stroke-width: 2; }
+.kv-group-g.is-selected .kv-group, .kv-group-g.is-selected .kv-group-extra { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-node .kv-shape { fill: var(--kv-node-fill); stroke: var(--kv-node-stroke); stroke-width: 2; }
+.kv-node .kv-shape.kv-group { fill: var(--kv-group-fill); stroke: var(--kv-group-stroke); stroke-width: 1.5; }
+.kv-node .kv-shape.kv-group:where([data-border="plain"]) { stroke-width: 1; }
+.kv-node--folded .kv-label { stroke: var(--kv-group-fill); }
+.kv-node--folded .kv-group-extra { stroke: var(--kv-group-stroke); }
+.kv-node--folded.is-selected .kv-group-extra { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-node, .kv-edge-g { cursor: pointer; }
+.kv-edge { fill: none; stroke: var(--kv-edge); stroke-width: 2; }
+.kv-edge--thick { stroke-width: 4; }
+.kv-edge--dashed { stroke-dasharray: 6 4; }
+.kv-edge--dotted { stroke-dasharray: 2 4; }
+.kv-edge-g.is-active .kv-edge { stroke-dasharray: 10 6; animation: kv-flow 0.8s linear infinite; }
+@keyframes kv-flow { to { stroke-dashoffset: -16; } }
+@media (prefers-reduced-motion: reduce) { .kv-edge-g.is-active .kv-edge { animation: none; } }
+.kv-label {
+  fill: var(--kv-text);
+  font: 13px Arial, 'Liberation Sans', Helvetica, sans-serif;
+  paint-order: stroke;
+  stroke: var(--kv-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.kv-node .kv-label { stroke: var(--kv-node-fill); }
+.kv-node .kv-shape--solid { fill: var(--kv-node-stroke); }
+.kv-node .kv-shape--fold { fill: none; }
+.kv-node .kv-shape--line { fill: none; }
+.kv-node .kv-node-text { font-size: 11px; }
+.kv-classbox .kv-classname { font-weight: bold; }
+.kv-classbox .kv-instance { text-decoration: underline; }
+.kv-classbox .kv-member, .kv-classbox .kv-stereotype { font-size: 12px; }
+.kv-classbox-line { stroke: var(--kv-node-stroke); stroke-width: 1; }
+.kv-edge-label .kv-label { font-size: 12px; stroke-width: 8px; }
+.kv-node--dot .kv-label.kv-dotlabel { font-size: 11px; fill: var(--kv-text); stroke: var(--kv-bg); stroke-width: 3px; }
+.kv-node--dot .kv-shape { stroke-width: 1.5; }
+.kv-edges--bundled .kv-edge { stroke-width: 1.2; }
+.kv-node--dot.is-selected .kv-dotlabel { font-weight: bold; }
+.kv-badge rect { fill: var(--kv-node-stroke); }
+.kv-badge text { fill: var(--kv-bg); font: bold 11px Arial, 'Liberation Sans', Helvetica, sans-serif; pointer-events: none; }
+.kv-node.is-selected .kv-shape { stroke: var(--kv-selected); stroke-width: 3; }
+.kv-edge-g.is-selected .kv-edge { stroke: var(--kv-selected); }
+.kv-node.is-added .kv-shape, .kv-edge-g.is-added .kv-edge { stroke: var(--kv-added); }
+.kv-node.is-removed .kv-shape, .kv-edge-g.is-removed .kv-edge { stroke: var(--kv-removed); }
+.kv-node.is-changed .kv-shape, .kv-edge-g.is-changed .kv-edge { stroke: var(--kv-changed); }
+.kv-marker path, .kv-marker circle { stroke: var(--kv-edge); stroke-width: 1.5; stroke-linejoin: round; }
+.kv-marker--open path { fill: none; }
+.kv-marker--filled path, .kv-marker--filled circle { fill: var(--kv-edge); }
+.kv-marker--hollow path, .kv-marker--hollow circle { fill: var(--kv-bg); }
+@supports (fill: context-stroke) {
+  .kv-marker path, .kv-marker circle { stroke: context-stroke; }
+  .kv-marker--filled path, .kv-marker--filled circle { fill: context-stroke; }
+}
+</style>
+<defs><marker id="kv-head-triangle" class="kv-marker kv-marker--open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11" /></marker><marker id="kv-head-triangle-filled" class="kv-marker kv-marker--filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11 Z" /></marker><marker id="kv-head-triangle-hollow" class="kv-marker kv-marker--hollow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,1 L 11,6 L 1,11 Z" /></marker><marker id="kv-head-diamond-filled" class="kv-marker kv-marker--filled" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,5 L 8,1 L 15,5 L 8,9 Z" /></marker><marker id="kv-head-diamond-hollow" class="kv-marker kv-marker--hollow" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 1,5 L 8,1 L 15,5 L 8,9 Z" /></marker><marker id="kv-head-circle" class="kv-marker kv-marker--filled" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><circle cx="5" cy="5" r="4" /></marker></defs>
+<rect class="kv-bg" x="-20" y="-20" width="479" height="664" />
+<g class="kv-viewport">
+<g class="kv-groups"><g class="kv-group-g" data-id="Storefront"><rect class="kv-group" x="4" y="66" width="198" height="233" rx="2" data-border="plain"/><text class="kv-group-title" x="28" y="84" text-anchor="start">«subsystem» Storefront</text><g transform="translate(4,66)"><g class="kv-icon kv-symbol" transform="translate(178,4) scale(0.67)" fill="none" stroke="currentColor" stroke-width="1.88" style="color: var(--kv-node-stroke)"><rect x="6" y="4" width="16" height="16" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="8" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="13" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g></g><g class="kv-group-toggle" role="button" tabindex="0" data-toggle="Storefront" aria-label="Collapse Storefront" aria-expanded="true"><rect class="kv-toggle-hit" x="8" y="72" width="16" height="16" rx="3" /><text class="kv-toggle-icon" x="12" y="84">▾</text></g></g><g class="kv-group-g" data-id="BackOffice"><rect class="kv-group" x="0" y="333" width="207" height="233" rx="2" data-border="plain"/><text class="kv-group-title" x="24" y="351" text-anchor="start">«subsystem» Back Office</text><g transform="translate(0,333)"><g class="kv-icon kv-symbol" transform="translate(187,4) scale(0.67)" fill="none" stroke="currentColor" stroke-width="1.88" style="color: var(--kv-node-stroke)"><rect x="6" y="4" width="16" height="16" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="8" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="13" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g></g><g class="kv-group-toggle" role="button" tabindex="0" data-toggle="BackOffice" aria-label="Collapse Back Office" aria-expanded="true"><rect class="kv-toggle-hit" x="4" y="339" width="16" height="16" rx="3" /><text class="kv-toggle-icon" x="8" y="351">▾</text></g></g></g>
+<g class="kv-edges"><g class="kv-edge-g" data-id="f9456d0e19285" data-source="Cart" data-target="CartAPI"><path class="kv-edge kv-edge--realization kv-edge--dashed" d="M 120,117 L 204,117 Q 212,117,212,109 L 212,44 Q 212,36,220,36 L 334,36" marker-end="url(#kv-head-triangle-hollow)" /></g><g class="kv-edge-g" data-id="fb393569b1714" data-source="Catalog" data-target="CatalogAPI"><path class="kv-edge kv-edge--realization kv-edge--dashed" d="M 120,264 L 212,264 Q 220,264,220,256 L 220,214 Q 220,206,228,206 L 330,206" marker-end="url(#kv-head-triangle-hollow)" /></g><g class="kv-edge-g" data-id="f1f48bbb9d587" data-source="OrderService" data-target="OrderAPI"><path class="kv-edge kv-edge--realization kv-edge--dashed" d="M 157,381 L 238,381 Q 246,381,246,373 L 246,338 Q 246,330,254,330 L 334,330" marker-end="url(#kv-head-triangle-hollow)" /></g><g class="kv-edge-g" data-id="fa8d4bdfea0a7" data-source="PaymentGateway" data-target="PaymentAPI"><path class="kv-edge kv-edge--realization kv-edge--dashed" d="M 170,465 L 326,465" marker-end="url(#kv-head-triangle-hollow)" /></g><g class="kv-edge-g" data-id="fd78d10728943" data-source="Notifier" data-target="NotificationAPI"><path class="kv-edge kv-edge--realization kv-edge--dashed" d="M 92,551 L 92,586 Q 92,594,100,594 L 318,594" marker-end="url(#kv-head-triangle-hollow)" /></g><g class="kv-edge-g" data-id="f9bac670b8363" data-source="WebShop" data-target="CartAPI"><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 128,184 L 220,184 Q 228,184,228,176 L 228,80 Q 228,72,236,72 L 334,72" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="ff75987e03044" data-source="WebShop" data-target="CatalogAPI"><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 128,189 L 330,189" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="f9b3a9ac82bda" data-source="WebShop" data-target="OrderAPI"><path class="kv-halo" d="M 236,200 L 236,212" /><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 128,204 L 228,204 Q 236,204,236,212 L 236,286 Q 236,294,244,294 L 334,294" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="f4a646aeb5d60" data-source="Cart" data-target="CatalogAPI"><path class="kv-halo" d="M 222,131 L 234,131" /><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 120,131 L 236,131 Q 244,131,244,139 L 244,153 Q 244,161,252,161 L 330,161" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="f81192e4ed40f" data-source="OrderService" data-target="PaymentAPI"><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 157,391 L 240,391 Q 248,391,248,399 L 248,424 Q 248,432,256,432 L 326,432" marker-end="url(#kv-head-triangle)" /></g><g class="kv-edge-g" data-id="fb3dcf6fd3092" data-source="OrderService" data-target="NotificationAPI"><path class="kv-halo" d="M 232,459 L 232,471" /><path class="kv-edge kv-edge--dependency kv-edge--dashed" d="M 157,401 L 224,401 Q 232,401,232,409 L 232,556 Q 232,564,240,564 L 318,564" marker-end="url(#kv-head-triangle)" /></g></g>
+<g class="kv-labels"><g class="kv-edge-label" data-id="f9456d0e19285"><text class="kv-label" x="273" y="36" text-anchor="middle" dominant-baseline="central">implements</text></g><g class="kv-edge-label" data-id="fb393569b1714"><text class="kv-label" x="275" y="206" text-anchor="middle" dominant-baseline="central">implements</text></g><g class="kv-edge-label" data-id="f1f48bbb9d587"><text class="kv-label" x="202" y="381" text-anchor="middle" dominant-baseline="central">implements</text></g><g class="kv-edge-label" data-id="fa8d4bdfea0a7"><text class="kv-label" x="248" y="465" text-anchor="middle" dominant-baseline="central">implements</text></g><g class="kv-edge-label" data-id="fd78d10728943"><text class="kv-label" x="205" y="594" text-anchor="middle" dominant-baseline="central">implements</text></g><g class="kv-edge-label" data-id="f9bac670b8363"><text class="kv-label" x="228.5" y="128" text-anchor="middle" dominant-baseline="central">depends on</text></g><g class="kv-edge-label" data-id="ff75987e03044"><text class="kv-label" x="229.5" y="178" text-anchor="middle" dominant-baseline="central">depends on</text></g><g class="kv-edge-label" data-id="f9b3a9ac82bda"><text class="kv-label" x="182.5" y="204" text-anchor="middle" dominant-baseline="central">depends on</text></g><g class="kv-edge-label" data-id="f4a646aeb5d60"><text class="kv-label" x="244.5" y="146" text-anchor="middle" dominant-baseline="central">depends on</text></g><g class="kv-edge-label" data-id="f81192e4ed40f"><text class="kv-label" x="287.5" y="432" text-anchor="middle" dominant-baseline="central">depends on</text></g><g class="kv-edge-label" data-id="fb3dcf6fd3092"><text class="kv-label" x="232.5" y="483" text-anchor="middle" dominant-baseline="central">depends on</text></g></g>
+<g class="kv-nodes"><g class="kv-node kv-node--box" data-id="WebShop" transform="translate(19,174)"><rect class="kv-shape" width="109" height="40" /><g class="kv-icon kv-symbol" transform="translate(89,4) scale(0.67)" fill="none" stroke="currentColor" stroke-width="1.88" style="color: var(--kv-node-stroke)"><rect x="6" y="4" width="16" height="16" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="8" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="13" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="54.5" y="20" text-anchor="middle" dominant-baseline="central">Web Shop</text></g><g class="kv-node kv-node--box" data-id="Cart" transform="translate(26,104)"><rect class="kv-shape" width="94" height="40" /><g class="kv-icon kv-symbol" transform="translate(74,4) scale(0.67)" fill="none" stroke="currentColor" stroke-width="1.88" style="color: var(--kv-node-stroke)"><rect x="6" y="4" width="16" height="16" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="8" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="13" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="47" y="20" text-anchor="middle" dominant-baseline="central">Cart</text></g><g class="kv-node kv-node--box" data-id="Catalog" transform="translate(26,244)"><rect class="kv-shape" width="94" height="40" /><g class="kv-icon kv-symbol" transform="translate(74,4) scale(0.67)" fill="none" stroke="currentColor" stroke-width="1.88" style="color: var(--kv-node-stroke)"><rect x="6" y="4" width="16" height="16" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="8" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="13" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="47" y="20" text-anchor="middle" dominant-baseline="central">Catalog</text></g><g class="kv-node kv-node--box" data-id="OrderService" transform="translate(28,371)"><rect class="kv-shape" width="129" height="40" /><g class="kv-icon kv-symbol" transform="translate(109,4) scale(0.67)" fill="none" stroke="currentColor" stroke-width="1.88" style="color: var(--kv-node-stroke)"><rect x="6" y="4" width="16" height="16" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="8" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="13" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="64.5" y="20" text-anchor="middle" dominant-baseline="central">Order Service</text></g><g class="kv-node kv-node--box" data-id="PaymentGateway" transform="translate(15,441)"><rect class="kv-shape" width="155" height="40" /><g class="kv-icon kv-symbol" transform="translate(135,4) scale(0.67)" fill="none" stroke="currentColor" stroke-width="1.88" style="color: var(--kv-node-stroke)"><rect x="6" y="4" width="16" height="16" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="8" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="13" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="77.5" y="20" text-anchor="middle" dominant-baseline="central">Payment Gateway</text></g><g class="kv-node kv-node--box" data-id="Notifier" transform="translate(45,511)"><rect class="kv-shape" width="94" height="40" /><g class="kv-icon kv-symbol" transform="translate(74,4) scale(0.67)" fill="none" stroke="currentColor" stroke-width="1.88" style="color: var(--kv-node-stroke)"><rect x="6" y="4" width="16" height="16" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="8" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/><rect x="2" y="13" width="8" height="3" style="fill:var(--kv-fill,var(--kv-node-fill))"/></g><text class="kv-label" x="47" y="20" text-anchor="middle" dominant-baseline="central">Notifier</text></g><g class="kv-node kv-node--box kv-classbox" data-id="CartAPI" transform="translate(334,0)"><rect class="kv-shape" width="89" height="108" /><text class="kv-label kv-stereotype" x="44.5" y="16" text-anchor="middle" dominant-baseline="central">«interface»</text><text class="kv-label kv-classname" x="44.5" y="32" text-anchor="middle" dominant-baseline="central">Cart API</text><line class="kv-classbox-line" x1="0" y1="48" x2="89" y2="48" /><line class="kv-classbox-line" x1="0" y1="60" x2="89" y2="60" /><text class="kv-label kv-member" x="12" y="75" dominant-baseline="central">add()</text><text class="kv-label kv-member" x="12" y="93" dominant-baseline="central">remove()</text></g><g class="kv-node kv-node--box kv-classbox" data-id="CatalogAPI" transform="translate(330,138)"><rect class="kv-shape" width="97" height="90" /><text class="kv-label kv-stereotype" x="48.5" y="16" text-anchor="middle" dominant-baseline="central">«interface»</text><text class="kv-label kv-classname" x="48.5" y="32" text-anchor="middle" dominant-baseline="central">Catalog API</text><line class="kv-classbox-line" x1="0" y1="48" x2="97" y2="48" /><line class="kv-classbox-line" x1="0" y1="60" x2="97" y2="60" /><text class="kv-label kv-member" x="12" y="75" dominant-baseline="central">search()</text></g><g class="kv-node kv-node--box kv-classbox" data-id="OrderAPI" transform="translate(334,258)"><rect class="kv-shape" width="89" height="108" /><text class="kv-label kv-stereotype" x="44.5" y="16" text-anchor="middle" dominant-baseline="central">«interface»</text><text class="kv-label kv-classname" x="44.5" y="32" text-anchor="middle" dominant-baseline="central">Order API</text><line class="kv-classbox-line" x1="0" y1="48" x2="89" y2="48" /><line class="kv-classbox-line" x1="0" y1="60" x2="89" y2="60" /><text class="kv-label kv-member" x="12" y="75" dominant-baseline="central">place()</text><text class="kv-label kv-member" x="12" y="93" dominant-baseline="central">track()</text></g><g class="kv-node kv-node--box kv-classbox" data-id="PaymentAPI" transform="translate(326,396)"><rect class="kv-shape" width="104" height="108" /><text class="kv-label kv-stereotype" x="52" y="16" text-anchor="middle" dominant-baseline="central">«interface»</text><text class="kv-label kv-classname" x="52" y="32" text-anchor="middle" dominant-baseline="central">Payment API</text><line class="kv-classbox-line" x1="0" y1="48" x2="104" y2="48" /><line class="kv-classbox-line" x1="0" y1="60" x2="104" y2="60" /><text class="kv-label kv-member" x="12" y="75" dominant-baseline="central">charge()</text><text class="kv-label kv-member" x="12" y="93" dominant-baseline="central">refund()</text></g><g class="kv-node kv-node--box kv-classbox" data-id="NotificationAPI" transform="translate(318,534)"><rect class="kv-shape" width="121" height="90" /><text class="kv-label kv-stereotype" x="60.5" y="16" text-anchor="middle" dominant-baseline="central">«interface»</text><text class="kv-label kv-classname" x="60.5" y="32" text-anchor="middle" dominant-baseline="central">Notification API</text><line class="kv-classbox-line" x1="0" y1="48" x2="121" y2="48" /><line class="kv-classbox-line" x1="0" y1="60" x2="121" y2="60" /><text class="kv-label kv-member" x="12" y="75" dominant-baseline="central">send()</text></g></g>
+</g>
+</svg>
