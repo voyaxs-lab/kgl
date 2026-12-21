@@ -1,0 +1,17 @@
+{
+  "name": "voyaxs",
+  "owner": {
+    "name": "Voyaxs",
+    "url": "https://voyaxs.com"
+  },
+  "metadata": {
+    "description": "Plugins by Voyaxs for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "kgl",
+      "source": "./claude-plugin",
+      "description": "Describe a system and get a checked design in KGL: author, refine and render KGL knowledge graphs (generic to C4, UML, ArchiMate and EventStorming) with the kgl CLI."
+    }
+  ]
+}

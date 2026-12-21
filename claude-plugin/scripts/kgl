@@ -1,0 +1,269 @@
+#!/bin/sh
+# kgl launcher for the KGL Claude Code plugin. Use as:  "${CLAUDE_PLUGIN_ROOT}/scripts/kgl" <args>
+#
+# Finds or fetches a `kgl` binary and runs it with the same arguments:
+#   1. `kgl` on PATH (not this launcher)                      no network
+#   2. the cache  <cache>/kgl/<version>/kgl                    no network
+#   3. download   release v<version> of voyaxs-lab/kgl-tools (public, no login, no token): SHA256SUMS and
+#                 the archive by plain HTTPS from https://github.com/voyaxs-lab/kgl-tools/releases/download/.
+#                 The archive is checked against SHA256SUMS, unpacked, must hold kgl, kgl-lsp and
+#                 kgl-codemap, then is moved into the cache in one step and run.
+#   4. otherwise a short message on stderr and exit 127.
+# <version> is the "version" of ../.claude-plugin/plugin.json (the one source) and must equal the
+# release tag v<version>. <cache> is ${XDG_CACHE_HOME:-~/.cache} (macOS ~/Library/Caches,
+# Windows %LOCALAPPDATA%). Nothing is written outside <cache>/kgl; no sudo.
+#
+#   kgl --launcher-info   resolve like a normal run (downloading if needed) but do not run kgl; print
+#                         source=path|cache|download, bin=, version=, target=, cache=
+#
+# Environment (all optional):
+#   KGL_CACHE_DIR            use this directory instead of <cache>/kgl
+#   KGL_LAUNCHER_REPO        owner/name of the release repo (default voyaxs-lab/kgl-tools)
+# Tests only:
+#   KGL_LAUNCHER_BASE_URL    site of the release downloads (default https://github.com)
+#   KGL_LAUNCHER_RELEASE_DIR a directory holding the release assets (archives and SHA256SUMS); copied
+#                            instead of a network download
+#   KGL_LAUNCHER_UNAME_S / KGL_LAUNCHER_UNAME_M   stand-ins for `uname -s` / `uname -m`
+#   KGL_LAUNCHER_SKIP_PATH=1 do not look for kgl on PATH
+
+REPO=${KGL_LAUNCHER_REPO:-voyaxs-lab/kgl-tools}
+BASE_URL=${KGL_LAUNCHER_BASE_URL:-https://github.com}
+
+die() {
+  printf '%s\n' "kgl launcher: $*" >&2
+  exit 127
+}
+
+# --- where am I -------------------------------------------------------------------------------
+# Resolve symlinks of $0 so the plugin root is found when the launcher is symlinked.
+self=$0
+while [ -h "$self" ]; do
+  link=$(readlink "$self") || break
+  case $link in
+    /*) self=$link ;;
+    *) self=$(dirname "$self")/$link ;;
+  esac
+done
+self_dir=$(cd "$(dirname "$self")" 2>/dev/null && pwd -P) || die "cannot locate itself ($0)"
+self_path=$self_dir/$(basename "$self")
+plugin_json=$self_dir/../.claude-plugin/plugin.json
+
+# --- platform ---------------------------------------------------------------------------------
+uname_s=${KGL_LAUNCHER_UNAME_S:-$(uname -s 2>/dev/null)}
+uname_m=${KGL_LAUNCHER_UNAME_M:-$(uname -m 2>/dev/null)}
+
+case $uname_m in
+  x86_64 | amd64 | AMD64 | x64) arch=x64 ;;
+  aarch64 | arm64 | ARM64) arch=arm64 ;;
+  *) arch= ;;
+esac
+
+exe=
+ext=tar.gz
+case $uname_s in
+  Linux) os=linux; plat_os=linux ;;
+  Darwin)
+    os=macos
+    plat_os=darwin
+    # An x86_64 shell on Apple silicon (Rosetta) still runs the native build.
+    if [ "$arch" = x64 ] && [ -z "$KGL_LAUNCHER_UNAME_M" ] &&
+      [ "$(sysctl -n sysctl.proc_translated 2>/dev/null)" = 1 ]; then
+      arch=arm64
+    fi
+    ;;
+  MINGW* | MSYS* | CYGWIN*) os=windows; plat_os=win32; exe=.exe; ext=zip ;;
+  *) os= ;;
+esac
+
+target=
+supported=1
+if [ -z "$os" ] || [ -z "$arch" ]; then
+  supported=
+else
+  target=$plat_os-$arch
+  # The release has no arm64 windows build.
+  [ "$target" = win32-arm64 ] && supported=
+fi
+
+# --- cache directory --------------------------------------------------------------------------
+if [ -n "$KGL_CACHE_DIR" ]; then
+  cache_base=$KGL_CACHE_DIR
+else
+  case $os in
+    macos) cache_base=${HOME:-}/Library/Caches/kgl ;;
+    windows)
+      local_app=$LOCALAPPDATA
+      if [ -n "$local_app" ] && command -v cygpath >/dev/null 2>&1; then
+        local_app=$(cygpath -u "$local_app")
+      fi
+      cache_base=${local_app:-${HOME:-}/AppData/Local}/kgl
+      ;;
+    *) cache_base=${XDG_CACHE_HOME:-${HOME:-}/.cache}/kgl ;;
+  esac
+fi
+
+# --- 1. kgl on PATH ---------------------------------------------------------------------------
+find_on_path() {
+  [ -n "$KGL_LAUNCHER_SKIP_PATH" ] && return 1
+  old_ifs=$IFS
+  IFS=:
+  for d in $PATH; do
+    IFS=$old_ifs
+    [ -n "$d" ] || d=.
+    cand=$d/kgl$exe
+    if [ -f "$cand" ] && [ -x "$cand" ]; then
+      real_dir=$(cd "$d" 2>/dev/null && pwd -P)
+      # Skip this launcher, in its own directory or reached through a symlink.
+      if [ "$real_dir" != "$self_dir" ] && ! [ "$cand" -ef "$self_path" ]; then
+        found=$cand
+        return 0
+      fi
+    fi
+    IFS=:
+  done
+  IFS=$old_ifs
+  return 1
+}
+
+# --- 2/3. cache and download ------------------------------------------------------------------
+read_version() {
+  [ -f "$plugin_json" ] || die "cannot read the plugin version: $plugin_json is missing"
+  version=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$plugin_json" | head -n 1)
+  case $version in
+    '' | *[!0-9A-Za-z.+-]*) die "no usable \"version\" in $plugin_json" ;;
+  esac
+}
+
+sha256_of() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$1" | cut -d' ' -f1
+  elif command -v shasum >/dev/null 2>&1; then
+    shasum -a 256 "$1" | cut -d' ' -f1
+  elif command -v openssl >/dev/null 2>&1; then
+    openssl dgst -sha256 "$1" | sed 's/^.*= *//'
+  else
+    return 1
+  fi
+}
+
+download_file() { # <url> <destination>: plain HTTPS, no login, no token
+  if command -v curl >/dev/null 2>&1; then
+    dl_err=$(curl -fsSL -o "$2" "$1" 2>&1 </dev/null) || { dl_err="curl: $dl_err"; return 1; }
+  elif command -v wget >/dev/null 2>&1; then
+    dl_err=$(wget -q -O "$2" "$1" 2>&1 </dev/null) || { dl_err="wget failed for $1"; return 1; }
+  else
+    dl_err="neither curl nor wget is installed"
+    return 1
+  fi
+}
+
+fetch_assets() { # <dir>: puts the archive and SHA256SUMS into <dir>
+  dir=$1
+  if [ -n "$KGL_LAUNCHER_RELEASE_DIR" ]; then
+    cp "$KGL_LAUNCHER_RELEASE_DIR/$archive" "$KGL_LAUNCHER_RELEASE_DIR/SHA256SUMS" "$dir/" 2>/dev/null ||
+      { fetch_error="no $archive and SHA256SUMS in $KGL_LAUNCHER_RELEASE_DIR"; return 1; }
+    return 0
+  fi
+  for name in SHA256SUMS "$archive"; do
+    if ! download_file "$release_url/$name" "$dir/$name"; then
+      fetch_error="cannot download $release_url/$name ($(printf '%s' "$dl_err" | head -n 2 | tr '\n' ' '))"
+      return 1
+    fi
+  done
+}
+
+extract_archive() { # <archive> <dir>
+  case $1 in
+    *.zip)
+      if command -v unzip >/dev/null 2>&1; then
+        unzip -q -o "$1" -d "$2"
+      elif tar -xf "$1" -C "$2" 2>/dev/null; then
+        :
+      elif command -v powershell.exe >/dev/null 2>&1; then
+        powershell.exe -NoProfile -Command "Expand-Archive -LiteralPath '$(cygpath -w "$1" 2>/dev/null || echo "$1")' -DestinationPath '$(cygpath -w "$2" 2>/dev/null || echo "$2")' -Force"
+      else
+        return 1
+      fi
+      ;;
+    *) tar -xzf "$1" -C "$2" ;;
+  esac
+}
+
+install_from_release() {
+  mkdir -p "$cache_base" 2>/dev/null || die "cannot create the cache directory $cache_base"
+  tmp=$(mktemp -d "$cache_base/.tmp.XXXXXX" 2>/dev/null) || die "cannot create a temporary directory in $cache_base"
+  trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+  mkdir "$tmp/dl" "$tmp/out"
+  archive=kgl-$version-$target.$ext
+  tag=v$version
+  release_url=$BASE_URL/$REPO/releases/download/$tag
+  fetch_assets "$tmp/dl" || die_fetch
+  expected=$(sed -n "s/^\([0-9a-fA-F]\{64\}\)  *\*\{0,1\}$archive\$/\1/p" "$tmp/dl/SHA256SUMS" | head -n 1)
+  [ -n "$expected" ] || die "SHA256SUMS of release $tag has no entry for $archive"
+  actual=$(sha256_of "$tmp/dl/$archive") || die "no sha256sum, shasum or openssl to verify the download"
+  if [ "$actual" != "$expected" ]; then
+    die "checksum mismatch for $archive (expected $expected, got $actual); nothing was installed"
+  fi
+  extract_archive "$tmp/dl/$archive" "$tmp/out" || die "cannot unpack $archive"
+  src=$tmp/out/kgl-$version-$target
+  for prog in kgl kgl-lsp kgl-codemap; do
+    [ -f "$src/$prog$exe" ] || die "$archive does not hold $prog$exe (kgl, kgl-lsp and kgl-codemap must sit together); nothing was installed"
+  done
+  chmod +x "$src/kgl$exe" "$src/kgl-lsp$exe" "$src/kgl-codemap$exe" 2>/dev/null
+  # Publish in one step; a concurrent launcher that won the race leaves a complete directory.
+  if [ ! -f "$cache_dir/kgl$exe" ]; then
+    rm -rf "$cache_dir" # a partial directory from an older failure
+    mv "$src" "$cache_dir" 2>/dev/null || [ -f "$cache_dir/kgl$exe" ] || die "cannot install into $cache_dir"
+  fi
+  rm -rf "$tmp"
+  trap - EXIT HUP INT TERM
+}
+
+die_fetch() {
+  {
+    printf '%s\n' "kgl launcher: no kgl binary: it is not on PATH, not cached, and the download failed."
+    [ -n "$fetch_error" ] && printf '%s\n' "  $fetch_error"
+    printf '%s\n' "  The release is public: $BASE_URL/$REPO/releases/tag/$tag (no login needed). To install by hand:" \
+      "    - download $archive and SHA256SUMS from that page, check the archive with SHA256SUMS" \
+      "      (sha256sum -c --ignore-missing SHA256SUMS), unpack it, and put the folder (kgl, kgl-lsp," \
+      "      kgl-codemap together) on PATH; the launcher then uses it" \
+      "  Supported here: $target"
+  } >&2
+  exit 127
+}
+
+# --- main -------------------------------------------------------------------------------------
+info=
+if [ "$1" = "--launcher-info" ]; then
+  info=1
+  shift
+fi
+
+if find_on_path; then
+  if [ -n "$info" ]; then
+    printf 'source=path\nbin=%s\nversion=\ntarget=%s\ncache=%s\n' "$found" "$target" "$cache_base"
+    exit 0
+  fi
+  exec "$found" "$@"
+fi
+
+read_version
+if [ -z "$supported" ]; then
+  die "no prebuilt kgl for $uname_s/$uname_m (release platforms: linux, macOS x64 and arm64, windows x64). Download a build for another platform from $BASE_URL/$REPO/releases if one exists."
+fi
+
+cache_dir=$cache_base/$version
+if [ -f "$cache_dir/kgl$exe" ] && [ -x "$cache_dir/kgl$exe" ]; then
+  src_kind=cache
+else
+  install_from_release
+  src_kind=download
+  # Once, on the run that downloaded; later runs come from the cache and stay quiet.
+  printf '%s\n' "kgl $version is under the KGL Freeware License 1.0: $cache_dir/LICENSE.md (also https://github.com/voyaxs-lab/kgl-tools/blob/main/LICENSE.md)" >&2
+fi
+
+if [ -n "$info" ]; then
+  printf 'source=%s\nbin=%s\nversion=%s\ntarget=%s\ncache=%s\n' "$src_kind" "$cache_dir/kgl$exe" "$version" "$target" "$cache_base"
+  exit 0
+fi
+exec "$cache_dir/kgl$exe" "$@"

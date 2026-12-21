@@ -1,0 +1,7 @@
+KGL plugin for Claude Code
+Copyright 2026 VO MINH TAM, trading as Voyaxs.
+
+This plugin is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The kgl program that this plugin downloads on first use is not part of the plugin.
+It is under its own licence, the KGL Freeware License, which ships with that program.

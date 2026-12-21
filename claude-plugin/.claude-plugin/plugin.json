@@ -1,0 +1,13 @@
+{
+  "name": "kgl",
+  "version": "0.2.2",
+  "description": "Describe a system and get a checked design in KGL: author, refine and render KGL knowledge graphs (generic to C4, UML, ArchiMate and EventStorming) with the kgl CLI.",
+  "author": {
+    "name": "Voyaxs",
+    "url": "https://voyaxs.com"
+  },
+  "homepage": "https://voyaxs.com/kgl/",
+  "repository": "https://github.com/voyaxs-lab/kgl-tools",
+  "license": "Apache-2.0",
+  "keywords": ["kgl", "knowledge-graph", "architecture", "diagrams", "c4", "uml", "archimate", "eventstorming", "spec"]
+}

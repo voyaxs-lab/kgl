@@ -2,7 +2,7 @@
 
 KGL turns plain text into diagrams. You write short sentences in a `.kgl` file, and the diagram appears next to them.
 
-This repository holds the KGL tools you can download and use: the VS Code extension, the command line, examples and, soon, the Claude Code plugin. The KGL compiler itself is not open source.
+This repository holds the KGL tools you can download and use: the VS Code extension, the command line, examples and the Claude Code plugin. The KGL compiler itself is not open source.
 
 ```
 Customer uses Web App.
@@ -40,6 +40,17 @@ kgl --help              # every command
 
 Check a download against `SHA256SUMS` in the same release: `sha256sum -c SHA256SUMS`.
 
+## Use KGL with Claude Code
+
+The KGL plugin lets Claude Code turn a description of your system into checked KGL and diagrams.
+
+```
+/plugin marketplace add voyaxs-lab/kgl-tools
+/plugin install kgl@voyaxs
+```
+
+On first use the plugin downloads the `kgl` program from this repository's releases, checks it with `SHA256SUMS`, and shows its licence. See [claude-plugin/README.md](claude-plugin/README.md).
+
 ## Getting started
 
 1. Open a folder and create a file that ends in `.kgl`.
@@ -65,6 +76,7 @@ This repository holds releases, examples and issues. It has no source code.
 | The programs in the release downloads: the VS Code extension (`.vsix`), `kgl`, `kgl-lsp` and `kgl-codemap` | [KGL Freeware License 1.0](LICENSE.md), licensor VO MINH TAM, trading as Voyaxs |
 | Third-party parts inside those programs | Their own licences, listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) |
 | [`examples/`](examples/) | [MIT No Attribution (MIT-0)](examples/LICENSE) |
+| [claude-plugin/](claude-plugin/) | [Apache License 2.0](claude-plugin/LICENSE), licensor VO MINH TAM, trading as Voyaxs. The `kgl` program it downloads stays under the KGL Freeware License |
 
 Each folder that has its own licence will carry its own `LICENSE` file, and this table names them.
 
