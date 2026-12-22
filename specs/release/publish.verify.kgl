@@ -1,0 +1,62 @@
+Use "publish.spec.kgl".
+
+// Layer 3, owner: QA. How each scenario is proved.
+// Unit tests: scripts/publish.test.mjs. The e2e and review verifications get their evidence in specs/release/runs.md
+// with the first runs (tasks T07 and T08): the date, the run and what was seen, on a line with the scenario ID.
+Graph release-publish verify.
+Use Spec.
+
+VER-RELEASE-PUBLISH-001 is a verification called "Live: the first release by tag, seen on the Marketplace".
+VER-RELEASE-PUBLISH-001 verifies RELEASE-PUBLISH-001 using e2e.
+VER-RELEASE-PUBLISH-002 is a verification called "Live: the same run, seen on Open VSX".
+VER-RELEASE-PUBLISH-002 verifies RELEASE-PUBLISH-002 using e2e.
+VER-RELEASE-PUBLISH-003 is a verification called The pipeline file has tag triggers only.
+VER-RELEASE-PUBLISH-003 verifies RELEASE-PUBLISH-003 using unit.
+VER-RELEASE-PUBLISH-004 is a verification called The tag reader refuses v0.3.0-rc.1 and accepts v0.3.0.
+VER-RELEASE-PUBLISH-004 verifies RELEASE-PUBLISH-004 using unit.
+VER-RELEASE-PUBLISH-005 is a verification called A changed byte in the file stops the check.
+VER-RELEASE-PUBLISH-005 verifies RELEASE-PUBLISH-005 using unit.
+VER-RELEASE-PUBLISH-006 is a verification called A package of another version or extension id stops the check.
+VER-RELEASE-PUBLISH-006 verifies RELEASE-PUBLISH-006 using unit.
+VER-RELEASE-PUBLISH-007 is a verification called "The files appear on the third look, with a fake clock".
+VER-RELEASE-PUBLISH-007 verifies RELEASE-PUBLISH-007 using unit.
+VER-RELEASE-PUBLISH-008 is a verification called "The files never appear, with a fake clock".
+VER-RELEASE-PUBLISH-008 verifies RELEASE-PUBLISH-008 using unit.
+VER-RELEASE-PUBLISH-009 is a verification called Both registry jobs depend on the check only.
+VER-RELEASE-PUBLISH-009 verifies RELEASE-PUBLISH-009 using unit.
+VER-RELEASE-PUBLISH-010 is a verification called "Live: run v0.2.3 a second time, both registries skip it".
+VER-RELEASE-PUBLISH-010 verifies RELEASE-PUBLISH-010 using e2e.
+VER-RELEASE-PUBLISH-011 is a verification called "Live: publish v0.2.3 by hand".
+VER-RELEASE-PUBLISH-011 verifies RELEASE-PUBLISH-011 using e2e.
+VER-RELEASE-PUBLISH-012 is a verification called "Live: rehearse v0.2.3, the listings stay as they were".
+VER-RELEASE-PUBLISH-012 verifies RELEASE-PUBLISH-012 using e2e.
+VER-RELEASE-PUBLISH-013 is a verification called "Live: the run for v0.2.3 compares the served files with the checksum".
+VER-RELEASE-PUBLISH-013 verifies RELEASE-PUBLISH-013 using e2e.
+VER-RELEASE-PUBLISH-014 is a verification called "The version never appears, with a fake clock".
+VER-RELEASE-PUBLISH-014 verifies RELEASE-PUBLISH-014 using unit.
+VER-RELEASE-PUBLISH-015 is a verification called The pipeline file has pull request triggers off.
+VER-RELEASE-PUBLISH-015 verifies RELEASE-PUBLISH-015 using unit.
+VER-RELEASE-PUBLISH-016 is a verification called "Review: the project holds no Marketplace token and the service connection uses federation".
+VER-RELEASE-PUBLISH-016 verifies AC-RELEASE-PUBLISH-016 using review.
+VER-RELEASE-PUBLISH-017 is a verification called "Review: the minutes used after the first month, against 1800".
+VER-RELEASE-PUBLISH-017 verifies AC-RELEASE-PUBLISH-017 using review.
+
+// Evidence
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-003" is an evidence.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-003" proves VER-RELEASE-PUBLISH-003.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-004" is an evidence.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-004" proves VER-RELEASE-PUBLISH-004.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-005" is an evidence.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-005" proves VER-RELEASE-PUBLISH-005.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-006" is an evidence.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-006" proves VER-RELEASE-PUBLISH-006.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-007" is an evidence.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-007" proves VER-RELEASE-PUBLISH-007.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-008" is an evidence.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-008" proves VER-RELEASE-PUBLISH-008.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-009" is an evidence.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-009" proves VER-RELEASE-PUBLISH-009.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-014" is an evidence.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-014" proves VER-RELEASE-PUBLISH-014.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-015" is an evidence.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-015" proves VER-RELEASE-PUBLISH-015.

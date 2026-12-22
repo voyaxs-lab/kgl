@@ -1,0 +1,37 @@
+// The flow of one publishing run, from the tag to the result. The rules are in publish.spec.kgl.
+Graph release-publish flow.
+Use UML.
+
+Show activities laid out top to bottom.
+
+Read the release tag, Fetch the release files, Check the released file, Publish to the Marketplace, Compare the Marketplace file, Publish to Open VSX, Compare the Open VSX file, Check the right to publish, Publish nothing and Report the failure are activities.
+Plain version, Files there in 15 minutes, File matches, Rehearsal and Both listed are decision nodes.
+Two jobs is a fork node.
+Both jobs done is a join node.
+
+Start at Read the release tag.
+Read the release tag leads to Plain version.
+Plain version leads to Fetch the release files when a version like v0.2.4.
+Plain version leads to Publish nothing when a preview.
+Fetch the release files leads to Files there in 15 minutes.
+Files there in 15 minutes leads to Check the released file when yes.
+Files there in 15 minutes leads to Report the failure when no.
+Check the released file leads to File matches.
+File matches leads to Rehearsal when "checksum, version and id agree".
+File matches leads to Report the failure when something differs.
+Rehearsal leads to Check the right to publish when a rehearsal.
+Rehearsal leads to Two jobs when a real run.
+Check the right to publish leads to Publish nothing.
+Two jobs leads to Publish to the Marketplace.
+Two jobs leads to Publish to Open VSX.
+Publish to the Marketplace leads to Compare the Marketplace file.
+Publish to Open VSX leads to Compare the Open VSX file.
+Compare the Marketplace file leads to Both jobs done.
+Compare the Open VSX file leads to Both jobs done.
+Both jobs done leads to Both listed.
+Both listed leads to Report success when both files match.
+Both listed leads to Report the failure when one is missing after 30 minutes.
+Report success is an activity.
+End at Report success.
+End at Publish nothing.
+End at Report the failure.

@@ -1,0 +1,44 @@
+// The two registry jobs do not depend on each other; the free tier has one agent, so it runs them one after the other.
+// Who talks to whom when a release tag publishes the extension. The rules are in publish.spec.kgl.
+Graph release-publish sequence.
+Use UML.
+
+Show sequence of Publish a release.
+
+Owner is an actor.
+GitHub, Azure Pipelines, Microsoft Entra, Marketplace and Open VSX are components.
+
+Publish a release goes as follows.
+  Participants are Owner, GitHub, Azure Pipelines, Microsoft Entra, Marketplace and Open VSX.
+  Owner calls GitHub for create release v0.2.4 with its files.
+  GitHub sends to Azure Pipelines for new tag v0.2.4.
+  Loop for up to 15 minutes until the files are there.
+    Azure Pipelines calls GitHub for release files.
+    GitHub replies to Azure Pipelines for vsix and checksums.
+  End loop.
+  Azure Pipelines calls Azure Pipelines for "check checksum, version and id".
+  If the file is right.
+    In parallel the Marketplace job.
+      Azure Pipelines calls Microsoft Entra for sign in without a stored key.
+      Microsoft Entra replies to Azure Pipelines for short-lived token.
+      Azure Pipelines calls Marketplace for publish the vsix.
+      Marketplace replies to Azure Pipelines for accepted or already listed.
+      Loop for up to 30 minutes until the version is listed.
+        Azure Pipelines calls Marketplace for the listed file.
+        Marketplace replies to Azure Pipelines for vsix.
+      End loop.
+      Azure Pipelines calls Azure Pipelines for compare with the checksum.
+    Meanwhile the Open VSX job.
+      Azure Pipelines calls Open VSX for publish the same vsix with the guarded token.
+      Open VSX replies to Azure Pipelines for accepted or already listed.
+      Loop for up to 30 minutes until the version is listed.
+        Azure Pipelines calls Open VSX for the listed file.
+        Open VSX replies to Azure Pipelines for vsix.
+      End loop.
+      Azure Pipelines calls Azure Pipelines for compare with the checksum.
+    End parallel.
+    Azure Pipelines sends to Owner for result of each registry.
+  Otherwise the file is wrong.
+    Azure Pipelines sends to Owner for failed and nothing published.
+  End if.
+End Publish a release.

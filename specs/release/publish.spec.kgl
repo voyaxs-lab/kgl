@@ -1,0 +1,174 @@
+// Layer 1, owner: BA / owner. Business words only.
+// Assumptions: the extension goes to both registries that list it today, and the released file is published as it is, never built again.
+Graph release-publish spec.
+Use Spec.
+
+Show requirements of release-publish.
+Show scenarios of release-publish.
+
+// 1. The glossary
+Owner is a term described as the person who releases KGL.
+Release is a term described as a published version on the public releases page with its files.
+Release Tag is a term described as the name that marks a Release and holds its version.
+Extension File is a term described as the one file that installs KGL in an editor.
+Checksum is a term described as the fingerprint of a file that the Release lists.
+Registry is a term described as a public shop where editors find extensions.
+Marketplace is a term described as the Registry of Visual Studio Code.
+Open VSX is a term described as the Registry of the other editors.
+Publishing Run is a term described as one automatic attempt to publish a Release.
+Rehearsal is a term described as a Publishing Run that checks everything and publishes nothing.
+
+// 2. The feature, its requirements and acceptance criteria
+release-publish is a feature described as "A Release Tag puts the tested Extension File on every Registry, at no cost and with no hand upload." called Publish the extension on a release.
+
+REQ-RELEASE-PUBLISH-001 is a requirement called A release tag publishes the extension.
+AC-RELEASE-PUBLISH-001 is an acceptance criterion described as a new Release is listed on the Marketplace with no hand upload.
+AC-RELEASE-PUBLISH-002 is an acceptance criterion described as a new Release is listed on Open VSX with no hand upload.
+AC-RELEASE-PUBLISH-003 is an acceptance criterion described as a change that is not a Release publishes nothing.
+AC-RELEASE-PUBLISH-004 is an acceptance criterion described as a preview version publishes nothing.
+REQ-RELEASE-PUBLISH-001 contains AC-RELEASE-PUBLISH-001, AC-RELEASE-PUBLISH-002, AC-RELEASE-PUBLISH-003 and AC-RELEASE-PUBLISH-004.
+REQ-RELEASE-PUBLISH-001 has values status is approved.
+
+REQ-RELEASE-PUBLISH-002 is a requirement called Only the tested file is published.
+AC-RELEASE-PUBLISH-005 is an acceptance criterion described as a file that does not match its Checksum reaches no Registry.
+AC-RELEASE-PUBLISH-006 is an acceptance criterion described as a file whose version or name differs from the Release Tag reaches no Registry.
+AC-RELEASE-PUBLISH-007 is an acceptance criterion described as a run that starts before the files are there waits for them.
+AC-RELEASE-PUBLISH-008 is an acceptance criterion described as a Release whose files never arrive fails with the reason.
+REQ-RELEASE-PUBLISH-002 contains AC-RELEASE-PUBLISH-005, AC-RELEASE-PUBLISH-006, AC-RELEASE-PUBLISH-007 and AC-RELEASE-PUBLISH-008.
+REQ-RELEASE-PUBLISH-002 has values status is approved.
+
+REQ-RELEASE-PUBLISH-003 is a requirement called A failed run is safe to repeat.
+AC-RELEASE-PUBLISH-009 is an acceptance criterion described as a failure at one Registry does not stop the other.
+AC-RELEASE-PUBLISH-010 is an acceptance criterion described as a repeated run fills only what is missing.
+AC-RELEASE-PUBLISH-011 is an acceptance criterion described as the Owner can publish an earlier Release that was missed.
+AC-RELEASE-PUBLISH-012 is an acceptance criterion described as the Owner can rehearse with no effect on a Registry.
+REQ-RELEASE-PUBLISH-003 contains AC-RELEASE-PUBLISH-009, AC-RELEASE-PUBLISH-010, AC-RELEASE-PUBLISH-011 and AC-RELEASE-PUBLISH-012.
+REQ-RELEASE-PUBLISH-003 has values status is approved.
+
+REQ-RELEASE-PUBLISH-004 is a requirement called The owner knows the result.
+AC-RELEASE-PUBLISH-013 is an acceptance criterion described as a run succeeds only when each Registry serves the released file.
+AC-RELEASE-PUBLISH-014 is an acceptance criterion described as a version that is not listed in 30 minutes is reported as failed.
+REQ-RELEASE-PUBLISH-004 contains AC-RELEASE-PUBLISH-013 and AC-RELEASE-PUBLISH-014.
+REQ-RELEASE-PUBLISH-004 has values status is approved.
+
+// Two limits and one safety rule. The limits have no scenario: they are assigned and verified themselves.
+REQ-RELEASE-PUBLISH-005 is a requirement called Publishing is free and hard to misuse.
+AC-RELEASE-PUBLISH-015 is an acceptance criterion described as a change proposed by an outsider starts no Publishing Run.
+AC-RELEASE-PUBLISH-016 is an acceptance criterion described as no lasting key to the Marketplace is stored anywhere.
+AC-RELEASE-PUBLISH-017 is an acceptance criterion described as a month of releases stays inside the free allowance.
+REQ-RELEASE-PUBLISH-005 contains AC-RELEASE-PUBLISH-015, AC-RELEASE-PUBLISH-016 and AC-RELEASE-PUBLISH-017.
+REQ-RELEASE-PUBLISH-005 has values status is approved.
+
+// 3. The scenarios: one behaviour, one criterion, one When
+release-publish contains RELEASE-PUBLISH-001, RELEASE-PUBLISH-002, RELEASE-PUBLISH-003, RELEASE-PUBLISH-004, RELEASE-PUBLISH-005, RELEASE-PUBLISH-006, RELEASE-PUBLISH-007, RELEASE-PUBLISH-008, RELEASE-PUBLISH-009, RELEASE-PUBLISH-010, RELEASE-PUBLISH-011, RELEASE-PUBLISH-012, RELEASE-PUBLISH-013, RELEASE-PUBLISH-014 and RELEASE-PUBLISH-015.
+
+RELEASE-PUBLISH-001 is a scenario called "A release reaches the Marketplace" that covers AC-RELEASE-PUBLISH-001 goes as follows.
+  Given the Marketplace lists version 0.2.3.
+  When the Owner publishes Release 0.2.4.
+  Then the Marketplace lists version 0.2.4.
+  And the Owner uploads nothing by hand.
+End RELEASE-PUBLISH-001.
+
+RELEASE-PUBLISH-002 is a scenario called "A release reaches Open VSX" that covers AC-RELEASE-PUBLISH-002 goes as follows.
+  Given Open VSX lists version 0.2.3.
+  When the Owner publishes Release 0.2.4.
+  Then Open VSX lists version 0.2.4.
+  And the file is the same as on the Marketplace.
+End RELEASE-PUBLISH-002.
+
+RELEASE-PUBLISH-003 is a scenario called "An ordinary change publishes nothing" that covers AC-RELEASE-PUBLISH-003 goes as follows.
+  Given a change has no Release Tag.
+  When the change is merged.
+  Then no Publishing Run starts.
+End RELEASE-PUBLISH-003.
+
+RELEASE-PUBLISH-004 is a scenario called "A preview version stays off the registries" that covers AC-RELEASE-PUBLISH-004 goes as follows.
+  Given the Release Tag names a preview of version 0.3.0.
+  When the Publishing Run reads the Release Tag.
+  Then no Registry receives a file.
+  And the run says that a preview is not published.
+End RELEASE-PUBLISH-004.
+
+RELEASE-PUBLISH-005 is a scenario called "A damaged file is refused" that covers AC-RELEASE-PUBLISH-005 goes as follows.
+  Given the Extension File does not match its Checksum.
+  When the Publishing Run checks the Release.
+  Then no Registry receives a file.
+  And the run fails with the name of the file.
+End RELEASE-PUBLISH-005.
+
+RELEASE-PUBLISH-006 is a scenario called "A file of another version is refused" that covers AC-RELEASE-PUBLISH-006 goes as follows.
+  Given the Release Tag says version 0.2.4.
+  But the Extension File says version 0.2.3.
+  When the Publishing Run checks the Release.
+  Then no Registry receives a file.
+  And the run fails with both versions.
+End RELEASE-PUBLISH-006.
+
+RELEASE-PUBLISH-007 is a scenario called "The run waits for the files" that covers AC-RELEASE-PUBLISH-007 goes as follows.
+  Given the Release Tag exists.
+  But the files of the Release arrive 5 minutes later.
+  When the Publishing Run looks for the Release.
+  Then the run waits until the files are there.
+  And the run goes on with the files.
+End RELEASE-PUBLISH-007.
+
+RELEASE-PUBLISH-008 is a scenario called "The files never arrive" that covers AC-RELEASE-PUBLISH-008 goes as follows.
+  Given the Release Tag exists.
+  But the Release has no Extension File.
+  When the Publishing Run has waited 15 minutes.
+  Then the run fails.
+  And the run says which file is missing.
+End RELEASE-PUBLISH-008.
+
+RELEASE-PUBLISH-009 is a scenario called "One registry is down" that covers AC-RELEASE-PUBLISH-009 goes as follows.
+  Given the Marketplace refuses the Extension File.
+  When the Publishing Run publishes the Release.
+  Then Open VSX lists the new version.
+  But the run is reported as failed.
+End RELEASE-PUBLISH-009.
+
+RELEASE-PUBLISH-010 is a scenario called "The run is repeated after a failure" that covers AC-RELEASE-PUBLISH-010 goes as follows.
+  Given Open VSX lists version 0.2.4.
+  But the Marketplace does not list version 0.2.4.
+  When the Owner repeats the Publishing Run.
+  Then the Marketplace lists version 0.2.4.
+  And Open VSX keeps the file it had.
+  And the run succeeds.
+End RELEASE-PUBLISH-010.
+
+RELEASE-PUBLISH-011 is a scenario called "A missed release is published later" that covers AC-RELEASE-PUBLISH-011 goes as follows.
+  Given Release 0.2.3 exists.
+  But no Registry lists version 0.2.3.
+  When the Owner starts a Publishing Run for Release 0.2.3.
+  Then each Registry lists version 0.2.3.
+End RELEASE-PUBLISH-011.
+
+RELEASE-PUBLISH-012 is a scenario called "A rehearsal changes nothing" that covers AC-RELEASE-PUBLISH-012 goes as follows.
+  Given Release 0.2.4 exists.
+  When the Owner starts a Rehearsal for Release 0.2.4.
+  Then the checks of the Release are reported.
+  And the right to publish at each Registry is reported.
+  And no Registry receives a file.
+End RELEASE-PUBLISH-012.
+
+RELEASE-PUBLISH-013 is a scenario called "The listed file is compared with the release" that covers AC-RELEASE-PUBLISH-013 goes as follows.
+  Given each Registry has accepted the Extension File.
+  When the Publishing Run downloads the listed file from each Registry.
+  Then each downloaded file matches the Checksum of the Release.
+  And the run succeeds.
+End RELEASE-PUBLISH-013.
+
+RELEASE-PUBLISH-014 is a scenario called "The listing does not appear" that covers AC-RELEASE-PUBLISH-014 goes as follows.
+  Given the Marketplace has accepted the Extension File.
+  But the Marketplace does not list the new version.
+  When 30 minutes have passed.
+  Then the run fails.
+  And the run says that the Marketplace is still checking the file.
+End RELEASE-PUBLISH-014.
+
+RELEASE-PUBLISH-015 is a scenario called "An outsider proposes a change" that covers AC-RELEASE-PUBLISH-015 goes as follows.
+  Given an outsider has changed the publishing steps in a copy.
+  When the outsider proposes the change.
+  Then no Publishing Run starts.
+  And the outsider gets no right to publish.
+End RELEASE-PUBLISH-015.

@@ -1,0 +1,44 @@
+Use "publish.spec.kgl".
+Use "publish.tasks.kgl".
+
+// Layer 2, owner: developer. The plan: what is built, why this way, and in which order. The setup steps are in PLAN.md.
+Graph release-publish build.
+Use Spec.
+
+// Building blocks
+RELEASE-PUBLISH-C01 is a building block called "The pipeline azure-pipelines.yml: starts on a v* tag or by hand, one check stage, then one job per registry".
+RELEASE-PUBLISH-C02 is a building block called "The release check scripts/publish/release.mjs: reads the tag, waits for the files, compares checksum, version and extension id".
+RELEASE-PUBLISH-C03 is a building block called "The listing check scripts/publish/listing.mjs: waits for the version at a registry and compares the file it serves".
+RELEASE-PUBLISH-C04 is a building block called "The pinned tools scripts/publish/package-lock.json: vsce 4.1.1 and ovsx 1.5.0 with every dependency locked".
+RELEASE-PUBLISH-C05 is a building block called "The Azure identity: a managed identity, trusted through the service connection marketplace-publish".
+RELEASE-PUBLISH-C06 is a building block called "The Open VSX token: one secret in the variable group openvsx-publish".
+
+// Decisions
+RELEASE-PUBLISH-D01 is a decision called "Publish the .vsix of the GitHub release and never build it here: this repository has no source, and one version has one file".
+RELEASE-PUBLISH-D02 is a decision called "Only v* tags start a run; branch and pull request triggers are off".
+RELEASE-PUBLISH-D03 is a decision called "Marketplace login by workload identity federation, because global Azure DevOps tokens retire on 27 January 2027".
+RELEASE-PUBLISH-D04 is a decision called "Open VSX keeps an access token, because its tool gets an identity token by itself only on GitHub Actions".
+RELEASE-PUBLISH-D05 is a decision called "A private Azure DevOps project on the free tier of 1800 minutes a month, because new public projects are no longer possible".
+RELEASE-PUBLISH-D06 is a decision called "One job per registry, both depend on the check only, and both skip a version that is already listed".
+RELEASE-PUBLISH-D07 is a decision called "The release tag is the go-ahead; an approval guards the first real run and is then removed in the settings".
+RELEASE-PUBLISH-D08 is a decision called A run by hand rehearses unless the owner chooses publish.
+RELEASE-PUBLISH-D09 is a decision called "Azure Pipelines and not GitHub Actions: the choice of the owner on 22 December 2026, with GitHub Actions as the fallback".
+
+// Who builds what
+RELEASE-PUBLISH-001 is assigned to RELEASE-PUBLISH-C01, RELEASE-PUBLISH-C04, RELEASE-PUBLISH-C05, RELEASE-PUBLISH-D01, RELEASE-PUBLISH-D07, RELEASE-PUBLISH-D09, RELEASE-PUBLISH-T02, RELEASE-PUBLISH-T05 and RELEASE-PUBLISH-T08.
+RELEASE-PUBLISH-002 is assigned to RELEASE-PUBLISH-C01, RELEASE-PUBLISH-C04, RELEASE-PUBLISH-C06, RELEASE-PUBLISH-D04, RELEASE-PUBLISH-T03, RELEASE-PUBLISH-T05 and RELEASE-PUBLISH-T08.
+RELEASE-PUBLISH-003 is assigned to RELEASE-PUBLISH-C01, RELEASE-PUBLISH-D02, RELEASE-PUBLISH-T05 and RELEASE-PUBLISH-T06.
+RELEASE-PUBLISH-004 is assigned to RELEASE-PUBLISH-C02 and RELEASE-PUBLISH-T04.
+RELEASE-PUBLISH-005 is assigned to RELEASE-PUBLISH-C02 and RELEASE-PUBLISH-T04.
+RELEASE-PUBLISH-006 is assigned to RELEASE-PUBLISH-C02 and RELEASE-PUBLISH-T04.
+RELEASE-PUBLISH-007 is assigned to RELEASE-PUBLISH-C02 and RELEASE-PUBLISH-T04.
+RELEASE-PUBLISH-008 is assigned to RELEASE-PUBLISH-C02 and RELEASE-PUBLISH-T04.
+RELEASE-PUBLISH-009 is assigned to RELEASE-PUBLISH-C01, RELEASE-PUBLISH-D06 and RELEASE-PUBLISH-T05.
+RELEASE-PUBLISH-010 is assigned to RELEASE-PUBLISH-C01, RELEASE-PUBLISH-D06 and RELEASE-PUBLISH-T05.
+RELEASE-PUBLISH-011 is assigned to RELEASE-PUBLISH-C01, RELEASE-PUBLISH-D08 and RELEASE-PUBLISH-T07.
+RELEASE-PUBLISH-012 is assigned to RELEASE-PUBLISH-C01, RELEASE-PUBLISH-D08 and RELEASE-PUBLISH-T07.
+RELEASE-PUBLISH-013 is assigned to RELEASE-PUBLISH-C03 and RELEASE-PUBLISH-T04.
+RELEASE-PUBLISH-014 is assigned to RELEASE-PUBLISH-C03 and RELEASE-PUBLISH-T04.
+RELEASE-PUBLISH-015 is assigned to RELEASE-PUBLISH-C01, RELEASE-PUBLISH-D02, RELEASE-PUBLISH-T05 and RELEASE-PUBLISH-T06.
+AC-RELEASE-PUBLISH-016 is assigned to RELEASE-PUBLISH-C05, RELEASE-PUBLISH-D03 and RELEASE-PUBLISH-T02.
+AC-RELEASE-PUBLISH-017 is assigned to RELEASE-PUBLISH-D05 and RELEASE-PUBLISH-T01.

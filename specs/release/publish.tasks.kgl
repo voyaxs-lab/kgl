@@ -1,0 +1,21 @@
+// The tasks of the plan, in order. The build file imports this file and says which scenario each task serves.
+Graph release-publish tasks.
+Use Spec.
+
+Show everything laid out top to bottom.
+
+RELEASE-PUBLISH-T01 is a task called "Owner: Azure DevOps organisation, private project, billing link and the GitHub app on this repository only".
+RELEASE-PUBLISH-T02 is a task called "Owner: managed identity, service connection and Contributor on the Marketplace publisher".
+RELEASE-PUBLISH-T03 is a task called "Owner: Open VSX token in the variable group".
+RELEASE-PUBLISH-T04 is a task called "Developer: the release check and the listing check with their tests".
+RELEASE-PUBLISH-T05 is a task called "Developer: the pinned tools, the pipeline and its trigger test".
+RELEASE-PUBLISH-T06 is a task called "Developer: run the new tests in the check workflow and in the local push hook".
+RELEASE-PUBLISH-T07 is a task called "Owner and developer: rehearse on v0.2.3, then publish v0.2.3 by hand".
+RELEASE-PUBLISH-T08 is a task called "Owner: publish the next release by its tag, then remove the approval".
+
+RELEASE-PUBLISH-T01 leads to RELEASE-PUBLISH-T02.
+RELEASE-PUBLISH-T01 leads to RELEASE-PUBLISH-T03.
+RELEASE-PUBLISH-T04 leads to RELEASE-PUBLISH-T05.
+RELEASE-PUBLISH-T05 leads to RELEASE-PUBLISH-T06.
+RELEASE-PUBLISH-T02, RELEASE-PUBLISH-T03 and RELEASE-PUBLISH-T06 leads to RELEASE-PUBLISH-T07.
+RELEASE-PUBLISH-T07 leads to RELEASE-PUBLISH-T08.
