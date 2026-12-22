@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The plugin has `/kgl:preview <file>`, which opens the live interactive diagram of a file beside the chat (`kgl preview`).
+
 ## 0.2.2
 
 - The licence now names the licensor: VO MINH TAM, trading as Voyaxs.
