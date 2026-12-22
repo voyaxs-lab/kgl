@@ -31,7 +31,7 @@ disagree, the CLI wins.
 Run `kgl`. If it is not on PATH, run `"${CLAUDE_PLUGIN_ROOT}/scripts/kgl"` with the same arguments:
 it uses a `kgl` on PATH, else a release binary it downloads once, else prints how to fix it.
 
-- `kgl --version` prints `kgl 0.2.2` only: it cannot show the commit, so a stale build looks
+- `kgl --version` prints `kgl 0.2.3` only: it cannot show the commit, so a stale build looks
   current; do not trust an old binary. Contributors to KGL itself build it from source.
 - **SVG export** (`kgl export <file> --format svg`) needs, besides the binary, Node.js on PATH and
   the viewer's drawing script `kgl-svg.mjs`, which the binary and this plugin do not contain: `kgl`

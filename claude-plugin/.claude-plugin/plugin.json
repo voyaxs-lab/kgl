@@ -1,6 +1,6 @@
 {
   "name": "kgl",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Describe a system and get a checked design in KGL: author, refine and render KGL knowledge graphs (generic to C4, UML, ArchiMate and EventStorming) with the kgl CLI.",
   "author": {
     "name": "Voyaxs",
