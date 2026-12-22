@@ -25,7 +25,8 @@ published SHA-256 sums before it runs it. The `kgl` program is downloaded on fir
   matches its version from https://github.com/voyaxs-lab/kgl-tools/releases over HTTPS, with no
   login and no token, checks it against the published `SHA256SUMS`, and keeps it in
   `~/.cache/kgl` (`$XDG_CACHE_HOME/kgl`; on macOS `~/Library/Caches/kgl`, on Windows
-  `%LOCALAPPDATA%\kgl`). It writes nothing outside that folder and never uses `sudo`.
+  `%LOCALAPPDATA%\kgl`). It writes nothing outside that folder and never uses `sudo`. On Windows, Claude Code runs the
+  launcher through Git Bash.
 - **A compiled program.** The release holds `kgl`, `kgl-lsp` and `kgl-codemap`, which are compiled
   programs whose source is not public, and the `kgl-preview` folder (JavaScript, run by Node.js).
   The skill and the commands run `kgl` on the files you name. The programs make no network
