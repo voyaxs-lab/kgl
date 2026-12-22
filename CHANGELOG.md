@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3
+
+- `kgl preview <file>` opens the live diagram of a file in a browser on your own computer, as the VS Code preview draws it: zoom, pan, views and the details of a node. It redraws when you save the file or a file it uses. It needs Node.js, and the command-line download now includes the `kgl-preview` folder it runs. Keep it next to `kgl`.
+- The Claude Code plugin has `/kgl:preview <file>`, which opens that diagram beside the chat in the Claude desktop app.
+
 ## 0.2.2
 
 - The licence now names the licensor: VO MINH TAM, trading as Voyaxs.

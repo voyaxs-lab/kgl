@@ -24,14 +24,14 @@ disagree, the CLI wins.
 4. **Read back:** `kgl say <file>` prints what was understood, as word sentences. Compare it
    with the intent; it catches what `check` cannot (an invented kind, a merged name).
 5. `kgl fmt --write <file>`, then render with `kgl export` (`references/workflows.md`; Mermaid or
-   DOT anywhere; `--format svg` also needs Node.js and the viewer's drawing script, see below).
+   DOT anywhere; `--format svg` also needs Node.js and the viewer's drawing script, see below). The live diagram beside the chat (zoom, pan, views, redrawn on save): `commands/preview.md`.
 
 ## Which kgl
 
 Run `kgl`. If it is not on PATH, run `"${CLAUDE_PLUGIN_ROOT}/scripts/kgl"` with the same arguments:
 it uses a `kgl` on PATH, else a release binary it downloads once, else prints how to fix it.
 
-- `kgl --version` prints `kgl 0.2.2` only: it cannot show the commit, so a stale build looks
+- `kgl --version` prints `kgl 0.2.3` only: it cannot show the commit, so a stale build looks
   current; do not trust an old binary. Contributors to KGL itself build it from source.
 - **SVG export** (`kgl export <file> --format svg`) needs, besides the binary, Node.js on PATH and
   the viewer's drawing script `kgl-svg.mjs`, which the binary and this plugin do not contain: `kgl`

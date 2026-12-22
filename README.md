@@ -35,7 +35,7 @@ KGL draws C4, UML (class, sequence, activity, state, use case, component, packag
 - Or download `kgl-vscode-<version>.vsix` from [Releases](https://github.com/voyaxs-lab/kgl-tools/releases) or [voyaxs.com/kgl/download](https://voyaxs.com/kgl/download/), then in the Extensions view choose `...` > **Install from VSIX…**, or run:
 
   ```bash
-  code --install-extension kgl-vscode-0.2.2.vsix
+  code --install-extension kgl-vscode-0.2.3.vsix
   ```
 
 The extension carries everything it needs; there is nothing else to install.
