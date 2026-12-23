@@ -20,8 +20,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-      - name: Test the check
-        run: node --test scripts/check.test.mjs
+      - name: Test the check and the publishing run
+        run: node --test scripts/check.test.mjs scripts/publish.test.mjs
       - name: Check the tree and the changes
         env:
           EVENT: ${{ github.event_name }}
