@@ -1,39 +1,44 @@
 #!/usr/bin/env node
 // Gets the released .vsix of a tag and proves it is the one to publish. It never builds anything.
-// Usage (azure-pipelines.yml): node scripts/publish/release.mjs --out <dir>
-//   env BUILD_REASON, BUILD_SOURCEBRANCH (set by Azure Pipelines), TAG_PARAM and MODE (the run's parameters).
-// Writes <dir>/release.json, the .vsix and SHA256SUMS, and sets the output variable `action`: publish, rehearse or none.
+// Usage (.github/workflows/publish.yml): node scripts/publish/release.mjs --out <dir>
+//   env GITHUB_EVENT_NAME, GITHUB_REF and GITHUB_OUTPUT (set by GitHub), PRERELEASE (of the release event),
+//   TAG_INPUT and MODE (of a run by hand).
+// Writes <dir>/release.json, the .vsix and SHA256SUMS, and sets the output `action`: publish, rehearse or none.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const PUBLISHER = 'voyaxs-lab';
 export const NAME = 'kgl-vscode';
-const DOWNLOADS = 'https://github.com/voyaxs-lab/kgl-tools/releases/download';
+export const DOWNLOADS = 'https://github.com/voyaxs-lab/kgl-tools/releases/download';
 const MINUTE = 60_000;
 
 export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
-const plain = (text) => String(text).replace(/[^\w.+/-]/g, '?'); // safe to print: no pipeline command can hide in it
+export const plain = (text) => String(text).replace(/[^\w.+/-]/g, '?'); // safe to print: no workflow command can hide in it
 
 /** The version of a plain release tag (v1.2.3), or null: a preview (v1.2.3-rc.1) or any other tag. */
 export function versionOf(tag) {
   return /^v((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))$/.exec(tag)?.[1] ?? null;
 }
 
-/** What this run is for: { tag, version, action }. Only a tag push publishes by itself; a run by hand rehearses unless told. */
-export function plan({ reason, sourceBranch, tagParam = 'none', mode = 'auto' }) {
-  if (!['auto', 'rehearse', 'publish'].includes(mode)) throw new Error(`unknown mode ${plain(mode)}`);
-  const manual = reason === 'Manual';
-  const pushed = sourceBranch?.startsWith('refs/tags/') ? sourceBranch.slice('refs/tags/'.length) : null;
-  if (!manual && !['IndividualCI', 'BatchedCI'].includes(reason)) throw new Error(`a run started by ${plain(reason)} never publishes`);
-  const tag = manual && tagParam !== 'none' ? tagParam : pushed;
-  if (!tag) throw new Error(manual ? 'give the release tag, for example v0.2.3' : 'this run was not started by a tag');
+/** What this run is for: { tag, version, action }. Only a published release publishes by itself; a run by hand rehearses unless told. */
+export function plan({ event, ref, prerelease = false, tagInput = '', mode = 'rehearse' }) {
+  let tag;
+  let action;
+  if (event === 'release') {
+    if (!ref?.startsWith('refs/tags/')) throw new Error('this release has no tag');
+    tag = ref.slice('refs/tags/'.length);
+    action = prerelease ? 'none' : 'publish';
+  } else if (event === 'workflow_dispatch') {
+    if (!tagInput) throw new Error('give the release tag, for example v0.2.3');
+    if (!['rehearse', 'publish'].includes(mode)) throw new Error(`unknown mode ${plain(mode)}`);
+    tag = tagInput;
+    action = mode;
+  } else throw new Error(`a run started by ${plain(event)} never publishes`);
   const version = versionOf(tag);
-  if (!version) return { tag: plain(tag), version, action: 'none' };
-  const action = mode === 'auto' ? (manual ? 'rehearse' : 'publish') : mode;
-  return { tag, version, action };
+  return version ? { tag, version, action } : { tag: plain(tag), version, action: 'none' };
 }
 
 /** Calls look() until it returns a value that is not undefined; after `limit` ms it throws the message of late(). */
@@ -108,7 +113,13 @@ async function main(argv, env) {
   const out = argv[argv.indexOf('--out') + 1];
   if (!argv.includes('--out') || !out) throw new Error('usage: release.mjs --out <dir>');
   mkdirSync(out, { recursive: true });
-  const run = plan({ reason: env.BUILD_REASON, sourceBranch: env.BUILD_SOURCEBRANCH, tagParam: env.TAG_PARAM, mode: env.MODE });
+  const run = plan({
+    event: env.GITHUB_EVENT_NAME,
+    ref: env.GITHUB_REF,
+    prerelease: env.PRERELEASE === 'true',
+    tagInput: env.TAG_INPUT,
+    mode: env.MODE || undefined,
+  });
   const release = { ...run };
   if (run.action === 'none') {
     console.log(`${run.tag} is a preview, or not a version. A preview is not published.`);
@@ -123,7 +134,7 @@ async function main(argv, env) {
     console.log(`${file} is ${PUBLISHER}.${NAME} ${run.version}, sha256 ${release.sha256}. This run will ${run.action}.`);
   }
   writeFileSync(join(out, 'release.json'), `${JSON.stringify(release, null, 2)}\n`);
-  console.log(`##vso[task.setvariable variable=action;isOutput=true]${run.action}`);
+  if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, `action=${run.action}\n`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

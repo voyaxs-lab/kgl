@@ -6,11 +6,11 @@ Use "publish.spec.kgl".
 Graph release-publish verify.
 Use Spec.
 
-VER-RELEASE-PUBLISH-001 is a verification called "Live: the first release by tag, seen on the Marketplace".
+VER-RELEASE-PUBLISH-001 is a verification called "Live: the first new release, seen on the Marketplace".
 VER-RELEASE-PUBLISH-001 verifies RELEASE-PUBLISH-001 using e2e.
 VER-RELEASE-PUBLISH-002 is a verification called "Live: the same run, seen on Open VSX".
 VER-RELEASE-PUBLISH-002 verifies RELEASE-PUBLISH-002 using e2e.
-VER-RELEASE-PUBLISH-003 is a verification called The pipeline file has tag triggers only.
+VER-RELEASE-PUBLISH-003 is a verification called The workflow starts only on a published release or by hand.
 VER-RELEASE-PUBLISH-003 verifies RELEASE-PUBLISH-003 using unit.
 VER-RELEASE-PUBLISH-004 is a verification called The tag reader refuses v0.3.0-rc.1 and accepts v0.3.0.
 VER-RELEASE-PUBLISH-004 verifies RELEASE-PUBLISH-004 using unit.
@@ -34,12 +34,20 @@ VER-RELEASE-PUBLISH-013 is a verification called "Live: the run for v0.2.3 compa
 VER-RELEASE-PUBLISH-013 verifies RELEASE-PUBLISH-013 using e2e.
 VER-RELEASE-PUBLISH-014 is a verification called "The version never appears, with a fake clock".
 VER-RELEASE-PUBLISH-014 verifies RELEASE-PUBLISH-014 using unit.
-VER-RELEASE-PUBLISH-015 is a verification called The pipeline file has pull request triggers off.
+VER-RELEASE-PUBLISH-015 is a verification called The workflow has no pull request trigger.
 VER-RELEASE-PUBLISH-015 verifies RELEASE-PUBLISH-015 using unit.
-VER-RELEASE-PUBLISH-016 is a verification called "Review: the project holds no Marketplace token and the service connection uses federation".
+VER-RELEASE-PUBLISH-016 is a verification called "Review: the repository and the environment hold no secret, and both registries list the trusted workflow".
 VER-RELEASE-PUBLISH-016 verifies AC-RELEASE-PUBLISH-016 using review.
-VER-RELEASE-PUBLISH-017 is a verification called "Review: the minutes used after the first month, against 1800".
+VER-RELEASE-PUBLISH-017 is a verification called "Review: the Actions bill after the first month is zero".
 VER-RELEASE-PUBLISH-017 verifies AC-RELEASE-PUBLISH-017 using review.
+VER-RELEASE-PUBLISH-018 is a verification called "A strange file, a start-up setting or a link in the package stops the check".
+VER-RELEASE-PUBLISH-018 verifies RELEASE-PUBLISH-016 using unit.
+VER-RELEASE-PUBLISH-019 is a verification called The report names a new address and a new module.
+VER-RELEASE-PUBLISH-019 verifies RELEASE-PUBLISH-017 using unit.
+VER-RELEASE-PUBLISH-020 is a verification called "Live: reject the first run, the listings stay as they were".
+VER-RELEASE-PUBLISH-020 verifies RELEASE-PUBLISH-018 using e2e.
+VER-RELEASE-PUBLISH-021 is a verification called "A version without a release makes the watch fail, with stand-in registries".
+VER-RELEASE-PUBLISH-021 verifies RELEASE-PUBLISH-019 using unit.
 
 // Evidence
 "../../scripts/publish.test.mjs#RELEASE-PUBLISH-003" is an evidence.
@@ -60,3 +68,9 @@ VER-RELEASE-PUBLISH-017 verifies AC-RELEASE-PUBLISH-017 using review.
 "../../scripts/publish.test.mjs#RELEASE-PUBLISH-014" proves VER-RELEASE-PUBLISH-014.
 "../../scripts/publish.test.mjs#RELEASE-PUBLISH-015" is an evidence.
 "../../scripts/publish.test.mjs#RELEASE-PUBLISH-015" proves VER-RELEASE-PUBLISH-015.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-016" is an evidence.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-016" proves VER-RELEASE-PUBLISH-018.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-017" is an evidence.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-017" proves VER-RELEASE-PUBLISH-019.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-019" is an evidence.
+"../../scripts/publish.test.mjs#RELEASE-PUBLISH-019" proves VER-RELEASE-PUBLISH-021.
