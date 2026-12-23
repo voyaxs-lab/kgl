@@ -17,6 +17,7 @@ Marketplace is a term described as the Registry of Visual Studio Code.
 Open VSX is a term described as the Registry of the other editors.
 Publishing Run is a term described as one automatic attempt to publish a Release.
 Rehearsal is a term described as a Publishing Run that checks everything and publishes nothing.
+Change Report is a term described as the list of what differs from the version that users have now.
 
 // 2. The feature, its requirements and acceptance criteria
 release-publish is a feature described as "A Release Tag puts the tested Extension File on every Registry, at no cost and with no hand upload." called Publish the extension on a release.
@@ -54,13 +55,21 @@ REQ-RELEASE-PUBLISH-004 has values status is approved.
 // Two limits and one safety rule. The limits have no scenario: they are assigned and verified themselves.
 REQ-RELEASE-PUBLISH-005 is a requirement called Publishing is free and hard to misuse.
 AC-RELEASE-PUBLISH-015 is an acceptance criterion described as a change proposed by an outsider starts no Publishing Run.
-AC-RELEASE-PUBLISH-016 is an acceptance criterion described as no lasting key to the Marketplace is stored anywhere.
+AC-RELEASE-PUBLISH-016 is an acceptance criterion described as no lasting key to a Registry is stored anywhere.
 AC-RELEASE-PUBLISH-017 is an acceptance criterion described as a month of releases stays inside the free allowance.
 REQ-RELEASE-PUBLISH-005 contains AC-RELEASE-PUBLISH-015, AC-RELEASE-PUBLISH-016 and AC-RELEASE-PUBLISH-017.
 REQ-RELEASE-PUBLISH-005 has values status is approved.
 
+REQ-RELEASE-PUBLISH-006 is a requirement called A harmful file is hard to slip in and quickly noticed.
+AC-RELEASE-PUBLISH-018 is an acceptance criterion described as an Extension File with a part that does not belong in it reaches no Registry.
+AC-RELEASE-PUBLISH-019 is an acceptance criterion described as the Owner sees a Change Report before anything is published.
+AC-RELEASE-PUBLISH-020 is an acceptance criterion described as nothing is published without the approval of the Owner.
+AC-RELEASE-PUBLISH-021 is an acceptance criterion described as a version that did not come from a Release is reported by the next hourly look.
+REQ-RELEASE-PUBLISH-006 contains AC-RELEASE-PUBLISH-018, AC-RELEASE-PUBLISH-019, AC-RELEASE-PUBLISH-020 and AC-RELEASE-PUBLISH-021.
+REQ-RELEASE-PUBLISH-006 has values status is approved.
+
 // 3. The scenarios: one behaviour, one criterion, one When
-release-publish contains RELEASE-PUBLISH-001, RELEASE-PUBLISH-002, RELEASE-PUBLISH-003, RELEASE-PUBLISH-004, RELEASE-PUBLISH-005, RELEASE-PUBLISH-006, RELEASE-PUBLISH-007, RELEASE-PUBLISH-008, RELEASE-PUBLISH-009, RELEASE-PUBLISH-010, RELEASE-PUBLISH-011, RELEASE-PUBLISH-012, RELEASE-PUBLISH-013, RELEASE-PUBLISH-014 and RELEASE-PUBLISH-015.
+release-publish contains RELEASE-PUBLISH-001, RELEASE-PUBLISH-002, RELEASE-PUBLISH-003, RELEASE-PUBLISH-004, RELEASE-PUBLISH-005, RELEASE-PUBLISH-006, RELEASE-PUBLISH-007, RELEASE-PUBLISH-008, RELEASE-PUBLISH-009, RELEASE-PUBLISH-010, RELEASE-PUBLISH-011, RELEASE-PUBLISH-012, RELEASE-PUBLISH-013, RELEASE-PUBLISH-014, RELEASE-PUBLISH-015, RELEASE-PUBLISH-016, RELEASE-PUBLISH-017, RELEASE-PUBLISH-018 and RELEASE-PUBLISH-019.
 
 RELEASE-PUBLISH-001 is a scenario called "A release reaches the Marketplace" that covers AC-RELEASE-PUBLISH-001 goes as follows.
   Given the Marketplace lists version 0.2.3.
@@ -172,3 +181,31 @@ RELEASE-PUBLISH-015 is a scenario called "An outsider proposes a change" that co
   Then no Publishing Run starts.
   And the outsider gets no right to publish.
 End RELEASE-PUBLISH-015.
+
+RELEASE-PUBLISH-016 is a scenario called "A file with a stranger inside is refused" that covers AC-RELEASE-PUBLISH-018 goes as follows.
+  Given the Extension File holds a script that does not belong in it.
+  When the Publishing Run looks inside the Extension File.
+  Then no Registry receives a file.
+  And the run fails with the name of the script.
+End RELEASE-PUBLISH-016.
+
+RELEASE-PUBLISH-017 is a scenario called "The owner sees what changed" that covers AC-RELEASE-PUBLISH-019 goes as follows.
+  Given users have version 0.2.3.
+  But the Extension File of version 0.2.4 calls a new internet address.
+  When the Publishing Run looks inside the Extension File.
+  Then the Change Report names the new internet address.
+End RELEASE-PUBLISH-017.
+
+RELEASE-PUBLISH-018 is a scenario called "Nothing goes out without approval" that covers AC-RELEASE-PUBLISH-020 goes as follows.
+  Given the checks of Release 0.2.4 have passed.
+  When the Owner rejects the Publishing Run.
+  Then no Registry receives a file.
+End RELEASE-PUBLISH-018.
+
+RELEASE-PUBLISH-019 is a scenario called "A version from a stolen account is noticed" that covers AC-RELEASE-PUBLISH-021 goes as follows.
+  Given the Marketplace lists version 18.95.0.
+  But no Release 18.95.0 exists.
+  When the hourly look compares each Registry with every Release.
+  Then the look fails with the name of the version.
+  And the Owner gets a message.
+End RELEASE-PUBLISH-019.

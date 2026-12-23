@@ -1,0 +1,140 @@
+# Publishes the released VS Code extension to the Visual Studio Marketplace and Open VSX.
+# Publishing a GitHub release starts it. It builds nothing: it takes the .vsix of the release, checks it and publishes that file.
+# What it must do: specs/release/publish.spec.kgl. Setup and runs by hand: specs/release/PLAN.md.
+# Nothing is published before the owner approves the run: that rule is in the settings of the environment "publish".
+# Both registries trust this file by its name and by the environment "publish": rename neither without changing it there.
+name: publish
+run-name: Publish ${{ inputs.tag || github.event.release.tag_name }}
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, for example v0.2.3
+        required: true
+        type: string
+      mode:
+        description: rehearse checks everything and publishes nothing
+        type: choice
+        options: [rehearse, publish]
+        default: rehearse
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check the release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read # to read the rules of the environment
+    outputs:
+      action: ${{ steps.read.outputs.action }} # publish, rehearse or none
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check that the owner has to approve
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/publish/approval.mjs
+      - name: Get the released file and check it
+        id: read
+        env:
+          TAG_INPUT: ${{ inputs.tag }}
+          MODE: ${{ inputs.mode }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        run: node scripts/publish/release.mjs --out "$RUNNER_TEMP/release"
+      - name: Look inside the file and report what changed # read this report before you approve the run
+        if: steps.read.outputs.action != 'none'
+        run: node scripts/publish/contents.mjs "$RUNNER_TEMP/release"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: ${{ runner.temp }}/release
+          if-no-files-found: error
+
+  # The two jobs do not depend on each other: one registry that fails does not stop the other.
+  marketplace:
+    name: Visual Studio Marketplace
+    needs: check
+    if: needs.check.outputs.action != 'none'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: publish
+    permissions:
+      contents: read
+      id-token: write # the short-lived proof of this run; no key is stored
+    env:
+      ACTION: ${{ needs.check.outputs.action }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: ${{ runner.temp }}/release
+      - name: Install the pinned tools
+        working-directory: scripts/publish
+        run: npm ci --ignore-scripts
+      - name: Check the right to publish
+        if: env.ACTION == 'rehearse'
+        run: node scripts/publish/login.mjs marketplace
+      - name: Publish
+        if: env.ACTION == 'publish'
+        working-directory: scripts/publish
+        run: ./node_modules/.bin/vsce publish --oidc --skip-duplicate --packagePath "$RUNNER_TEMP"/release/kgl-vscode-*.vsix
+      - name: Wait for the listing and compare its file
+        if: env.ACTION == 'publish'
+        run: node scripts/publish/listing.mjs marketplace "$RUNNER_TEMP/release"
+
+  openvsx:
+    name: Open VSX
+    needs: check
+    if: needs.check.outputs.action != 'none'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: publish
+    permissions:
+      contents: read
+      id-token: write # the short-lived proof of this run; no key is stored
+    env:
+      ACTION: ${{ needs.check.outputs.action }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: ${{ runner.temp }}/release
+      - name: Install the pinned tools
+        working-directory: scripts/publish
+        run: npm ci --ignore-scripts
+      - name: Check the right to publish
+        if: env.ACTION == 'rehearse'
+        run: node scripts/publish/login.mjs open-vsx
+      - name: Publish
+        if: env.ACTION == 'publish'
+        working-directory: scripts/publish
+        run: ./node_modules/.bin/ovsx publish --trusted-publishing --skip-duplicate "$RUNNER_TEMP"/release/kgl-vscode-*.vsix
+      - name: Wait for the listing and compare its file
+        if: env.ACTION == 'publish'
+        run: node scripts/publish/listing.mjs open-vsx "$RUNNER_TEMP/release"

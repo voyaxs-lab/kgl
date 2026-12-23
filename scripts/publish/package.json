@@ -1,7 +1,7 @@
 {
   "name": "kgl-publish-tools",
   "private": true,
-  "description": "The two publishing tools, pinned with everything they need. Installed with npm ci in azure-pipelines.yml.",
+  "description": "The two publishing tools, pinned with everything they need. Installed with npm ci in .github/workflows/publish.yml.",
   "devDependencies": {
     "@vscode/vsce": "4.1.1",
     "ovsx": "1.5.0"
