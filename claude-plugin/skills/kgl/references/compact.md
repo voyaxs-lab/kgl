@@ -86,7 +86,13 @@ Oms is a container called Order Management Service.
 Web App calls Oms.
 ```
 
-Trade-off, state it before you use it:
+To give a node a second name **without** changing its id or label, write `also called` before a quoted name:
+`Order Management Service is a container also called "Oms".` Both names then reach the node.
+
+To record where a statement was read, end the sentence with `stated in` and a quoted path, path and line, or web
+address: `Web App calls Oms stated in "src/checkout.ts:30".` A file with no ending is written with its folder (`"build/Makefile"`), or with `./` before its name in the root folder; other quoted words stay part of the sentence. Add it only for what you did read there.
+
+Trade-off of `called`, state it before you use it:
 
 - The node id changes from `OrderManagementService` to `Oms`. `kgl diff` reports one node removed,
   one node added, and every fact that touched it removed and added. Accept that only when the
@@ -99,6 +105,32 @@ Trade-off, state it before you use it:
 - The label and the drawn text stay the long name, so diagrams look the same.
 
 When in doubt, do not alias: lists and chains give most of the saving and change nothing.
+
+### A long sentence with connections
+
+A rule, requirement or title used as a name is written again in every fact about it (and fixing a typo breaks the links). Give it a short name once. `stated in` stands before `that`, so it stays the source of the thing, as in the long form.
+
+```kgl alias
+Graph Bank.
+"There is one connector for each bank" is a part stated in "src/bank.ts:30".
+"There is one connector for each bank" uses Connector and Router.
+"There is one connector for each bank" influences Onboarding.
+Payments contains "There is one connector for each bank".
+```
+
+```kgl alias
+Graph Bank.
+R1 is a part called "There is one connector for each bank" stated in "src/bank.ts:30" that uses Connector and Router.
+R1 influences Onboarding.
+Payments contains R1.
+```
+
+The sentence stands once instead of four times: 275 to 178 characters here, and every further fact saves 36 more. A name used once gains nothing: leave it, as a name people use (`First Notice Of Loss`).
+
+To turn an existing file over: give each long name an ID that is free in the model, declare it with `called` (add a kind if it has none: `is a thing`), and put the ID in every other place. Then `kgl check`, and prove that only the names changed:
+
+1. `kgl diff before after` exits `1`. It must list only the renamed ids (`- node` old, `+ node` new) and their facts, removed and added in equal numbers. A `source:` or `description:` line means a `stated in` or `described as` moved: move it back.
+2. `diff <(kgl say before) <(kgl say after)` shows declaration lines only, each with the same text in both. Facts print the label, so they are equal. (A notation that labels a node `<ID> <text>`, as `Use Spec.` does, prints the ID in facts too.)
 
 ## 5. Order of work
 

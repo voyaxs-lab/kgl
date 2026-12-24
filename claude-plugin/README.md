@@ -31,9 +31,10 @@ published SHA-256 sums before it runs it. The `kgl` program is downloaded on fir
   programs whose source is not public, and the `kgl-preview` folder (JavaScript, run by Node.js).
   The skill and the commands run `kgl` on the files you name. The programs make no network
   calls and send nothing anywhere.
-- **A local web server, only for `/kgl:preview`.** It starts `kgl preview` in the background, which
-  serves the diagram on `127.0.0.1` (your own computer only) with a per-session token and redraws
-  it when you save. It runs until you ask Claude to stop it or the session ends.
+- **A local web server, only for `/kgl:preview`.** It starts one preview server for each repository,
+  which serves its diagrams on `127.0.0.1` (your own computer only) with a token and redraws them when you
+  save. For a folder you open, it lists the `.kgl` files below it. It runs until you stop it,
+  the last diagram or folder is closed, or a day passes unused.
 
 More: https://voyaxs.com/kgl/
 

@@ -23,6 +23,7 @@ From `$ARGUMENTS`: the brief is the text, or the path of a text file that holds 
    lacks; if it lacks nothing, ask nothing and write the assumptions you make at the top of the README.
 3. Write the model in `<out-dir>`: a root file `<name>.kgl` (graph name, the `Use` notation lines, the shared names, the `Show` views and the
    `Use "areas/<area>.kgl".` lines) and one file per area under `<out-dir>/areas/`. Brief first as a generic graph, then kinds and views of the notation, as the guide's flow says.
+   A name is short: write no text of more than 5 words twice. A sentence, rule or title goes once into `called` (`R1 is a part called "…" that uses X.`), then use `R1`; a name people use stays as it is.
    For EventStorming, first read the section "EventStorming" of `references/cheatsheet.md` and of `references/examples.md` (beside the guide).
    Every model file says `Use EventStorming.`, an area is a bounded context or a part of the process, and the views are
    `Show big picture.`, `Show process.`, `Show design of X.` (one per aggregate or bounded context worth a review), `Show contexts.`

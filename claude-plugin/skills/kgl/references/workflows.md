@@ -40,12 +40,14 @@ Rules live in the CLI; these are the steps. Design from a brief: `design.md`. Sh
   not declared lists the available ones.
 - Every view: `kgl export f.kgl --format mermaid --all-views --out-dir out/`.
 - SVG (the viewer's own drawing, a picture to open or attach): `kgl export f.kgl --format svg --view containers-of-shop`
-  (`--all-views --out-dir out/` for every view, `--theme dark`). It needs two things besides the
-  `kgl` binary: Node.js, and the viewer's drawing script `kgl-svg.mjs`, which neither the binary nor
-  this plugin contains. A machine that has a KGL source checkout finds the script by itself; any
-  other machine names it with `KGL_SVG_SCRIPT=<path of kgl-svg.mjs>`. Without it `kgl` exits 2 and
-  says what is missing: use Mermaid or DOT there and say that SVG was not possible.
+  (`--all-views --out-dir out/` for every view, `--theme dark`). It needs Node.js. The drawing script
+  `kgl-svg.mjs` comes with `kgl` from release 0.2.4, in the `kgl-preview` folder beside it (the plugin's download has it). An
+  older or hand-built `kgl` takes `KGL_SVG_SCRIPT=<path of kgl-svg.mjs>`; `kgl` never takes the script from the current folder.
+  Without Node.js or the script `kgl` exits 2 and says what is missing: use Mermaid or DOT there and say that SVG was not
+  possible.
 - Export refuses a source with errors; fix `check` first.
+- Live diagram in a browser: `kgl preview <file or folder>`. Each repository (and each further checkout of it) has one server, which reads nothing
+  outside it: `--list` and `--stop` mean the repository of the current folder, `--all` every one (`commands/preview.md`).
 
 ## 4. Edit an existing file
 
@@ -57,7 +59,7 @@ Rules live in the CLI; these are the steps. Design from a brief: `design.md`. Sh
 
 ## 5. Dictation (when present)
 
-If `kgl speak` exists, it turns a file into text meant to be read aloud. If
+If `kgl speak` exists, it turns the text of dictated speech into KGL. If
 `kgl check --from-speech` exists, use it on a transcript instead of `check`. Run `kgl --help`
 to see whether they are available in this build.
 

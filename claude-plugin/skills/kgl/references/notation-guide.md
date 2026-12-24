@@ -49,13 +49,14 @@ Each kind refines a core kind. The core kinds are: `thing`, `person`, `something
 
 A kind is given values in a `has values` sentence:
 - `shape`: one of `box`, `rounded`, `ellipse`, `cylinder`, `hexagon`, `double`,
-  `diamond`, `bullet`, `bullseye`, `person`, `folder`, `note`, `stick`, `bar`, `cube`.
+  `diamond`, `bullet`, `bullseye`, `person`, `folder`, `note`, `stick`, `bar`, `cube`,
+  `square`, `circle`, `triangle`, `parallelogram`, `double box`, `dashed box`.
   A kind must say its shape (KGL272); it may repeat the shape of the kind it refines.
 - `fill`, `text`, `line`: the colour inside the shape, of the name, of the outline. A colour is
   a literal `"#rrggbb"` or a colour name (see Colours). The old word `color` is KGL256.
 - `plural`: the plural word, for exceptions only (e.g. `data` has no plural).
-- `default`: `true` or `false`.
-- `members`: `fields`, `operations` or `both`.
+- `default`: `true` or `false`. `members`: `fields`, `operations` or `both`.
+- `description`: `required` only, also on a core kind (`Service...`) or a built-in word with its notation (`UML class has values description is required.`): a model that imports the file gets warning KGL287 for such a thing with no description, an error in a strict view. Excuse one with `Ledger has values description is optional.`
 
 Several values go in one sentence, joined with `and`:
 
@@ -154,14 +155,13 @@ Regulator has values shape is box and fill is "#fed7aa".
 5. **Check the model:** `kgl check --json <model>`.
 6. **Read back:** `kgl say <model>` prints what was understood. Compare with intent.
 7. **Format:** `kgl fmt --write <file>`.
-8. **Export:** `kgl export <model> --format mermaid` (`--format svg` needs the extras named in
-   `SKILL.md`).
+8. **Export:** `kgl export <model> --format mermaid` (`--format svg` also needs Node.js).
 
 ## Common mistakes
 
 | Mistake | Wrong | Right |
 | --- | --- | --- |
-| Kind name in model is capitalized | `Customers is a CustomerLayer.` | `Customers is a customerlayer.` |
+| Kind name in model is capitalized (style only: it reads the same) | `Customers is a CustomerLayer.` | `Customers is a customerlayer.` |
 | Verb not quoted in notation | `ships in is a kind of "is assigned to".` | `"ships in" is a kind of "is assigned to".` |
 | Old colour word | `Story has values color is "#c8e6c9".` | `Story has values fill is "#c8e6c9".` |
 | Colour with no hex | `Teal is a colour.` | `Teal has values hex is "#99f6e4".` |

@@ -145,7 +145,7 @@ Check `index.kgl` for the whole picture: on the spec file alone KGL241 and KGL24
 To verify a spec, run **one command** (the check, the coverage and the evidence, one verdict), by name or with no argument:
 
 ```bash
-kgl spec verify checkout   # finds checkout.verify.kgl (or a folder checkout/) below here: PASS (exit 0) or FAIL (exit 1) with the reasons; --min N, --json
+kgl spec verify checkout   # finds checkout/index.kgl, else checkout.verify.kgl, below here: PASS (exit 0) or FAIL (exit 1) with the reasons; --min N, --json
 kgl spec verify            # every spec below here, then "spec verify: N passed, M failed"
 ```
 
@@ -153,6 +153,7 @@ Two specs of one name: exit 2, both listed. It passes when there is no check err
 
 ```bash
 kgl spec coverage checkout            # requirement, criterion, scenario: what is covered; --min 80, --json
+# A name is that of the folder with index.kgl or of the.verify.kgl file, not of the feature.
 kgl spec evidence checkout            # do the test files exist and name the scenario
 ```
 

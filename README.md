@@ -35,7 +35,7 @@ KGL draws C4, UML (class, sequence, activity, state, use case, component, packag
 - Or download `kgl-vscode-<version>.vsix` from [Releases](https://github.com/voyaxs-lab/kgl-tools/releases) or [voyaxs.com/kgl/download](https://voyaxs.com/kgl/download/), then in the Extensions view choose `...` > **Install from VSIX…**, or run:
 
   ```bash
-  code --install-extension kgl-vscode-0.2.3.vsix
+  code --install-extension kgl-vscode-0.2.4.vsix
   ```
 
 The extension carries everything it needs; there is nothing else to install.
@@ -50,7 +50,15 @@ kgl say model.kgl       # read back what KGL understood
 kgl --help              # every command
 ```
 
-Check a download against `SHA256SUMS` in the same release: `sha256sum -c SHA256SUMS`.
+Check a download against `SHA256SUMS` in the same release: `sha256sum -c --ignore-missing SHA256SUMS` (on macOS `shasum -a 256 -c --ignore-missing SHA256SUMS`).
+
+**macOS says it cannot verify the developer.** The programs are not signed with an Apple developer certificate yet. After a download with a browser, check the archive as above, unpack it, then remove the "downloaded" mark from the unpacked folder:
+
+```bash
+xattr -dr com.apple.quarantine kgl-<version>-darwin-<arm64 or x64>
+```
+
+The command changes no file. A matching checksum shows that the file is byte for byte the one listed in the release; it does not show more than that. The `kgl` that the Claude Code plugin downloads has no mark.
 
 ## Use KGL with Claude Code
 
@@ -77,7 +85,7 @@ Open an [issue](https://github.com/voyaxs-lab/kgl-tools/issues) with your KGL an
 
 ## Licence and privacy
 
-KGL is shared as built files under the [KGL Freeware License](LICENSE.md): free for personal and commercial use. The notices of the open-source parts it contains are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). KGL collects nothing; see the [privacy page](https://voyaxs.com/kgl/privacy).
+KGL is shared as built files under the [KGL Freeware License](LICENSE.md): free for personal and commercial use. Each program archive carries its own `THIRD-PARTY-NOTICES.txt` for the open-source parts it contains; [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) here is for the VS Code extension. KGL collects nothing; see the [privacy page](https://voyaxs.com/kgl/privacy).
 
 This repository holds releases, examples and issues. It has no source code.
 
@@ -86,7 +94,7 @@ This repository holds releases, examples and issues. It has no source code.
 | What | Licence |
 |---|---|
 | The programs in the release downloads: the VS Code extension (`.vsix`), `kgl`, `kgl-lsp` and `kgl-codemap` | [KGL Freeware License 1.0](LICENSE.md), licensor VO MINH TAM, trading as Voyaxs |
-| Third-party parts inside those programs | Their own licences, listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) |
+| Third-party parts inside those programs | Their own licences, listed in the `THIRD-PARTY-NOTICES.txt` of each program archive; for the VS Code extension, in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) |
 | [`examples/`](examples/) | [MIT No Attribution (MIT-0)](examples/LICENSE) |
 | [claude-plugin/](claude-plugin/) | [Apache License 2.0](claude-plugin/LICENSE), licensor VO MINH TAM, trading as Voyaxs. The `kgl` program it downloads stays under the KGL Freeware License |
 
