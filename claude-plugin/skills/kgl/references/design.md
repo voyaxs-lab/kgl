@@ -15,7 +15,7 @@ page: `kgl check` is the judge.
 | A business workshop on a process: events, commands, who issues them, policies, read models, open questions, contexts (choose it over C4 or UML for a domain discovery) | EventStorming (`Use EventStorming.`) | `Show big picture.`, `Show process.`, `Show design of X.`, `Show contexts.`, `Show hot spots.` |
 | The notation is not chosen yet | the generic graph | `Show everything.`; it is valid already, add kinds later |
 
-Each kind has a shape and a symbol (cheatsheet, "Units"), so a reader can tell a system from a store without colour. Colour is optional; a model may colour a node or a verb with `Draw... with`, never as the only mark of a meaning.
+Each kind has a shape (cheatsheet, "Units"), so a reader can tell a system from a store without colour. Colour is optional; a model may colour a node or a verb with `Draw... with`, never as the only mark of a meaning.
 
 A team that uses the same kinds across many models can write its own notation instead of core kinds: a notation
 file (`Notation <Name>.`, reference section 9.1) that the model loads with `Use "team.kgl".`. For a one-off model,

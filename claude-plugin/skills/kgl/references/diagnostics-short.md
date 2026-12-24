@@ -68,10 +68,10 @@ KGL252 warning: Command "{name}" is handled by {n} aggregates: "{first}", "{seco
 KGL253 error: "{name}" is not a core {kind, verb}: a {kind, verb} of a notation refines one of {list}. Auto-fix: no. Example: `Widget is a kind of gizmo.`
 KGL254 error: Write the verb phrase in quotes: "{name}". Auto-fix: yes. Example: `pages is a kind of "calls".`
 KGL255 error: "{name}" is not a kind of this notation: write "{name} is a kind of" and a core kind. Auto-fix: no. Example: `Incident pages Rota.`
-KGL256 error: "{name}" is not a value of "{node}": a kind takes shape, symbol, text, line, fill, plural, default, members, instance. Auto-fix: yes. Example: `Incident has values size is large.`
+KGL256 error: "{name}" is not a value of "{node}": a kind takes shape, symbol, keyword, text, line, fill, plural, default, members, instance, description. Auto-fix: yes. Example: `Incident has values size is large.`
 KGL257 error: "{value}" is not a shape: {list}. Auto-fix: no. Example: `Incident is a kind of thing.`
 KGL258 error: A notation file is read with core and the meta notation: "Use" may only import another notation file. Auto-fix: no. Example: `Use UML.`
-KGL259 error: Colour "{name}" needs its value: write. Auto-fix: yes. Example: `Orange is a colour.`
+KGL259 error: Colour "{name}" needs its value: write `{name} has values hex is "#rrggbb"`. Auto-fix: yes. Example: `Orange is a colour.`
 KGL260 warning: Kind "pale": text Cream (#fff9c4) on Paper (#ffffff) has a contrast of 1.07 to 1 in the light theme, below 4.5 to 1 (the dark theme has 16.61 to 1). Auto-fix: no. Example: `Notation Team described as "Team".`
 KGL261 error: Notation file "{path}" defines "{name}", which is the name of the built-in notation "{builtin}": choose another name. Auto-fix: no. Example: `Use "team.kgl".`
 KGL262 error: Notation file "{path}" has {n} error(s) and is not loaded: see them in {file}. Auto-fix: no. Example: `Use "team.kgl".`
@@ -83,13 +83,16 @@ KGL267 warning: Scenario "{name}" is deprecated but is still {assigned|verified}
 KGL268 info: The called text of "{id}" repeats the ID: the label already starts with it. Auto-fix: yes. Example: `SC-1 is a scenario called SC-1 pay by card.`
 KGL269 error: "{value}" is not an icon file: write a path relative to the notation file that ends in .svg. Auto-fix: no. Example: `Notation Team described as "Team".`
 KGL271 error: "something" is the unit of the non-human kinds, for core and notation files: say system, part, service, store, data, step or event. Auto-fix: no. Example: `Cache is a something.`
-KGL272 error: Kind "{kind}" has no shape of its own: write. Auto-fix: no. Example: `Gadget is a kind of store.`
+KGL272 error: Kind "{kind}" has no shape of its own: write `{kind} has values shape is ...`, the shape of the kind it refines or another. Auto-fix: no. Example: `Gadget is a kind of store.`
 KGL276 error: Nothing to colour: write a name, every <kind> or every "<verb>" before "with". Auto-fix: no. Example: `Ledger uses Cache.`
 KGL277 error: Unknown kind "{text}" (did you mean "{kind}"?). Auto-fix: no. Example: `Draw every stor with fill Green.`
 KGL278 error: A line takes the roles text and line only: a line has no fill. Auto-fix: no. Example: `Draw every "calls" with fill Red.`
 KGL279 error: The {role} of {thing} is set twice: it is already set at line {n}. Auto-fix: no. Example: `Ledger uses Cache.`
+KGL285 warning: A source is empty: no source is recorded. Auto-fix: no. Example: `Cache is a store stated in "".`
+KGL286 warning: Source "{path}" leaves the project. Auto-fix: no.
+KGL287 warning: "{name}" has no description, which {file}:{line} demands of a {kind}: write `{name} is a {kind} described as "...".`, or `{name} has values description is optional.`. Auto-fix: no. Example: `team.kgl`
 KGL301 error: "{name}" is a node, not a kind. Auto-fix: yes. Example: `Customer uses Web App.`
-KGL302 error: Unknown kind "{phrase}". Auto-fix: no. Example: `Order is a widget.`
+KGL302 error: Unknown kind "{phrase}". Auto-fix: yes. Example: `Order is a widget.`
 KGL303 error: Two {notation} kinds on one node. Auto-fix: no. Example: `Use C4.`
 KGL304 error: "{kind}" refines "{generic}", not "{existing}". Auto-fix: no. Example: `Order Database is a store.`
 KGL305 error: Ambiguous kind "{phrase}": qualify it. Auto-fix: yes. Example: `Web App is a container.`
@@ -123,6 +126,8 @@ KGL606 error: "{name}" conflicts with its declaration in {file}: {what}. Auto-fi
 KGL607 warning: "{name}" and "{other}" in {file} get the same id. Auto-fix: no. Example: `"C Service"`
 KGL608 info: Import cycle: {chain}. Auto-fix: no. Example: `a.kgl`
 KGL609 error: Import "{path}" is not followed: this file was read on its own. Auto-fix: no. Example: `Use "business/claims.kgl".`
+KGL610 error: Import "{path}" is more than 64 imports away from the root file: it is not read. Auto-fix: no.
+KGL611 error: Import "{path}" is not read: the model would have more than 20000 files. Auto-fix: no.
 KGL701 error: Detail link "{path}" is not allowed: {reason}. Auto-fix: no. Example: `A is detailed in "https://example.com/a.kgl".`
 KGL702 error: Detail link "{path}" is not a KGL file. Auto-fix: no. Example: `A is detailed in "notes.txt".`
 KGL703 warning: Detail link "{path}" was not found. Auto-fix: no. Example: `Claims Handling is detailed in "business/claims.kgl".`

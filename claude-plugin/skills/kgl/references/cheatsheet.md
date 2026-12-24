@@ -31,7 +31,11 @@ When this sheet and the CLI disagree, the CLI wins: run `kgl check`.
 
 Modifiers , each once per sentence, text runs to the next modifier, `then`,
 a symbol, or the end: `for` purpose (edge label), `when` condition (guard), `using`
-technology, `described as` description, `called` display label and alias.
+technology, `described as` description, `called` display label and alias,
+`also called "Order DB"` a second name that leaves the label as it is (quotes required; a list is allowed),
+`stated in "src/checkout.ts:30"` where the thing or fact was read (quotes required; a list is allowed). Each text must look like a file or an address: `http(s)://`, a `/`, a file ending or a leading dot (for a file without one, give its folder, `"build/Makefile"`, or write `./` before a name in the root folder); other text stays part of the sentence.
+
+Name things short (1 to 5 words) and write no text of more than 5 words twice: `R1 is a thing called "The long sentence" stated in "src/bank.ts:30" that uses X.`, then `R1` everywhere (`thing` when no kind fits; `rule` is not one). A name people use stays. `stated in` before `that` belongs to the thing, after the clause to its facts; one `that` clause; quote the text.
 
 Names and aliases : case, spaces, `-`, `_`, `.` are ignored for identity (`web app`
 = `WebApp`); the node id is the PascalCase join of the words (`Web App` is `WebApp`). Quote a
@@ -105,8 +109,8 @@ refine the generic fact on the same pair instead of adding a second one.
 `Show Capability map.`, `Show Motivation.`, `Show Business process cooperation.`,
 `Show Application cooperation.`, `Show Application usage.`, `Show Technology usage.`,
 `Show Implementation and migration.`), `Show everything.` Add `laid out top to bottom` to
-override direction. Which view answers which question: `design.md`. `kgl export --view` takes the slug the exporter derives (for example
-`containers-of-shop`); a wrong slug prints the available ones.
+override direction. Which view answers which question: `design.md`. `kgl export --view` takes the slug the exporter derives (for example `containers-of-shop`); a wrong slug prints the available ones. Every relation of a model, with the end a change
+touches: `kgl relations <file> [--json]`.
 
 ## EventStorming
 
@@ -119,8 +123,7 @@ verbs, and its five views are left to right. The timeline is `leads to` between 
 | Verbs | `issues` (`calls`), `handles` (`sends to`), `raises` and `reacts to` (`leads to`), `updates` (`influences`), `questions` (`uses`) |
 | Views | `Show big picture.`, `Show process.`, `Show design of X.` (one aggregate or context), `Show contexts.`, `Show hot spots.` |
 
-`handles` and `reacts to` are drawn from the object: the command goes to the aggregate, the event to the policy.
-`user` is not `actor` (UML's word, KGL305). Example: `examples.md`.
+`handles` and `reacts to` are drawn from the object: the command goes to the aggregate, the event to the policy. `user` is not `actor` (UML's word, KGL305). Example: `examples.md`.
 
 ## Notation file
 
@@ -144,7 +147,7 @@ Map has values direction is "top to bottom".
 Values: a kind takes `shape`, `symbol`, `text`, `line`, `fill`, `plural`, `default`, `members`; a verb `ir type`, `reversed`, `arrow`,
 `cardinality`, `line style`, `text`, `line`; a view `selector`, `depth`, `scoped`, `neighbours`, `strict`, `invocation`, `direction`. Core holds the
 palette of colours (Ink, Paper, Grey, Orange, Blue, ...), so name one with no `Use`; a colour of your own is `X is a colour.` and
-`X has values hex is "#rrggbb".`, and a kind's `fill` (or `text`, `line`) is a colour name or a literal `"#rrggbb"` (reference section 9.1). `kgl notation <file>` prints the profile the file
+`Story has values description is required.` asks each such thing of an importing model for one (KGL287; `X has values description is optional.` excuses one). `X has values hex is "#rrggbb".`, and a kind's `fill` (or `text`, `line`) is a colour name or a literal `"#rrggbb"` (reference section 9.1). `kgl notation <file>` prints the profile the file
 compiles to.
 
 ## Imports
@@ -181,9 +184,9 @@ sentences, then its imports in the order of its `Use` sentences. Only the root f
 | KGL607 | warning | "{name}" and "{other}" in {file} get the same id (two different names in different files build one id; the later gets `_2`) |
 | KGL608 | info | Import cycle: {chain} (files import each other; harmless, the result is the same wherever the cycle is cut) |
 | KGL609 | error | Import "{path}" is not followed: this file was read on its own (an entry point that reads one text: `kgl check --from-speech`, the VS Code diagram preview) |
+| KGL610, KGL611 | error | Import "{path}" is not read: more than 64 imports from the root file, or past the size of a model (20,000 files, 64 MiB, 16 MiB a file) |
 
 ## Spec in short
-
 Write a scenario or a requirement in the short form first. The long form is also valid, but it repeats the ID in a requirement's `called` text, which KGL268 reports as information.
 
 | Form | Short (write this) | Also valid (long) |

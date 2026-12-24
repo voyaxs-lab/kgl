@@ -15,7 +15,7 @@ Run `kgl`; if it is not on PATH, run `"${CLAUDE_PLUGIN_ROOT}/scripts/kgl"` with 
 1. Run `kgl check $ARGUMENTS` (the file is the first argument). Fix errors first; export refuses a source with errors.
 2. With a view slug: `kgl export <file> --format mermaid --view <slug>`.
    Without one: `kgl export <file> --format mermaid`.
-3. Show the Mermaid text in a `mermaid` code block. (An SVG of the viewer's own drawing is `kgl export <file> --format svg`, which needs Node.js and the viewer's drawing script; see `references/workflows.md`.)
+3. Show the Mermaid text in a `mermaid` code block. (An SVG of the viewer's own drawing is `kgl export <file> --format svg`, which needs Node.js; see `references/workflows.md`.)
 
 ## How to read the result
 

@@ -98,7 +98,8 @@ else
       fi
       cache_base=${local_app:-${HOME:-}/AppData/Local}/kgl
       ;;
-    *) cache_base=${XDG_CACHE_HOME:-${HOME:-}/.cache}/kgl ;;
+    *) # A relative XDG_CACHE_HOME is ignored (as the XDG rules say): it would name a folder of the current one.
+      case ${XDG_CACHE_HOME:-} in /*) cache_base=$XDG_CACHE_HOME/kgl ;; *) cache_base=${HOME:-}/.cache/kgl ;; esac ;;
   esac
 fi
 
@@ -109,7 +110,8 @@ find_on_path() {
   IFS=:
   for d in $PATH; do
     IFS=$old_ifs
-    [ -n "$d" ] || d=.
+    # Only an absolute entry: an empty or relative one means the current folder, which may be anybody's.
+    case $d in /* | [A-Za-z]:*) ;; *) IFS=:; continue ;; esac
     cand=$d/kgl$exe
     if [ -f "$cand" ] && [ -x "$cand" ]; then
       real_dir=$(cd "$d" 2>/dev/null && pwd -P)
